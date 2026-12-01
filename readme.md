@@ -123,9 +123,9 @@ MSU Undergraduates led the presentation of a research poster at the
 2024 [MSU Undergraduate University Research and Arts Forum](https://urca.msu.edu/uuraf):
 *DePasquale, G., I. Hirschowitz, C. Roche, E.G. Parker, P. Bills, P.L. Zarnetske. April 2024. The North American AvianMetaNet. Michigan State University Undergraduate Research and Arts Forum (UURAF). East Lansing, MI. Poster Presentation.*
 
-In Prep: *AvianMetaNetwork: biotic interactions among birds of the continental United States and Canada*, 
-Phoebe Zarnetske, Patrick Bills, Kelly Kapsar, Lucas Mansfield, Emily G Parker
-Caroline Roche, India Hirschowitz, Giovanni DePasquale, Sara Zonneveld
+Zarnetske, P.L., P.S. Bills, K. Kapsar, L. Mansfield, E.G. Parker, C. Roche, I. Hirschowitz, G. DePasquale, and S. Zonneveld. The AvianMetaNetwork: biotic interactions among birds of the continental United States and Canada. Preprint: https://doi.org/10.64898/2026.05.11.723238 (2026).
+
+Zarnetske, P.L., S. Dray, and V. Miele. Six decades of change across all North American bird interaction networks. Preprint: https://doi.org/10.64898/2026.04.30.721628 (2026).
 
 ## Acknowledgements
 
