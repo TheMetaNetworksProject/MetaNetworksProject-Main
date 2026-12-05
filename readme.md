@@ -19,9 +19,11 @@ and further bird-bird interactions were added in by Zarnetske and MSU SpaCE Lab 
 
 ## Data Availability
 
-An earlier version of this database, known as the AvianMetaNetwork, along with documentation and code used to generate it is available 
-from the Environmental Data Initiative (EDI) repository for download as a zip file: 
+An earlier version of this database, known as the AvianMetaNetwork, along with documentation and code used to generate it is available from the Environmental Data Initiative (EDI) repository for download as a zip file: 
 *LINK PROVIDED UPON PUBLICATION*
+
+See our data paper preprint at bioRxiv! 
+Zarnetske, P.L., P.S. Bills, K. Kapsar, L. Mansfield, E.G. Parker, C. Roche, I. Hirschowitz, G. DePasquale, and S. Zonneveld. The AvianMetaNetwork: biotic interactions among birds of the continental United States and Canada. Preprint: https://doi.org/10.64898/2026.05.11.723238 (2026).
 
 ## Overview 
 
@@ -61,14 +63,31 @@ Funding is provided by Michigan State University (to P.L. Zarnetske), and by a M
 
 * Vincent Miele, CNRS France
 * Stephane Dray, University of Lyon and CNRS, France
+* Patrick Bills, staff data scientist 2023-2025 [Institute for Cyber-enabled Research (ICER)](https://icer.msu.edu)
 
 ## Previous Collaborators
 
 * Emily Parker, staff data manager 2022-2024
-* Patrick Bills, staff data scientist 2023-2025 [Institute for Cyber-enabled Research (ICER)](https://icer.msu.edu)
 
 ## Student Research Assistants
-* 2025-
+* 2026-
+  - Caroline Roche
+  - Liz Bauer
+  - Elliot Palmer
+  - Jamie Soehl
+  - Jasen Hoenicke
+  - Jordan Schrenk
+  - Sarah Wood
+  - Elsa Oonk
+  - Anna Davis
+  - Sarah Hatz
+  - Isabella Leksche Rosales
+  - Siva Suravarapu
+  - Hasa Perakam
+  - Thiên Nguyen Dihn
+  - Madison Sabel
+  -  
+* 2025
   - Caroline Roche
   - Liz Bauer
   - Vivian Smith
@@ -104,9 +123,9 @@ MSU Undergraduates led the presentation of a research poster at the
 2024 [MSU Undergraduate University Research and Arts Forum](https://urca.msu.edu/uuraf):
 *DePasquale, G., I. Hirschowitz, C. Roche, E.G. Parker, P. Bills, P.L. Zarnetske. April 2024. The North American AvianMetaNet. Michigan State University Undergraduate Research and Arts Forum (UURAF). East Lansing, MI. Poster Presentation.*
 
-In Prep: *AvianMetaNetwork: biotic interactions among birds of the continental United States and Canada*, 
-Phoebe Zarnetske, Patrick Bills, Kelly Kapsar, Lucas Mansfield, Emily G Parker
-Caroline Roche, India Hirschowitz, Giovanni DePasquale, Sara Zonneveld
+Zarnetske, P.L., P.S. Bills, K. Kapsar, L. Mansfield, E.G. Parker, C. Roche, I. Hirschowitz, G. DePasquale, and S. Zonneveld. The AvianMetaNetwork: biotic interactions among birds of the continental United States and Canada. Preprint: https://doi.org/10.64898/2026.05.11.723238 (2026).
+
+Zarnetske, P.L., S. Dray, and V. Miele. Six decades of change across all North American bird interaction networks. Preprint: https://doi.org/10.64898/2026.04.30.721628 (2026).
 
 ## Acknowledgements
 
