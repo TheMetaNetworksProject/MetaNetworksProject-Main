@@ -22,6 +22,8 @@ library(stringr)
 library(clootl)
 library(ggtree)
 library(ggplot2)
+library(ggrepel)
+library(viridisLite)
 library(ggnewscale)
 library(igraph)
 library(ggraph)
@@ -30,7 +32,7 @@ library(jsonlite)
 library(auk)
 library(magick)
 
-inter_NA <- read.csv(here::here("../AvianMetaNetwork-Working/L1/amn_cac.csv")) #NA avian interaction data
+inter_NA <- read.csv(here::here("../MetaNetworksProject-Working/L1/amn_cac.csv")) #NA avian interaction data
 ```
 
 The distribution figure (Fig. 2) and example networks (Fig. 4) both employ a mutual color scheme and order of interactions. This is defined in the `interaction_categories_and_colors.R` script and called here:
@@ -193,184 +195,316 @@ message("Now our database has increased to ", nrow(inter_NA_full), " rows, with 
 
 Union will automatically discard identical rows, and our initial cleanings ensure there are no species pair/interaction type duplicates left in the dataframe!
 
+We will also create a second subset of the data, deemed `NAONLY`, that only features interactions between two focal (North American) species. This will be helpful in our phylogeny figure.
+
+```{r}
+inter_NAONLY_full <- inter_NA_full %>%
+  filter(taxa1_clements %in% spp$scientific.name[spp$canada_ak_conus == TRUE] &
+           taxa2_clements %in% spp$scientific.name[spp$canada_ak_conus == TRUE])
+
+message("The North America-only database contains ", nrow(inter_NAONLY_full), " rows")
+```
+
 Next, we simplify the dataframe for the phylogeny visualization. We create a new data frame with one row per species, column "n_int" for the total number of unique interactions that that species participates in, and "n_type" for the total number of distinct types of interactions per species.
 
 ```{r}
-inter_NA_working <- inter_NA_full %>%
-  group_by(.data[["taxa1_clements"]]) %>%
-  #Replace spaces with underscores to match tree tips
-  mutate(taxa1_scientific = str_replace_all(.data[["taxa1_clements"]], " ", "_")) %>%
-  rename(species = taxa1_clements) %>%
-  summarize(
-    n_int = n(),
-    n_type = n_distinct(.data[["interaction"]]),
-    .groups = "drop"
-  )
+inter_NA_phylo <- inter_NA_full %>%
+  count(species = taxa1_clements, name = "n_int") %>%
+  left_join(inter_NA_full %>%
+              group_by(taxa1_clements) %>%
+              summarize(n_type = n_distinct(interaction), .groups = "drop") %>%
+              rename(species = taxa1_clements),
+            by = "species")
 
-head(inter_NA_working)
+head(inter_NA_phylo)
 ```
 
 Finally, we will attach each species a family from the Clements Checklist 2024.
 
 ```{r}
-inter_NA_working <- inter_NA_working %>%
-  left_join(
-    spp %>% 
-      mutate(genus_species = word(scientific.name, 1, 2)) %>%
-      select(genus_species, family), 
-    by = c("species" = "genus_species")
-  )
+inter_NA_phylo <- inter_NA_phylo %>%
+  left_join(spp %>%
+              transmute(species = word(scientific.name, 1, 2), family),
+            by = "species")
 
-inter_NA_working <- inter_NA_working %>%
-  mutate(species = str_replace_all(species, " ", "_"))
+head(inter_NA_phylo)
+```
+
+We repeat these steps for the `NAONLY` dataset.
+
+```{r}
+#same per-species summary for the North America-only dataset
+inter_NAONLY_phylo <- inter_NAONLY_full %>%
+  count(species = taxa1_clements, name = "n_int") %>%
+  left_join(inter_NAONLY_full %>%
+              group_by(taxa1_clements) %>%
+              summarize(n_type = n_distinct(interaction), .groups = "drop") %>%
+              rename(species = taxa1_clements),
+            by = "species") %>%
+  left_join(spp %>%
+              transmute(species = word(scientific.name, 1, 2), family),
+            by = "species")
+
+head(inter_NAONLY_phylo)
 ```
 
 Now we can use `clootl` to extract a phylogenetic tree. We need to remove the underscores from the species names temporarily to search with `clootl`, but these are left in the `inter_NA_working` dataframe to match with the tip labels later.
 
 ```{r}
-inter_NA_list <- str_replace_all(inter_NA_working$species, "_", " ")
-NA_tree <- extractTree(species = inter_NA_list, label_type = "scientific", taxonomy_year = 2024)
+#We need to manually fix some species names as we are waiting for the taxonomy update
+taxa_fix <- c(
+  "Anthropoides virgo" = "Grus virgo",
+  "Coccothraustes vespertinus" = "Hesperiphona vespertina",
+  "Dryobates albolarvatus" = "Leuconotopicus albolarvatus",
+  "Dryobates arizonae" = "Leuconotopicus arizonae",
+  "Dryobates borealis" = "Leuconotopicus borealis",
+  "Dryobates stricklandi" = "Leuconotopicus stricklandi",
+  "Dryobates villosus" = "Leuconotopicus villosus"
+)
+
+inter_NA_phylo <- inter_NA_phylo %>%
+  mutate(species = recode(species, !!!taxa_fix, .default = species))
+
+inter_NAONLY_phylo <- inter_NAONLY_phylo %>%
+  mutate(species = recode(species, !!!taxa_fix, .default = species))
+
+NA_tree <- extractTree(species = inter_NA_phylo$species, label_type = "scientific", taxonomy_year = 2025)
+```
+
+A separate tree is extracted for the NAONLY dataset.
+
+```{r}
+NAONLY_tree <- extractTree(species = inter_NAONLY_phylo$species, label_type = "scientific", taxonomy_year = 2025)
 ```
 
 We now have everything we need to plot the phylogeny! We use the following function to plot.
 
 ```{r}
-plot_phylo_combined <- function(tree, #tree produced earlier, should be NA_tree
-                                data, #working dataset
-                                value_col = "n_int", #value column, can replace with "n_type"
-                                label_offset = 8, #offset of family labels
-                                label_size = 4.5, #size of family labels
-                                tip_size = 2, #size of colored circles representing families
-                                min_species = NULL, #optional species size threshold for labeling
-                                legend_title = "") { #legend title
+plot_phylo_combined <- function(tree, #input data
+                                data, #input tree
+                                value_col = "n_int", #value to summarize per family
+                                legend_title = "Mean interactions\nper species",
+                                scale_trans = c("log10", "sqrt", "identity"), #transformation to legend bar
+                                legend_ticks, #numbers ticked on legend bar
+                                number_all = FALSE, #when true, all families labelled with numbers
+                                label_size = 5,
+                                label_dist = 0.14,
+                                key_text_size = 3.5) {
 
-  #Rename species column to match requirements in ggtree
+  scale_trans <- match.arg(scale_trans)
+
+  #----- Fixed layout constants ------------------------------------------------
+  ring_width <- 0.07
+  ring_gap <- 0.02
+  n_arc <- 12
+  plot_lim <- 1.6
+  key_row_h <- 0.055
+  key_col_w <- 0.60
+  palette <- viridisLite::plasma(6, end = 0.8, direction = -1)
+  leg <- list(x = 0.3, y = -0.28, w = 0.8, h = 0.05)
+
+  #----- One row per species ---------------------------------------------------
   plot_data <- data %>%
-    rename(label = .data[["species"]])
+    rename(label = species) %>%
+    distinct(label, .keep_all = TRUE)
 
-  #Calculate family size for filtering
-  family_metrics <- plot_data %>%
-    filter(!is.na(.data[["family"]])) %>%
-    group_by(.data[["family"]]) %>%
-    summarise(
-      n_species = n(),
-      .groups = "drop"
-    )
+  #----- Family stats ----------------------------------------------------------
+  fam_stats <- plot_data %>%
+    filter(!is.na(family)) %>%
+    group_by(family) %>%
+    summarise(n_species = n(),
+              fam_mean  = mean(.data[[value_col]], na.rm = TRUE),
+              .groups = "drop")
 
-  #Determine which families to label based on species threshold
-  families_to_label <- family_metrics
+  top_fams <- slice_max(fam_stats, n_species, n = 40, with_ties = FALSE)$family
 
-  if (!is.null(min_species)) {
-    families_to_label <- families_to_label %>%
-      filter(n_species >= min_species)
+  #----- Tree geometry ---------------------------------------------------------
+  td <- ggtree(tree)$data %>%
+    left_join(plot_data %>% select(label, family), by = "label")
+  n_tips <- length(tree$tip.label)
+  x_max  <- max(td$x)
+  to_angle <- function(y) 2 * pi * y / (n_tips + 1)
+
+  #----- Tips with no family (leave gaps in the ring) --------------------------
+  unassigned <- td %>%
+    filter(isTip) %>%
+    arrange(y) %>%
+    mutate(prev_family = lag(family), next_family = lead(family)) %>%
+    filter(is.na(family)) %>%
+    transmute(label,
+              tip_index = y,
+              reason = ifelse(label %in% plot_data$label,
+                              "family is NA in data", "tip not in data"),
+              between_families = paste(prev_family, "|", next_family))
+  if (nrow(unassigned) > 0) {
+    message(nrow(unassigned), " tip(s) have no family ring segment (see ",
+            "attr(<plot>, \"unassigned_tips\")):\n",
+            paste0("  ", unassigned$label, " [", unassigned$reason, "] between ",
+                   unassigned$between_families, collapse = "\n"))
   }
 
-  families_to_label <- families_to_label %>%
-    pull(.data[["family"]])
+  #----- Branches --------------------------------------------------------------
+  parents <- td %>% select(node, x_par = x, y_par = y)
+  edges <- td %>%
+    filter(parent != node) %>%
+    select(node, parent, x, y) %>%
+    left_join(parents, by = c("parent" = "node"))
 
-  #Use tree tip order to find true phylogenetic center
-  tree_tips <- tree$tip.label
+  paths <- bind_rows(
+    edges %>%
+      tidyr::crossing(t = seq(0, 1, length.out = n_arc)) %>%
+      mutate(r = x_par, yy = y_par + t * (y - y_par), ord = t),
+    edges %>% mutate(r = x, yy = y, ord = 2)
+  ) %>%
+    arrange(node, ord) %>%
+    mutate(px = r * cos(to_angle(yy)),
+           py = r * sin(to_angle(yy)))
 
-  #Calculate family positions
-  family_positions <- plot_data %>%
-    filter(!is.na(.data[["family"]]),
-           .data[["family"]] %in% families_to_label) %>%
-    mutate(tree_order = match(label, tree_tips)) %>%
-    group_by(.data[["family"]]) %>%
-    summarise(
-      median_pos = median(tree_order, na.rm = TRUE),
-      .groups = "drop"
-    ) %>%
-    arrange(median_pos)
+  #----- Family ring and label anchors -----------------------------------------
+  r_in <- x_max * (1 + ring_gap)
+  r_out <- x_max * (1 + ring_gap + ring_width)
+  r_lab <- r_out * (1 + label_dist)
 
-  #Get the central (median position) species per labeled family for labeling
-  rep_df <- plot_data %>%
-    filter(!is.na(.data[["family"]]),
-           .data[["family"]] %in% families_to_label) %>%
-    mutate(tree_order = match(label, tree_tips)) %>%
-    left_join(family_positions, by = "family") %>%
-    group_by(.data[["family"]]) %>%
-    arrange(abs(tree_order - median_pos)) %>%
-    slice(1) %>%
-    ungroup() %>%
-    select(label, family = .data[["family"]])
+  fam_ext <- td %>%
+    filter(isTip, !is.na(family)) %>%
+    inner_join(fam_stats, by = "family") %>%
+    group_by(family, fam_mean) %>%
+    summarise(y0 = min(y) - 0.5, y1 = max(y) + 0.5, .groups = "drop") %>%
+    arrange(y0) %>%
+    mutate(name = trimws(sub("\\s*\\(.*$", "", family)),
+           num  = row_number(),
+           lab  = if (number_all) as.character(num)
+           else ifelse(family %in% top_fams, name, NA_character_),
+           ang  = to_angle((y0 + y1) / 2),
+           ax   = r_out * cos(ang),
+           ay   = r_out * sin(ang),
+           cx   = r_lab * cos(ang) - ax,
+           cy   = r_lab * sin(ang) - ay,
+           hj   = (1 - cos(ang)) / 2)
 
+  fam_lab <- filter(fam_ext, !is.na(lab))
 
-  #Get family order
-  family_order <- family_positions %>%
-    pull(.data[["family"]])
+  ring_df <- bind_rows(lapply(seq_len(nrow(fam_ext)), function(i) {
+    ys <- seq(fam_ext$y0[i], fam_ext$y1[i], length.out = 40)
+    th <- to_angle(c(ys, rev(ys)))
+    r <- c(rep(r_out, 40), rep(r_in, 40))
+    data.frame(family = fam_ext$family[i], fam_mean = fam_ext$fam_mean[i],
+               x = r * cos(th), y = r * sin(th))
+  }))
 
-  n_labeled <- length(family_order)
+  # ---- Color legend ----------------------------------------------------------
+  lims <- range(fam_ext$fam_mean)
+  fwd <- switch(scale_trans, log10 = log10, sqrt = sqrt, identity = identity)
+  inv <- switch(scale_trans, log10 = function(z) 10^z, sqrt = function(z) z^2,
+                 identity = identity)
 
-  #Build a custom palette
-  all_colors <- c(
-    "#FF7F00", "#111222", "#7570B3", "#E7298A", "#66A61E", "#E6AB02",
-    "#A6761D", "#666666", "#E41A1C", "#377EB8", "#4DAF4A", "#984EA3",
-    "#1B9E77", "#A65628", "#F781BF", "#999999", "#8DD3C7", "#FB8072",
-    "#80B1D3", "#FDB462", "#BC80BD"
+  bw <- leg$w * x_max
+  bh <- leg$h * x_max
+  x0 <- leg$x * x_max - bw / 2
+  yc <- leg$y * x_max
+  pos <- function(v) x0 + (fwd(v) - fwd(lims[1])) / diff(fwd(lims)) * bw
+
+  n_bar <- 200
+  bar_df <- data.frame(v = inv(seq(fwd(lims[1]), fwd(lims[2]), length.out = n_bar)))
+  bar_df$x <- pos(bar_df$v)
+
+  interior <- sort(unique(legend_ticks))
+  interior <- interior[interior > lims[1] & interior < lims[2]]
+  min_gap <- 0.10 * bw
+  ok <- (pos(interior) - pos(lims[1]) >= min_gap) &
+    (pos(lims[2]) - pos(interior) >= min_gap)
+
+  ticks <- data.frame(v = c(lims[1], interior[ok], lims[2]))
+  ticks$x <- pos(ticks$v)
+  ticks$label <- vapply(ticks$v, function(v) format(signif(v, 3), trim = TRUE), "")
+
+  legend_layers <- list(
+    geom_tile(data = bar_df, aes(x = x, y = yc, fill = v),
+              width = bw / n_bar * 1.05, height = bh),
+    geom_segment(data = ticks,
+                 aes(x = x, xend = x, y = yc - bh / 2, yend = yc - bh / 2 - 0.02 * x_max),
+                 linewidth = 0.4),
+    geom_text(data = ticks,
+              aes(x = x, y = yc - bh / 2 - 0.05 * x_max, label = label),
+              size = 5, vjust = 1),
+    annotate("text", x = x0 + bw / 2, y = yc + bh / 2 + 0.025 * x_max,
+             label = legend_title,
+             size = 6, vjust = 0, lineheight = 0.9)
   )
 
-  #Assign colors sequentially in phylogenetic order
-  if (n_labeled <= length(all_colors)) {
-    family_palette <- all_colors[1:n_labeled]
-  } else {
-    #If more families than colors, repeat the palette
-    family_palette <- rep(all_colors, length.out = n_labeled)
+  # ---- Family key (table beneath the tree; only when number_all = TRUE) -------
+  x_left <- -plot_lim * x_max
+  x_right <-  plot_lim * x_max
+  y_top <-  plot_lim * x_max
+  y_bottom <- -plot_lim * x_max
+  key_layers <- list()
+
+  if (number_all) {
+    rh <- key_row_h * x_max
+    n_key <- nrow(fam_ext)
+    box_w <- x_right - x_left
+    ncols <- min(max(1, floor((box_w - 0.04 * x_max) / (key_col_w * x_max))), n_key)
+    rows <- ceiling(n_key / ncols)
+    cw <- (box_w - 0.04 * x_max) / ncols
+    kx0 <- x_left + 0.02 * x_max
+    box_top <- y_bottom
+    box <- data.frame(xmin = x_left, xmax = x_right,
+                      ymin = box_top - (rows + 2.2) * rh, ymax = box_top)
+    first_row_y <- box_top - 2.0 * rh
+    title_y <- box_top - 0.9 * rh
+    y_bottom <- box$ymin - 0.05 * x_max
+
+    key_df <- fam_ext %>%
+      mutate(i  = row_number() - 1,
+             nx = kx0 + (i %/% rows) * cw + 0.10 * x_max,
+             tx = nx + 0.02 * x_max,
+             ky = first_row_y - (i %% rows) * rh)
+
+    key_layers <- list(
+      geom_rect(data = box, aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax),
+                fill = NA, color = "grey30", linewidth = 0.4),
+      annotate("text", x = box$xmin + 0.03 * x_max, y = title_y,
+               label = "Family key", hjust = 0, fontface = "bold", size = key_text_size + 1),
+      geom_text(data = key_df, aes(x = nx, y = ky, label = num, color = fam_mean),
+                hjust = 1, fontface = "bold", size = key_text_size),
+      geom_text(data = key_df, aes(x = tx, y = ky, label = name),
+                hjust = 0, size = key_text_size, color = "black")
+    )
   }
 
-  #Create named vector with colors assigned by phylogenetic order
-  family_colors <- setNames(family_palette, family_order)
-
-  #Filter plot_data to only include labeled families for tip coloring
-  plot_data_tips <- plot_data %>%
-    mutate(family_filtered = ifelse(.data[["family"]] %in% families_to_label,
-                                    .data[["family"]],
-                                    NA_character_))
-
-  #Set breaks for the legend
-  val_range <- range(plot_data[[value_col]], na.rm = TRUE)
-  breaks <- c(val_range[1], 5, 25, 100, val_range[2])
-
-  #Create base tree plot
-  p <- ggtree(tree, layout = "circular") %<+% plot_data +
-    geom_tree(aes(color = .data[[value_col]])) +
-    scale_color_gradientn(
-      trans = "log10",
-      colors = c("#440154FF", "#414487FF", "#2A788EFF", "#22A884FF", "#7AD151FF", "#FDE725FF"),
-      breaks = breaks,
-      labels = breaks,
-      name = legend_title
-    ) +
-    ggnewscale::new_scale_color() +
-    #Only plot tips for families that meet threshold
-    geom_tippoint(data = . %>% filter(.data[["family"]] %in% families_to_label),
-                  aes(color = .data[["family"]]),
-                  size = tip_size) +
-    scale_color_manual(values = family_colors, na.value = "grey50", name = "Family", guide = "none") +
-    theme(
-      legend.position = c(0.735, 0.26),
-      legend.justification = c(1, 0),
-      legend.title = element_text(size = 20),
-      legend.text = element_text(size = 18)
-    )
-
-  # Add family labels at center positions
-  p <- p +
-    ggnewscale::new_scale_color() +
-    geom_tiplab2(
-      data = . %>% filter(label %in% rep_df$label),
-      aes(label = .data[["family"]], color = .data[["family"]]),
+  # ---- Plot ------------------------------------------------------------------
+  p <- ggplot() +
+    geom_path(data = paths, aes(px, py, group = node),
+              color = "grey35", linewidth = 0.3, lineend = "round") +
+    geom_polygon(data = ring_df, aes(x, y, group = family, fill = fam_mean),
+                 color = "white", linewidth = 0.25) +
+    legend_layers +
+    key_layers +
+    ggrepel::geom_text_repel(
+      data = fam_lab,
+      aes(x = ax, y = ay, label = lab, color = fam_mean, hjust = hj),
       size = label_size,
-      offset = label_offset,
-      hjust = 0,
-      angle = 0,
-      fontface = "bold"
+      nudge_x = fam_lab$cx, nudge_y = fam_lab$cy,
+      direction = "both", fontface = "bold",
+      box.padding = 0.25, point.padding = 0, min.segment.length = 0,
+      segment.size = 0.3, segment.alpha = 0.8,
+      max.overlaps = Inf, force = 3, force_pull = 0.5,
+      max.iter = 20000, seed = 1
     ) +
-    scale_color_manual(values = family_colors, na.value = "grey50", guide = "none")
+    scale_fill_gradientn(trans = scale_trans, colors = palette, limits = lims, guide = "none") +
+    scale_color_gradientn(trans = scale_trans, colors = palette, limits = lims, guide = "none") +
+    scale_x_continuous(expand = c(0, 0), limits = c(x_left, x_right)) +
+    scale_y_continuous(expand = c(0, 0), limits = c(y_bottom, y_top)) +
+    coord_fixed(clip = "off") +
+    theme_void()
 
-  return(p)
+  attr(p, "aspect") <- (x_right - x_left) / (y_top - y_bottom)
+  attr(p, "unassigned_tips") <- unassigned
+  p
 }
 ```
+
+This function calculates the mean number of interactions (or another variable) per bird family and plots them as curved rings. The top 40 families by number of species are labelled in the figurem while are labelled in the supplement.
 
 ## Interaction Network Figure (Fig. 4)
 
@@ -388,7 +522,96 @@ Next, we need edit `inter_NA_clean` to remove a few interaction types (co-occurr
 
 ```{r}
 inter_NA_int <- inter_NA_clean %>% #removing "non-interactions"
-  filter(interaction != "co-occur" & interaction != "hybridization")
+  filter(interaction != "co-occur" & interaction != "hybridization") %>%
+  left_join(interaction_categories, by = "interaction") %>%
+  rowwise() %>% #This removes duplicate interactions (same sp pair and cat type)
+  mutate(       #by creating columns of the species pairs in alphabetical order
+    sp_min = min(taxa1_clements, taxa2_clements),
+    sp_max = max(taxa1_clements, taxa2_clements)
+  ) %>%
+  ungroup() %>%
+  distinct(sp_min, sp_max, category, .keep_all = TRUE) %>% #removing duplicates
+  select(-sp_min, -sp_max) #and deleting the helper columns
+```
+
+There are two separate functions to plot network visualizations. One plots the network for a single species, while the other plots the network for multiple species at once. They use some shared logic, which are stored within the helper functions below:
+
+```{r}
+#Named vector of category -> color
+get_category_palette <- function() {
+  interaction_categories %>%
+    mutate(category = as.character(category)) %>%
+    distinct(category, category_color) %>%
+    { setNames(.$category_color, .$category) }
+}
+
+#Subset of `data` containing the focal species and every interaction
+#among the species it interacts with
+get_focal_network_data <- function(data, focal_species) {
+  focal_rows <- data %>%
+    filter(taxa1_clements == focal_species | taxa2_clements == focal_species)
+
+  network_species <- unique(c(focal_rows$taxa1_clements, focal_rows$taxa2_clements))
+
+  data %>%
+    filter(taxa1_clements %in% network_species,
+           taxa2_clements %in% network_species) %>%
+    mutate(category = as.character(category))
+}
+
+#Build an igraph object with category edge attribute and node style attributes.
+#`styles` is a data.frame with columns: species, shape, color
+build_network_graph <- function(network_data, focal_species, styles) {
+  g <- graph_from_data_frame(
+    d = network_data[, c("taxa1_clements", "taxa2_clements")],
+    vertices = NULL
+  )
+  E(g)$category <- network_data$category
+
+  nm <- V(g)$name
+  idx <- match(nm, styles$species)
+  is_styled <- !is.na(idx)
+
+  V(g)$node_shape <- ifelse(is_styled, styles$shape[idx], 21)
+  V(g)$node_fill  <- ifelse(is_styled, styles$color[idx], "white")
+  V(g)$node_type  <- dplyr::case_when(
+    nm == focal_species ~ "focal",
+    is_styled           ~ "other_focal",
+    TRUE                ~ "regular"
+  )
+  g
+}
+
+#Edges colored by category (curved/fanned if curve_edges = TRUE)
+add_category_edges <- function(plot, curve_edges, edge_width, edge_alpha) {
+  edge_layer <- if (curve_edges) {
+    geom_edge_fan(aes(color = category), strength = 0.75,
+                  width = edge_width, alpha = edge_alpha)
+  } else {
+    geom_edge_link(aes(color = category),
+                   width = edge_width, alpha = edge_alpha)
+  }
+  plot + edge_layer + scale_edge_color_manual(values = get_category_palette())
+}
+
+#Focal, other-focal, and regular nodes
+add_network_nodes <- function(plot, focal_node_size, node_size,
+                              node_stroke, focal_node_stroke) {
+ plot +
+    geom_node_point(data = function(x) x[x$node_type == "regular", ],
+                    shape = 21, color = "black", fill = "white",
+                    size = node_size, stroke = node_stroke) +
+    geom_node_point(data = function(x) x[x$node_type == "other_focal", ],
+                    aes(shape = node_shape, fill = node_fill),
+                    color = "black", size = focal_node_size * 0.8,
+                    stroke = node_stroke) +
+    geom_node_point(data = function(x) x[x$node_type == "focal", ],
+                    aes(shape = node_shape, fill = node_fill),
+                    color = "black", size = focal_node_size,
+                    stroke = focal_node_stroke) +
+    scale_shape_identity() +
+    scale_fill_identity()
+}
 ```
 
 Now we can plot! We provide two functions. the first plots a network for a single species, showing all of it's interacting species and the interactions between them.
@@ -399,159 +622,89 @@ create_network <- function(data, #input dataset, should be inter_NA_int
                            layout = "fr", #geometric layout algorithm for plot
                            show_labels = TRUE, #option to label species names
                            image_size = 480, #size of bird image, options are 240, 320, 480, 900
-                           bird_width = 0.3, #relative size of bird image
-                           network_width = 0.7, #relative size of network
-                           edge_alpha = 0.5, #alpha value of interactions (transparency)
-                           edge_width = 1.25, #linewidth of interactions
-                           focal_node_size = 10, #size of species of interest
-                           node_size = 8, #size of interacting species
-                           node_stroke = 1.2, #node outline width
-                           focal_node_stroke = 1.5, #focal species outline width
-                           focal_label_size = 5, #focal species text size (if show_labels = T)
-                           label_size = 4, #interacting species text size (if show_labels = T)
-                           legend_text_size = 23, #interaction type text size
-                           legend_title_size = 25, #legend title text size
-                           curve_edges = FALSE, #set true for visualizing multiple int. between two species
-                           cats = FALSE) { #set true to color by category instead of interaction type
+                           curve_edges = FALSE) { #set true for visualizing multiple int. between two species
 
-  #Filter interactions involving focal species
-  focal_interactions <- data %>%
-    filter(taxa1_clements == focal_species |
-             taxa2_clements == focal_species)
+  #----- Fixed layout constants ------------------------------------------------
+  #Panel proportions
+  bird_width <- 0.3   #relative size of bird image
+  network_width <- 0.7   #relative size of network
 
-  #Get network species and their interactions
-  network_species <- unique(c(focal_interactions$taxa1_clements,
-                              focal_interactions$taxa2_clements))
+  #Edges
+  edge_alpha <- 0.5   #alpha value of interactions (transparency)
+  edge_width <- 1.25   #linewidth of interactions
 
-  network_data <- data %>%
-    filter(taxa1_clements %in% network_species,
-           taxa2_clements %in% network_species) %>%
-    left_join(interaction_categories, by = "interaction")
+  #Nodes
+  focal_node_size <- 10   #size of species of interest
+  node_size <- 8   #size of interacting species
+  node_stroke <- 1.2   #node outline width
+  focal_node_stroke <- 1.5   #focal species outline width
 
-  #Create graph with vertex and edge attributes
-  network_graph <- graph_from_data_frame(
-    d = network_data[, c("taxa1_clements", "taxa2_clements")],
-    vertices = NULL)
+  #Node labels (if show_labels = TRUE)
+  focal_label_size <- 5   #focal species text size
+  label_size <- 4   #interacting species text size
 
-  V(network_graph)$is_focal <- V(network_graph)$name == focal_species
-  E(network_graph)$interaction <- network_data$interaction
-  
-  #Add category attribute if using category colors
-  if (cats) {
-    E(network_graph)$category <- network_data$category
-  }
+  #Legend and plot text
+  legend_text_size <- 23   #category text size
+  legend_title_size <- 25   #legend title text size
+  plot_title_size <- 18   #plot title text size
+  plot_margin <- 15   #margin around the network plot
 
-  #Get bird information
-  bird_info <- get_avicommons_image(focal_species, size = image_size)
+  #Bird photo labels
+  common_name_size <- 22   #common name text size
+  sci_name_size <- 20   #scientific name text size
+  credit_size <- 18   #photo credit text size
 
-  #Build network plot
-  network_plot <- ggraph(network_graph, layout = layout)
+  #----- Network data and graph ------------------------------------------------
+  network_data <- get_focal_network_data(data, focal_species)
+  styles <- data.frame(species = focal_species, shape = 23, color = "red")
+  network_graph <- build_network_graph(network_data, focal_species, styles)
 
-  #Add edges - color by category or interaction type
-  if (curve_edges) {
-    if (cats) {
-      network_plot <- network_plot +
-        geom_edge_fan(aes(color = category),
-                      strength = 0.75,
-                      width = edge_width,
-                      alpha = edge_alpha)
-    } else {
-      network_plot <- network_plot +
-        geom_edge_fan(aes(color = interaction),
-                      strength = 0.75,
-                      width = edge_width,
-                      alpha = edge_alpha)
-    }
-  } else {
-    if (cats) {
-      network_plot <- network_plot +
-        geom_edge_link(aes(color = category),
-                       width = edge_width,
-                       alpha = edge_alpha)
-    } else {
-      network_plot <- network_plot +
-        geom_edge_link(aes(color = interaction),
-                       width = edge_width,
-                       alpha = edge_alpha)
-    }
-  }
+  #----- Network plot ----------------------------------------------------------
+  network_plot <- ggraph(network_graph, layout = layout) %>%
+    add_category_edges(curve_edges, edge_width, edge_alpha) %>%
+    add_network_nodes(focal_node_size, node_size, node_stroke, focal_node_stroke)
 
-  #Apply color scale based on cats parameter
-  if (cats) {
-  network_plot <- network_plot +
-    scale_edge_color_manual(values = setNames(interaction_categories$category_color,
-                                              interaction_categories$category))
-  } else {
-    network_plot <- network_plot +
-      scale_edge_color_manual(values = setNames(interaction_categories$color,
-                                                interaction_categories$interaction))
-  }
-
-  #Add nodes
-  network_plot <- network_plot +
-    geom_node_point(data = function(x) x[x$is_focal, ],
-                    shape = 23,
-                    size = focal_node_size,
-                    stroke = focal_node_stroke,
-                    color = "black",
-                    fill = "red") +
-    geom_node_point(data = function(x) x[!x$is_focal, ],
-                    shape = 21,
-                    color = "black",
-                    fill = "white",
-                    size = node_size,
-                    stroke = node_stroke)
-
-  #Add labels if requested
   if (show_labels) {
     network_plot <- network_plot +
-      geom_node_text(data = function(x) x[x$is_focal, ],
-                     aes(label = name),
-                     repel = TRUE,
-                     size = focal_label_size,
-                     fontface = "bold",
-                     color = "black") +
-      geom_node_text(data = function(x) x[!x$is_focal, ],
-                     aes(label = name),
-                     repel = TRUE,
-                     size = label_size)
+      geom_node_text(data = function(x) x[x$node_type == "focal", ],
+                     aes(label = name), repel = TRUE,
+                     size = focal_label_size, fontface = "bold", color = "black") +
+      geom_node_text(data = function(x) x[x$node_type != "focal", ],
+                     aes(label = name), repel = TRUE, size = label_size)
   }
 
-  #Apply theme and styling
   network_plot <- network_plot +
     theme_void() +
-    labs(edge_color = "Interaction Type") +
+    labs(edge_color = "Interaction Category") +
     theme(legend.position = "right",
           legend.text = element_text(size = legend_text_size),
           legend.title = element_text(size = legend_title_size),
-          plot.title = element_text(size = 18, face = "bold", hjust = 0.5),
-          plot.margin = margin(15, 15, 15, 15)) +
+          plot.title = element_text(size = plot_title_size, face = "bold", hjust = 0.5),
+          plot.margin = margin(plot_margin, plot_margin, plot_margin, plot_margin)) +
     guides(edge_color = guide_legend(ncol = 1))
 
-  #Create bird image panel
+  #----- Bird photo panel ------------------------------------------------------
+  bird_info <- get_avicommons_image(focal_species, size = image_size)
+
   bird_plot <- ggdraw() +
     draw_image(bird_info$url, x = 0, y = 0.2, width = 1, height = 0.8) +
     draw_label(bird_info$common_name,
-               x = 0.5, y = 0.26, size = 22, fontface = "bold", hjust = 0.5) +
+               x = 0.5, y = 0.26, size = common_name_size, fontface = "bold", hjust = 0.5) +
     draw_label(bird_info$scientific_name,
-               x = 0.5, y = 0.22, size = 20, fontface = "italic", hjust = 0.5) +
+               x = 0.5, y = 0.22, size = sci_name_size, fontface = "italic", hjust = 0.5) +
     draw_label(paste0("Photo: ", bird_info$photographer, " | ",
                       toupper(bird_info$license)),
-               x = 0.5, y = 0.18, size = 18, hjust = 0.5)
+               x = 0.5, y = 0.18, size = credit_size, hjust = 0.5)
 
-  #Combine and return
+  #----- Combine ---------------------------------------------------------------
   combined_plot <- plot_grid(
     bird_plot,
-    ggdraw() + draw_plot(network_plot, x = 0.02, y = 0.02,
-                         width = 0.96, height = 0.96),
+    ggdraw() + draw_plot(network_plot, x = 0.02, y = 0.02, width = 0.96, height = 0.96),
     ncol = 2,
     rel_widths = c(bird_width, network_width)
   )
 
-  final_plot <- ggdraw() +
-    draw_plot(combined_plot, x = 0.02, y = 0, width = 0.96, height = 1)
-
-  return(final_plot)
+  ggdraw() + draw_plot(combined_plot, x = 0.02, y = 0, width = 0.96, height = 1)
 }
 ```
 
@@ -562,287 +715,109 @@ create_combined_network <- function(data, #dataset (inter_NA_int)
                                     focal_species_vector, #vector of three species scientific names
                                     layout = "fr", #geometric layout algorithm for plot
                                     image_size = 480, #size of bird image, options are 240, 320, 480, 900
-                                    edge_alpha = 0.5, #alpha value of interactions (transparency)
-                                    edge_width = 1.25, #linewidth of interactions
-                                    focal_node_size = 10, #size of species of interest
-                                    node_size = 8,#size of interacting species
-                                    node_stroke = 1.2, #node outline width
-                                    focal_node_stroke = 1.5, #focal species outline width
-                                    legend_text_size = 23, #interaction type text size
-                                    legend_line_size = 2, #size of lines in legend
-                                    curve_edges = FALSE, #set true for visualizing multiple int. between two species
-                                    cats = FALSE) { #set true to color by category instead of interaction type
+                                    curve_edges = FALSE) { #set true for visualizing multiple int. between two species
 
-  #Assign styles to each focal species
-  species_styles <- data.frame(
+  #----- Fixed layout constants ------------------------------------------------
+  #Edges
+  edge_alpha <- 0.8   #alpha value of interactions (transparency)
+  edge_width <- 1.25   #linewidth of interactions
+
+  #Nodes
+  focal_node_size <- 10   #size of species of interest
+  node_size <- 8   #size of interacting species
+  node_stroke <- 1.2   #node outline width
+  focal_node_stroke <- 1.5   #focal species outline width
+  network_margin <- 10   #margin around each network plot
+
+  #Legend
+  legend_text_size <- 35   #category text size
+  legend_line_size <- 5   #size of lines in legend
+
+  #Bird photo labels and symbol key
+  common_name_size <- 26   #common name text size
+  sci_name_size <- 24   #scientific name text size
+  symbol_size <- 8   #size of the node symbol shown under each photo
+  symbol_stroke <- 1.5   #outline width of that symbol
+
+  #Dashed dividers between columns
+  divider_width <- 0.8   #linewidth of divider lines
+
+  #----- Node styles -----------------------------------------------------------
+  styles <- data.frame(
     species = focal_species_vector,
     shape = c(23, 24, 22),
-    color = c("red", "blue", "gold"),
-    stringsAsFactors = FALSE
+    color = c("red", "blue", "gold")
   )
 
-  #Create lists to store components
-  bird_plots <- list()
-  network_plots <- list()
-  all_interactions <- c()  #Track all interaction types, used later in mutual legend
-  all_categories <- c()  #Track all categories when cats = TRUE
+  network_data_list <- lapply(focal_species_vector, get_focal_network_data, data = data)
 
-  #Loop through each focal species
-  for (i in seq_along(focal_species_vector)) {
-    focal_species <- focal_species_vector[i]
+  #One column per focal species: bird photo + network
+  bird_plots <- lapply(seq_along(focal_species_vector), function(i) {
+    sp <- focal_species_vector[i]
+    bird_info <- get_avicommons_image(sp, size = image_size)
 
-    #Filter interactions involving focal species
-    focal_interactions <- data %>%
-      filter(taxa1_clements == focal_species |
-               taxa2_clements == focal_species)
-
-    #Get network species and their interactions
-    network_species <- unique(c(focal_interactions$taxa1_clements,
-                                focal_interactions$taxa2_clements))
-
-    network_data <- data %>%
-      filter(taxa1_clements %in% network_species,
-             taxa2_clements %in% network_species) %>%
-      left_join(interaction_categories, by = "interaction")
-
-    #Track unique interactions/categories across all networks
-    all_interactions <- c(all_interactions, network_data$interaction)
-    if (cats) {
-      all_categories <- c(all_categories, as.character(network_data$category))
-    }
-
-    #Create graph with vertex and edge attributes
-    network_graph <- graph_from_data_frame(
-      d = network_data[, c("taxa1_clements", "taxa2_clements")],
-      vertices = NULL
-    )
-
-    #Identify which nodes are focal species
-    V(network_graph)$is_current_focal <- V(network_graph)$name == focal_species
-    V(network_graph)$is_other_focal <- V(network_graph)$name %in% focal_species_vector &
-      V(network_graph)$name != focal_species
-    V(network_graph)$is_regular <- !V(network_graph)$is_current_focal &
-      !V(network_graph)$is_other_focal
-
-    #Assign shapes and colors
-    V(network_graph)$node_shape <- sapply(V(network_graph)$name, function(sp) {
-      if (sp %in% species_styles$species) {
-        species_styles$shape[species_styles$species == sp]
-      } else {
-        21 #circle for non-focal species
-      }
-    })
-
-    V(network_graph)$node_color <- sapply(V(network_graph)$name, function(sp) {
-      if (sp %in% species_styles$species) {
-        species_styles$color[species_styles$species == sp]
-      } else {
-        "white" #white color for non-focal species
-      }
-    })
-
-    E(network_graph)$interaction <- network_data$interaction
-
-    #Add category attribute if using category colors
-    if (cats) {
-      E(network_graph)$category <- as.character(network_data$category)
-    }
-
-    #Get bird information
-    bird_info <- get_avicommons_image(focal_species, size = image_size)
-
-    #Build network plot
-    network_plot <- ggraph(network_graph, layout = layout)
-
-    #Add edges - color by category or interaction type
-    if (curve_edges) {
-      if (cats) {
-        network_plot <- network_plot +
-          geom_edge_fan(aes(color = category),
-                        strength = 0.75,
-                        width = edge_width,
-                        alpha = edge_alpha)
-      } else {
-        network_plot <- network_plot +
-          geom_edge_fan(aes(color = interaction),
-                        strength = 0.75,
-                        width = edge_width,
-                        alpha = edge_alpha)
-      }
-    } else {
-      if (cats) {
-        network_plot <- network_plot +
-          geom_edge_link(aes(color = category),
-                         width = edge_width,
-                         alpha = edge_alpha)
-      } else {
-        network_plot <- network_plot +
-          geom_edge_link(aes(color = interaction),
-                         width = edge_width,
-                         alpha = edge_alpha)
-      }
-    }
-
-    #Apply color scale based on cats parameter
-    if (cats) {
-      # Get unique category-color pairs from the actual network data
-      category_colors <- network_data %>%
-        filter(!is.na(category)) %>%
-        mutate(category = as.character(category)) %>%
-        select(category, category_color) %>%
-        distinct()
-
-      network_plot <- network_plot +
-        scale_edge_color_manual(values = setNames(category_colors$category_color,
-                                                  category_colors$category))
-    } else {
-      network_plot <- network_plot +
-        scale_edge_color_manual(values = setNames(interaction_categories$color,
-                                                  interaction_categories$interaction))
-    }
-
-    #Add nodes - current focal species
-    network_plot <- network_plot +
-      geom_node_point(data = function(x) x[x$is_current_focal, ],
-                      aes(shape = node_shape, fill = node_color),
-                      size = focal_node_size,
-                      stroke = focal_node_stroke,
-                      color = "black") +
-      scale_shape_identity() +
-      scale_fill_identity()
-
-    #Add nodes - other focal species
-    if (any(V(network_graph)$is_other_focal)) {
-      network_plot <- network_plot +
-        geom_node_point(data = function(x) x[x$is_other_focal, ],
-                        aes(shape = node_shape, fill = node_color),
-                        size = focal_node_size * 0.8,
-                        stroke = node_stroke,
-                        color = "black")
-    }
-
-    #Add nodes - regular species
-    network_plot <- network_plot +
-      geom_node_point(data = function(x) x[x$is_regular, ],
-                      shape = 21,
-                      color = "black",
-                      fill = "white",
-                      size = node_size,
-                      stroke = node_stroke)
-
-    #Apply theme - no legend
-    network_plot <- network_plot +
-      theme_void() +
-      theme(legend.position = "none", #this is done because a unified legend is used instead
-            plot.margin = margin(10, 10, 10, 10))
-
-    #Get the shape and color for this focal species
-    focal_shape <- species_styles$shape[species_styles$species == focal_species]
-    focal_color <- species_styles$color[species_styles$species == focal_species]
-
-    #Create a small ggplot with just the symbol
     symbol_plot <- ggplot() +
-      geom_point(aes(x = 0, y = 0),
-                 shape = focal_shape,
-                 fill = focal_color,
-                 color = "black",
-                 size = 8,
-                 stroke = 1.5) +
+      geom_point(aes(x = 0, y = 0), shape = styles$shape[i], fill = styles$color[i],
+                 color = "black", size = symbol_size, stroke = symbol_stroke) +
       theme_void() +
       coord_cartesian(xlim = c(-1, 1), ylim = c(-1, 1))
 
-    #Create bird image panel with symbol
-    bird_plot <- ggdraw() +
+    ggdraw() +
       draw_image(bird_info$url, x = 0, y = 0.15, width = 1, height = 0.85) +
-      draw_plot(symbol_plot, x = 0.68, y = 0.14, width = 0.08, height = 0.16) +
+      draw_plot(symbol_plot, x = 0.78, y = -0.06, width = 0.08, height = 0.16) +
       draw_label(bird_info$common_name,
-                 x = 0.5, y = 0.08, size = 26, fontface = "bold", hjust = 0.5) +
+                 x = 0.5, y = 0.08, size = common_name_size, fontface = "bold", hjust = 0.5) +
       draw_label(bird_info$scientific_name,
-                 x = 0.5, y = -0.02, size = 24, fontface = "italic", hjust = 0.5)
+                 x = 0.5, y = -0.02, size = sci_name_size, fontface = "italic", hjust = 0.5)
+  })
 
-    #Store components
-    bird_plots[[i]] <- bird_plot
-    network_plots[[i]] <- network_plot
-  }
 
-  #Create legend based on cats parameter
-  if (cats) {
-    #Get unique categories present across all three networks
-    unique_categories <- unique(all_categories)
+  network_plots <- lapply(seq_along(focal_species_vector), function(i) {
+    g <- build_network_graph(network_data_list[[i]], focal_species_vector[i], styles)
 
-    #Filter interaction_categories to only include present categories
-    legend_data <- interaction_categories %>%
-      select(category, category_color) %>%
-      distinct() %>%
-      mutate(category = as.character(category)) %>%
-      filter(category %in% unique_categories)
-
-    legend_data$category <- factor(legend_data$category,
-                                   levels = legend_data$category)
-
-    #Create a standalone legend plot with LINES
-    legend_plot <- ggplot(legend_data, aes(x = category, y = 1, color = category)) +
-      geom_line(size = legend_line_size) +
-      scale_color_manual(values = alpha(setNames(legend_data$category_color, legend_data$category), edge_alpha),
-                         name = "Interaction Category") +
+    ggraph(g, layout = layout) %>%
+      add_category_edges(curve_edges, edge_width, edge_alpha) %>%
+      add_network_nodes(focal_node_size, node_size, node_stroke, focal_node_stroke) +
       theme_void() +
-      theme(legend.position = "bottom",
-            legend.text = element_text(size = legend_text_size),
-            legend.box.margin = margin(t = 10, b = 5),
-            legend.title = element_blank()) +
-      guides(color = guide_legend(nrow = 2, byrow = TRUE, override.aes = list(size = 2)))
+      theme(legend.position = "none", #shared legend is used instead
+            plot.margin = margin(network_margin, network_margin, network_margin, network_margin))
+  })
 
-  } else {
-    #Get unique interactions present across all three networks
-    unique_interactions <- unique(all_interactions)
+  #Shared legend, only categories present in at least one network
+  present <- unique(unlist(lapply(network_data_list, `[[`, "category")))
+  palette <- get_category_palette()
+  palette <- palette[names(palette) %in% present]
 
-    #Filter interaction_categories to only include present interactions
-    legend_data <- interaction_categories %>%
-      filter(interaction %in% unique_interactions)
+  legend_data <- data.frame(category = factor(names(palette), levels = names(palette)))
 
-    legend_data$interaction <- factor(legend_data$interaction,
-                                      levels = legend_data$interaction)
+  legend_plot <- ggplot(legend_data, aes(x = category, y = 1, color = category, group = category)) +
+    geom_line(linewidth = legend_line_size) +
+    scale_color_manual(values = alpha(palette, edge_alpha)) +
+    theme_void() +
+    theme(legend.position = "bottom",
+          legend.text = element_text(size = legend_text_size),
+          legend.box.margin = margin(t = 10, b = 5),
+          legend.title = element_blank()) +
+    guides(color = guide_legend(nrow = 2, byrow = TRUE,
+                                override.aes = list(linewidth = legend_line_size)))
 
-    #Create a standalone legend plot with LINES
-    legend_plot <- ggplot(legend_data, aes(x = interaction, y = 1, color = interaction)) +
-      geom_line(size = legend_line_size) +
-      scale_color_manual(values = alpha(setNames(legend_data$color, legend_data$interaction), edge_alpha),
-                         name = "Interaction Type") +
-      theme_void() +
-      theme(legend.position = "bottom",
-            legend.text = element_text(size = legend_text_size),
-            legend.box.margin = margin(t = 10, b = 5),
-            legend.title = element_blank()) +
-      guides(color = guide_legend(nrow = 4, byrow = TRUE, override.aes = list(size = 2)))
-  }
-
-  #Extract just the legend
   legend_grob <- cowplot::get_legend(legend_plot)
 
-  #Arrange bird images in a row
-  bird_row <- plot_grid(plotlist = bird_plots, ncol = 3, rel_widths = c(1, 1, 1))
-
-  #Arrange network plots in a row
-  network_row <- plot_grid(plotlist = network_plots, ncol = 3, rel_widths = c(1, 1, 1))
-
-  #Add legend below networks
-  network_with_legend <- plot_grid(network_row, legend_grob,
-                                   ncol = 1,
+  #----- Assemble --------------------------------------------------------------
+  bird_row <- plot_grid(plotlist = bird_plots, ncol = 3)
+  network_row <- plot_grid(plotlist = network_plots, ncol = 3)
+  network_with_legend <- plot_grid(network_row, legend_grob, ncol = 1,
                                    rel_heights = c(1, 0.15))
 
-  #Combine birds and networks vertically
-  combined_plot <- plot_grid(bird_row, network_with_legend,
-                             ncol = 1,
+  combined_plot <- plot_grid(bird_row, network_with_legend, ncol = 1,
                              rel_heights = c(0.2, 0.8))
 
-  #Add dashed vertical lines between each bird/network column
-  final_plot <- ggdraw(combined_plot) +
+  #Dashed dividers between columns
+  ggdraw(combined_plot) +
     geom_segment(aes(x = 1/3, xend = 1/3, y = 0.15, yend = 1),
-                 linetype = "dashed", color = "black", linewidth = 0.8) +
+                 linetype = "dashed", color = "black", linewidth = divider_width) +
     geom_segment(aes(x = 2/3, xend = 2/3, y = 0.15, yend = 1),
-                 linetype = "dashed", color = "black", linewidth = 0.8)
-
-  return(final_plot)
+                 linetype = "dashed", color = "black", linewidth = divider_width)
 }
 ```
 

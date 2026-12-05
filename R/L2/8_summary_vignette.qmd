@@ -15,7 +15,7 @@ library(dplyr)
 library(stringr)
 set.seed(44)
 
-df <- read.csv(here::here("../AvianMetaNetwork-Working/L1/amn_cac.csv"))
+df <- read.csv(here::here("../MetaNetworksProject-Working/L1/amn_cac.csv"))
 spp <- read.csv(here::here("./data/L1/species_checklists/spp_clem_in_amn_cac.csv"))
 
 
@@ -125,55 +125,55 @@ entry_changes_pct <- round(sum(!is.na(df$entry_changes))/length(df$entry_changes
 
 ### Sanity Checks
 
--   Number of taxa in species list equals number of taxa in network: `r length(unique_taxa_list) == length(unique(spp$scientific.name))`
+- Number of taxa in species list equals number of taxa in network: `r length(unique_taxa_list) == length(unique(spp$scientific.name))`
 
--   Percent of interactions with entry changes: `r entry_changes_pct`%
+- Percent of interactions with entry changes: `r entry_changes_pct`%
 
 ### Taxa-level summary
 
--   Number of taxa (total): `r num_total_taxa`
+- Number of taxa (total): `r num_total_taxa`
 
--   Number of focal taxa: `r total_cac_taxa`
+- Number of focal taxa: `r total_cac_taxa`
 
--   Number of additional non-focal taxa: `r num_non_cac_taxa`
+- Number of additional non-focal taxa: `r num_non_cac_taxa`
 
 ### Species-level summary
 
--   Number of species (total): `r total_spp`
+- Number of species (total): `r total_spp`
 
--   Number of North American species: `r total_spp_cac`
+- Number of North American species: `r total_spp_cac`
 
--   Number of additional species: `r total_spp - total_spp_cac`
+- Number of additional species: `r total_spp - total_spp_cac`
 
--   Percent of world's bird spp (out of 11,145 spp): `r round(total_spp/11145*100, 2)`%
+- Percent of world's bird spp (out of 11,145 spp): `r round(total_spp/11145*100, 2)`%
 
 ### Genus/Family/Order-level summary
 
--   Number of North American orders: `r total_ord_cac`
+- Number of North American orders: `r total_ord_cac`
 
--   Number of additional orders: `r total_ord_non_cac`
+- Number of additional orders: `r total_ord_non_cac`
 
--   Number of North American families: `r total_fam_cac`
+- Number of North American families: `r total_fam_cac`
 
--   Number of additional families: `r total_fam_non_cac`
+- Number of additional families: `r total_fam_non_cac`
 
--   Number of North American genera:`r total_gen_cac`
+- Number of North American genera:`r total_gen_cac`
 
--   Number of additional genera: `r total_gen_non_cac`
+- Number of additional genera: `r total_gen_non_cac`
 
--   Number of total genera: `r total_gen`
+- Number of total genera: `r total_gen`
 
 ### Interactions summary
 
--   Total number of interaction types: `r length(unique(df$interaction))`
+- Total number of interaction types: `r length(unique(df$interaction))`
 
--   Number of documented pairwise interactions: `r num_intxns`
+- Number of documented pairwise interactions: `r num_intxns`
 
--   Number of unique pairwise interactions: `r nrow(unique_intxns)`
+- Number of unique pairwise interactions: `r nrow(unique_intxns)`
 
--   Number of unique pairwise interactions among focal taxa: `r nrow(unique_intxns_cac)`
+- Number of unique pairwise interactions among focal taxa: `r nrow(unique_intxns_cac)`
 
--   Percent of unique pairwise interactions among focal taxa: `r pct_unique_in_cac`%
+- Percent of unique pairwise interactions among focal taxa: `r pct_unique_in_cac`%
 
 #### Unique taxa1/taxa2/interaction combinations by interaction type:
 
@@ -191,7 +191,7 @@ df %>% left_join(interaction_categories) %>% group_by(category) %>% summarize(n=
 
 ### Species list summary
 
--   Total number of species in the North American Avian Interaction Taxa List: `r length(unique(spp$scientific_name_clements2024))`
+- Total number of species in the North American Avian Interaction Taxa List: `r length(unique(spp$scientific_name_clements2024))`
 
 # Interaction Data Exploratory Figures
 
@@ -202,6 +202,8 @@ source(here::here("R/lib/figure_processing.R"))
 ```
 
 ### Interaction Distribution Figure
+
+This figure represents the distribution of unique interactions in our dataset per interaction type.
 
 ```{r, fig.width=16, fig.height=10, out.width="100%"}
 #Defining the position of the brackets in the figure
@@ -266,43 +268,47 @@ ggplot(type_summ_total, aes(x = interaction, y = total, fill = interaction)) +
   ylab("") +
   coord_flip() +
   scale_y_continuous(expand = expansion(mult = c(0.05, 0.25)))
-
+#ggsave("data/L2/figssitro.png", dpi = 600, width = 16, height = 10, bg = "white")
 ```
 
 ### Interaction Phylogeny Figure
 
-```{r, fig.width=18, fig.height=10, out.width="100%"}
+This figure represents the richness of unique interactions for each family, focusing on focal (North American) species.
+
+```{r, fig.width=16, fig.height=10, out.width="100%"}
 #| warning: false
 
-plot_phylo_combined(
-  tree = NA_tree,
-  data = inter_NA_working,
-  value_col = "n_int",
-  label_offset = 5,
-  label_size = 5.25,
-  tip_size = 3,
-  min_species = 25,
-  legend_title = "Number of interactions"
-)
+#temporary taxonomy fix
+
+plot_phylo_combined(NAONLY_tree, inter_NAONLY_phylo, value_col = "n_int", legend_ticks = c(20, 50), scale_trans = "sqrt")
+#ggsave("data/L2/figs/phylo.png", dpi = 600, width = 18, height = 10, bg = "white")
+```
+
+The following two figures are supplements. The first is the same as the phylogeny above, but with all families labelled. The second represents the entire dataset, including non-focal interacting species.
+
+```{r, fig.width=16, fig.height=20, out.width="100%"}
+plot_phylo_combined(NAONLY_tree, inter_NAONLY_phylo, value_col = "n_int", legend_ticks = c(5, 10, 25), number_all = TRUE, label_dist = 0.15, label_size = 8, key_text_size = 5)
+#ggsave("data/L2/figs/phylosupp1.png", dpi = 600, width = 18, height = 20, bg = "white")
+
+plot_phylo_combined(NA_tree, inter_NA_phylo, value_col = "n_int", legend_ticks = c(5, 10, 25), number_all = TRUE,  label_dist = 0.23, label_size = 6, key_text_size = 5)
+#ggsave("data/L2/figs/phylosupp2.png", dpi = 600, width = 18, height = 20, bg = "white")
 ```
 
 ### Interaction Network Figure
 
+This function can be used to examing the interaction web for a single species.
+
 ```{r, fig.width=14, fig.height=6, out.width="100%"}
 set.seed(44)
-create_network(inter_NA_int, "Baeolophus inornatus", curve_edges = T, show_labels = F, cats = T)
+create_network(inter_NA_int, "Baeolophus inornatus", curve_edges = T, show_labels = F)
 ```
 
-```{r, message=F, fig.width=20, fig.height=15, out.width="100%"}
-#| warning: false
-
-set.seed(22)
-create_combined_network(inter_NA_int, c("Baeolophus inornatus", "Dryobates nuttallii", "Glaucidium gnoma"), curve_edges = T, cats = F)
-
-```
+This function creates an interaction web for multiple species!
 
 ```{r, message=F, fig.width=20, fig.height=15, out.width="100%"}
 
 set.seed(55)
-create_combined_network(inter_NA_int, c("Baeolophus inornatus", "Dryobates nuttallii", "Glaucidium gnoma"), curve_edges = T, cats = T, legend_text_size = 35, legend_line_size = 5)
+create_combined_network(inter_NA_int, c("Baeolophus inornatus", "Dryobates nuttallii", "Glaucidium gnoma"), curve_edges = T)
+
+#ggsave("data/L2/figs/network.png", dpi = 600, width = 20, height = 15, bg = "white")
 ```
