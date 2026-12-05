@@ -268,7 +268,7 @@ ggplot(type_summ_total, aes(x = interaction, y = total, fill = interaction)) +
   ylab("") +
   coord_flip() +
   scale_y_continuous(expand = expansion(mult = c(0.05, 0.25)))
-#ggsave("data/L2/figssitro.png", dpi = 600, width = 16, height = 10, bg = "white")
+#ggsave(here::here("data/L2/figs/distro.png"), dpi = 600, width = 16, height = 10, bg = "white")
 ```
 
 ### Interaction Phylogeny Figure
@@ -281,17 +281,17 @@ This figure represents the richness of unique interactions for each family, focu
 #temporary taxonomy fix
 
 plot_phylo_combined(NAONLY_tree, inter_NAONLY_phylo, value_col = "n_int", legend_ticks = c(20, 50), scale_trans = "sqrt")
-#ggsave("data/L2/figs/phylo.png", dpi = 600, width = 18, height = 10, bg = "white")
+#ggsave(here::here("data/L2/figs/phylo.png"), dpi = 600, width = 18, height = 10, bg = "white")
 ```
 
 The following two figures are supplements. The first is the same as the phylogeny above, but with all families labelled. The second represents the entire dataset, including non-focal interacting species.
 
 ```{r, fig.width=16, fig.height=20, out.width="100%"}
 plot_phylo_combined(NAONLY_tree, inter_NAONLY_phylo, value_col = "n_int", legend_ticks = c(5, 10, 25), number_all = TRUE, label_dist = 0.15, label_size = 8, key_text_size = 5)
-#ggsave("data/L2/figs/phylosupp1.png", dpi = 600, width = 18, height = 20, bg = "white")
+#ggsave(here::here("data/L2/figs/phylosupp1.png"), dpi = 600, width = 18, height = 20, bg = "white")
 
 plot_phylo_combined(NA_tree, inter_NA_phylo, value_col = "n_int", legend_ticks = c(5, 10, 25), number_all = TRUE,  label_dist = 0.23, label_size = 6, key_text_size = 5)
-#ggsave("data/L2/figs/phylosupp2.png", dpi = 600, width = 18, height = 20, bg = "white")
+#ggsave(here::here("data/L2/figs/phylosupp2.png"), dpi = 600, width = 18, height = 20, bg = "white")
 ```
 
 ### Interaction Network Figure
@@ -310,5 +310,5 @@ This function creates an interaction web for multiple species!
 set.seed(55)
 create_combined_network(inter_NA_int, c("Baeolophus inornatus", "Dryobates nuttallii", "Glaucidium gnoma"), curve_edges = T)
 
-#ggsave("data/L2/figs/network.png", dpi = 600, width = 20, height = 15, bg = "white")
+#ggsave(here::here("data/L2/figs/network.png"), dpi = 600, width = 20, height = 15, bg = "white")
 ```
