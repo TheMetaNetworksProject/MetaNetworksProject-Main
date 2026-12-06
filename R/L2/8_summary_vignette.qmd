@@ -230,14 +230,14 @@ bracket_data <- type_summ_total %>%
     type_summ_total %>%
       group_by(category) %>%
       slice(1) %>%
-      select(category, bracket_color = color),
+      select(category, bracket_color = category_color),
     by = "category"
   )
 
 ggplot(type_summ_total, aes(x = interaction, y = total, fill = interaction)) +
   theme_light() +
   geom_bar(stat = "identity") +
-  scale_fill_manual(values = setNames(interaction_categories$color,
+  scale_fill_manual(values = setNames(interaction_categories$category_color,
                                       interaction_categories$interaction)) +
   geom_text(aes(label = paste0(total, " (", unique, ")")), hjust = -0.2, size = 5.25) +
   #Bracket: lower bar
@@ -280,17 +280,17 @@ This figure represents the richness of unique interactions for each family, focu
 
 #temporary taxonomy fix
 
-plot_phylo_combined(NAONLY_tree, inter_NAONLY_phylo, value_col = "n_int", legend_ticks = c(20, 50), scale_trans = "sqrt")
+plot_phylo_combined(NAONLY_tree, inter_NAONLY_phylo, value_col = "n_int", legend_ticks = c(10, 25, 50, 75), scale_trans = "sqrt")
 #ggsave(here::here("data/L2/figs/phylo.png"), dpi = 600, width = 18, height = 10, bg = "white")
 ```
 
 The following two figures are supplements. The first is the same as the phylogeny above, but with all families labelled. The second represents the entire dataset, including non-focal interacting species.
 
 ```{r, fig.width=16, fig.height=20, out.width="100%"}
-plot_phylo_combined(NAONLY_tree, inter_NAONLY_phylo, value_col = "n_int", legend_ticks = c(5, 10, 25), number_all = TRUE, label_dist = 0.15, label_size = 8, key_text_size = 5)
+plot_phylo_combined(NAONLY_tree, inter_NAONLY_phylo, value_col = "n_int", legend_ticks = c(10, 25, 50, 75), scale_trans = "sqrt", number_all = TRUE, label_dist = 0.15, label_size = 8, key_text_size = 5)
 #ggsave(here::here("data/L2/figs/phylosupp1.png"), dpi = 600, width = 18, height = 20, bg = "white")
 
-plot_phylo_combined(NA_tree, inter_NA_phylo, value_col = "n_int", legend_ticks = c(5, 10, 25), number_all = TRUE,  label_dist = 0.23, label_size = 6, key_text_size = 5)
+plot_phylo_combined(NA_tree, inter_NA_phylo, value_col = "n_int", legend_ticks = c(5, 10, 25, 50), scale_trans = "sqrt", number_all = TRUE,  label_dist = 0.23, label_size = 6, key_text_size = 5)
 #ggsave(here::here("data/L2/figs/phylosupp2.png"), dpi = 600, width = 18, height = 20, bg = "white")
 ```
 
