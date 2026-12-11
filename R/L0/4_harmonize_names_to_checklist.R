@@ -1,210 +1,165 @@
-# TITLE:            harmonize_names_to_checklist.R
+# TITLE:            4_harmonize_names_to_checklist.R
 # PROJECT:          The MetaNetworks Project
 # AUTHORS:          Kelly Kapsar
 # COLLABORATORS:
-# DATA INPUT:       (1) crosswalk data.frame produced by taxa_build_gbif_crosswalk()
-#                       in harmonize_names_to_gbif.R -- one row per unique
-#                       MetaNetworks raw_name, already matched to GBIF AND
-#                       already through that script's own manual-review cycle
-#                       (taxa_export_gbif_review_template() /
-#                       taxa_apply_gbif_manual_matches() -- both now live
-#                       there, not here).
-#                   (2) a standardized checklist object from a checklist_load_*()
-#                       adapter below (default: AviList v2025 via avilistr).
-#                   (3) an optional 4_checklist_manual_matches.csv correction
-#                       CSV (created by this script, edited by hand, re-read
-#                       on the next run).
-# DATA OUTPUT:      one crosswalk data.frame: MetaNetworks name x GBIF match x
-#                   <checklist> match, with a method column per hop and a
-#                   resolved taxonomic hierarchy. 4_checklist_manual_matches.csv
-#                   (review template / correction registry for the checklist
-#                   hop, written to disk).
-# DATE:             initiated: 17 September 2026
-# OVERVIEW:         Extends the existing MetaNetworks -> GBIF crosswalk with a
-#                   second pass against a more current species checklist
-#                   (default AviList v2025). Handles the case where GBIF's
-#                   backbone lags a checklist update (e.g. Accipiter gentilis ->
-#                   Astur gentilis) AND the reverse case where MetaNetworks still
-#                   has the old name but GBIF has already resolved the synonym.
-#                   Generic over checklist source via a small adapter contract
-#                   (see section 1) so the same matching/manual-correction logic
-#                   works for AviList, a future plant checklist, etc.
-# REQUIRES:         harmonize_names_to_gbif.R must have already produced a
-#                   fully reviewed `crosswalk` -- built via
-#                   taxa_build_gbif_crosswalk(), flagged via
-#                   taxa_export_gbif_review_template(), and corrected via
-#                   taxa_apply_gbif_manual_matches() (all three now live in
-#                   that script) -- including its `query_name` column. dplyr,
-#                   stringr. avilistr only if using the default AviList
-#                   adapter.
-# NOTES:            avilistr's exact column names (Scientific_name, Taxon_rank,
-#                   Order, Family) were taken from the package's published docs
-#                   and NOT verified by running it -- check checklist_load_avilist()
-#                   against avilistr::avilist_metadata before the first real run.
-#                   AviList (as shipped by avilistr) appears to carry only
-#                   currently-recognized taxa, not a synonym table -- so "direct"
-#                   matching below can only succeed when a MetaNetworks name
-#                   already equals AviList's current spelling. That's exactly the
-#                   case this script needs to catch (Astur gentilis already in
-#                   MetaNetworks, GBIF backbone not yet updated), so it's fine,
-#                   but it means AviList can never "correct" an old MetaNetworks
-#                   name on its own the way GBIF's synonym table can -- that
-#                   still has to go through GBIF first (the via-GBIF fallback).
-#                   Subspecies and genus/family/order-level MetaNetworks names
-#                   are both matchable: checklist_load_avilist() pulls species
-#                   AND subspecies rows by default, and synthesizes genus/
-#                   family/order entries from their hierarchy columns (see
-#                   checklist_add_higher_ranks()) since AviList's own rows
-#                   don't obviously include those ranks as standalone entries.
-#                   A subspecies name that GBIF's backbone can only resolve to
-#                   its parent species (common -- backbone subspecies coverage
-#                   is patchy) needs a small companion change in
-#                   harmonize_names_to_gbif.R to be treated as "matched"
-#                   rather than flagged for manual review -- see the
-#                   "subspecies_expected" patch notes kept alongside that
-#                   script. Without that patch nothing here breaks, it's just
-#                   noisier: those rows land in needs_review_rank_mismatch and
-#                   get reviewed one at a time instead of auto-accepted.
-#                   This script was drafted without a working R install in the
-#                   authoring environment (no interpreter available to test
-#                   against) -- run it once on a small subset before trusting it
-#                   on the full name list, and treat any error as a starting
-#                   point for a fix rather than evidence the whole approach is
-#                   wrong.
-#                   UPDATE (21 September 2026): the GBIF-hop manual-match
-#                   tooling (taxa_lookup_gbif_usage(),
-#                   taxa_export_gbif_review_template(),
-#                   taxa_apply_gbif_manual_matches()) moved to
-#                   harmonize_names_to_gbif.R -- it's pure GBIF-crosswalk
-#                   logic with nothing checklist-specific about it, and
-#                   living there means the whole GBIF hop (build -> review ->
-#                   correct) finishes before this script ever runs, rather
-#                   than being interleaved with the checklist hop. Only the
-#                   checklist-hop registry (section 4 below) still lives here.
-#                   library(rgbif) was dropped from this file for the same
-#                   reason -- nothing left in this script calls it directly.
+# DATA INPUT:       (1) ./docs/master_metanetworks_gbif_crosswalk.csv -- the
+#                       reviewed MetaNetworks -> GBIF crosswalk.
+#                   (2) AviList-v2025-11Jun-extended.xlsx, from avilist.org.
+#                   (3) 4_checklist_manual_matches.csv -- corrections, written
+#                       by this script and edited by hand (optional).
+#                   (4) 3aux_clean_data_taxonomy_taxa_sources.csv -- which
+#                       datasheets each name came from, written by
+#                       3aux_clean_data_taxonomy.R (optional).
+# DATA OUTPUT:      ./docs/master_metanetworks_avilist_crosswalk.csv -- one row
+#                     per MetaNetworks name: the name as entered, the GBIF
+#                     taxon it resolved to, and the AviList taxon and Avibase
+#                     concept ID.
+#                   4_checklist_manual_matches.csv -- names needing review.
+# DATE:             initiated: 17 September 2026; last updated December 2026
+# OVERVIEW:         Adds a second hop to the GBIF crosswalk, matching each name
+#                   against a more current checklist (AviList v2025).
+#
+#                   Two things go wrong without it, in opposite directions.
+#                   GBIF's backbone can lag a checklist update, so MetaNetworks
+#                   already has Astur gentilis while GBIF still says Accipiter.
+#                   Or MetaNetworks has the old name and GBIF has already
+#                   resolved it. Matching twice, on the MetaNetworks name and
+#                   then on the GBIF-accepted one, catches both.
+#
+#                   MATCH ORDER, per name:
+#                     1. direct   -- query_name against AviList
+#                     2. via_gbif -- if 1 missed, final_canonicalName (the
+#                                    accepted GBIF name) against AviList
+#                     3. unmatched -> manual review
+#                   Both are exact, case-insensitive, whitespace-squished. No
+#                   rank aggregation anywhere: a row matches an AviList name or
+#                   it goes to review. Nothing is rolled up to a coarser taxon
+#                   to manufacture a match.
+#
+#                   HIERARCHY: kingdom..species merge AviList's over GBIF's,
+#                   whichever matched. The checklist_order/family/genus/species
+#                   columns are AviList's alone, NA where it did not match.
+#                   checklist_species is the parent binomial on a subspecies
+#                   row, which is what a species-level table joins on.
+#
+#                   IDENTIFIERS: Avibase IDs are circumscription IDs -- a
+#                   rename keeps one, a split or lump replaces it -- so they
+#                   are the only safe thing to join on across AviList
+#                   releases. AviList publishes them at species and subspecies
+#                   rank only, so checklist_id carries a minted
+#                   "avilist:<rank>:<name>" above species and avibase_id stays
+#                   NA there.
+#
+#                   MANUAL CORRECTIONS: the frozen-registry pattern used
+#                   elsewhere in this project. Export flags unmatched names,
+#                   a human fills in manual_checklist_id (or "NO_MATCH"), and
+#                   apply overrides the match. The CSV joins on raw_name, the
+#                   one identifier stable across the whole pipeline, and
+#                   carries checklist_source so one file serves several
+#                   checklists. Existing rows are never rewritten.
+#
+#                   Sections:
+#                     1. checklist adapter contract and the AviList adapter
+#                     2. exact matching against a checklist
+#                     3. orchestrator: GBIF crosswalk -> checklist crosswalk
+#                     4. manual corrections
+#                     5. the published layout
+# REQUIRES:         3aux_clean_data_taxonomy_harmonize_names_to_gbif.R must
+#                   have produced a fully reviewed crosswalk, including its
+#                   query_name and final_canonicalName columns. dplyr,
+#                   stringr, readxl.
+# NOTES:            AviList carries only currently-recognized taxa, no synonym
+#                   table, so a direct match only succeeds when a MetaNetworks
+#                   name already equals AviList's current spelling. AviList can
+#                   never correct an old name on its own the way GBIF's synonym
+#                   table can -- that is what the via-GBIF tier is for.
+#                   Column names changed in v2026 ("SCIENTIFIC NAME", "RANK",
+#                   "AVIBASE ID"), so that release needs its own adapter.
 
-library(avilistr)
 library(tidyverse)
 
-# =============================================================================
-# DESIGN NOTES (read before editing)
-# =============================================================================
-#
-# MATCH ORDER, per MetaNetworks name:
-#   1. direct_exact   -- MetaNetworks raw_name matched against the checklist's
-#                         own current names, unchanged. Wins when the checklist
-#                         is more current than GBIF (the Astur gentilis case).
-#   2. via_gbif_exact  -- if (1) fails, the GBIF-*resolved* name (the accepted
-#                         name GBIF's synonym table points to, when the raw name
-#                         is a GBIF synonym) is matched against the checklist
-#                         instead. Wins when GBIF is more current than
-#                         MetaNetworks but the checklist has since caught up too.
-#   3. unmatched       -- neither found anything; goes to manual review.
-#   Fuzzy matching is deliberately NOT reattempted at the checklist stage:
-#   GBIF's own fuzzy/synonym resolution already ran upstream in
-#   taxa_build_gbif_crosswalk(), so by the time a name reaches this script it's
-#   already as "cleaned up" as automation can make it. Re-fuzzing against a
-#   second, smaller checklist mostly just risks a wrong coincidental match. If
-#   you want it later, checklist_match_exact() is the place to add an
-#   agrep()-based fallback -- keep it gated behind a confidence check the same
-#   way the GBIF script gates FUZZY matches at confidence > 90.
-#
-# HIERARCHY SOURCE: use the checklist's hierarchy whenever the checklist was
-#   matched at all (direct OR via-GBIF -- both are exact matches, so both are
-#   equally trustworthy for this purpose), and fall back to GBIF's hierarchy
-#   only when nothing in the checklist matched. Reasoning: the whole point of
-#   harmonizing to a second checklist is that it's assumed more current than
-#   GBIF's backbone, so once you're confident you've found the checklist's
-#   entry for a name, its classification should supersede GBIF's for anything
-#   still pending a backbone update (e.g. genus reassignments). A light
-#   `hierarchy_conflict` flag records family-level disagreement between the two
-#   sources for audit, but never blocks anything -- consistent with the
-#   project's audit-driven-correction pattern (flag from real output, fix by
-#   hand, don't try to anticipate every case).
-#
-# MANUAL CORRECTIONS: a frozen-registry CSV for the checklist hop
-#   (aux_checklist_manual_matches.csv), built FROM pipeline output rather than
-#   anticipated -- same pattern as aux_scientific_name_corrections.csv /
-#   aux_schema_metadata.csv elsewhere in this project, and the same pattern
-#   the GBIF hop's own registry (aux_gbif_manual_matches.csv) uses in
-#   harmonize_names_to_gbif.R, where that hop's tooling now lives.
-#     taxa_export_checklist_review_template()  appends newly-flagged names to
-#                                       the CSV (never overwrites an existing
-#                                       row, so hand-entered matches are never
-#                                       clobbered)
-#     taxa_apply_checklist_manual_matches()    reads the CSV back in, overrides
-#                                       match results for rows it covers, and
-#                                       backfills their hierarchy automatically
-#                                       (you supply an ID, not a classification)
-#   Workflow: gbif_crosswalk arrives here already reviewed and corrected (its
-#   own build -> export -> hand-fill -> apply cycle already ran in
-#   harmonize_names_to_gbif.R) -> build checklist_crosswalk -> export the
-#   checklist review template -> fill in the CSV by hand (a manual id of
-#   "NO_MATCH" marks "reviewed, confirmed there isn't one" so it stops being
-#   re-flagged) -> apply corrections. The CSV joins on `raw_name`, the one
-#   identifier that's stable across the whole pipeline (unlike the
-#   intermediate query name, which can be either the raw name or a
-#   GBIF-resolved name depending on which hop mattered), and carries a
-#   `checklist_source` column so one file can serve several checklists over
-#   time without their corrections colliding.
-#
-# =============================================================================
+# ---- 1. Checklist adapter contract ------------------------------------------
+# Every source needs a checklist_load_<source>() returning a list with:
+#   $accepted  one row per recognized taxon: checklist_id, checklist_name,
+#              checklist_rank, kingdom..species (NA at ranks the source does
+#              not provide), plus any source-specific columns (avibase_id here)
+#   $synonyms  synonym_name + checklist_id, or NULL where the source ships no
+#              synonymy -- the AviList case
+# A new adapter is one function returning this shape; nothing else changes.
 
-# ---- 1. Checklist adapter contract -----------------------------------------
-# Every checklist source needs a checklist_load_<source>() function returning
-# a list with:
-#   $accepted  data.frame, one row per currently-recognized taxon, columns:
-#              checklist_id, checklist_name, checklist_rank,
-#              kingdom, phylum, class, order, family, genus, species
-#              (hierarchy columns NA where the checklist doesn't provide that
-#              rank -- e.g. AviList has no kingdom/phylum/class)
-#   $synonyms  data.frame or NULL. If the checklist ships its own synonymy,
-#              columns: synonym_name, checklist_id (of the accepted row it
-#              points to). NULL means "this checklist has no synonym table",
-#              which is the AviList case below.
-# Writing a new adapter (e.g. a plant checklist) means writing one function
-# that returns this shape -- nothing else in the script needs to change.
-
+# The extended workbook holds all five ranks as standalone rows (v2025: 46
+# order, 252 family, 2,376 genus, 11,131 species, 19,879 subspecies), so
+# genus/family/order names are matchable without synthesizing anything.
 checklist_load_avilist <- function(
-  rank_filter = c("species", "subspecies"),
-  include_higher_ranks = TRUE,
-  higher_ranks = c("genus", "family", "order")
+  path,
+  sheet = "AviList v2025 extended",
+  rank_filter = c("order", "family", "genus", "species", "subspecies")
 ) {
-  avilist <- avilistr::avilist_2025
+  avilist <- readxl::read_excel(path, sheet = sheet, col_types = "text")
+
+  required_cols <- c(
+    "Scientific_name",
+    "Taxon_rank",
+    "Order",
+    "Family",
+    "AvibaseID"
+  )
+  missing_cols <- setdiff(required_cols, names(avilist))
+  if (length(missing_cols) > 0) {
+    stop(
+      "checklist_load_avilist(): ",
+      path,
+      " sheet \"",
+      sheet,
+      "\" has no column(s): ",
+      paste(missing_cols, collapse = ", "),
+      ". Those are the AviList v2025 spellings; v2026 renames them to ",
+      "\"SCIENTIFIC NAME\", \"RANK\" and \"AVIBASE ID\" (uppercase, with ",
+      "spaces), so a newer release needs an adapter of its own.",
+      call. = FALSE
+    )
+  }
+
+  checklist_name <- stringr::str_squish(avilist$Scientific_name)
+  checklist_rank <- tolower(trimws(avilist$Taxon_rank))
+
+  # blank above species, where AviList publishes no ID
+  avibase_id <- trimws(as.character(avilist$AvibaseID))
+  avibase_id[avibase_id %in% c("", "n/a", "N/A", "NA")] <- NA_character_
 
   accepted <- data.frame(
-    # avilistr does not appear to publish a stable numeric taxon key in this
-    # package version -- the scientific name IS the identifier here. Swap this
-    # out if/when avilistr adds a persistent key.
-    checklist_id = avilist$Scientific_name,
-    checklist_name = avilist$Scientific_name,
-    checklist_rank = tolower(avilist$Taxon_rank),
+    avibase_id = avibase_id,
+    # the join key: the real ID where there is one, a minted surrogate above
+    # species. avibase_id stays NA there, so nothing invented is ever passed
+    # off as an Avibase ID.
+    checklist_id = dplyr::coalesce(
+      avibase_id,
+      paste0("avilist:", checklist_rank, ":", checklist_name)
+    ),
+    checklist_name = checklist_name,
+    checklist_rank = checklist_rank,
     kingdom = NA_character_,
     phylum = NA_character_,
     class = NA_character_,
-    order = avilist$Order,
-    family = avilist$Family,
-    genus = stringr::word(avilist$Scientific_name, 1),
-    # word(x, 1, 2) is the GENUS + SPECIES portion regardless of whether this
-    # row is itself species- or subspecies-rank -- a subspecies row's own
-    # (possibly trinomial) name lives in checklist_name/checklist_id, not here.
-    species = stringr::word(avilist$Scientific_name, 1, 2),
+    order = stringr::str_squish(avilist$Order),
+    family = stringr::str_squish(avilist$Family),
+    genus = stringr::word(checklist_name, 1),
+    # genus + species portion, whatever this row's own rank is; NA on a
+    # one-word name
+    species = stringr::word(checklist_name, 1, 2),
     stringsAsFactors = FALSE
   )
-  # blank out anything finer than each row's own rank (e.g. a genus-rank row
-  # should not carry a leftover `species` value) before rank_filter runs, in
-  # case avilist_2025 itself ships genus/family/order rows -- unconfirmed, see
-  # NOTES at the top of this file.
+
+  # the two derived columns above are nonsense on a higher-rank row (a family
+  # row would claim genus = "Struthionidae")
   accepted <- checklist_blank_finer_ranks(accepted)
 
   if (!is.null(rank_filter)) {
     accepted <- accepted[accepted$checklist_rank %in% rank_filter, ]
   }
-
-  if (include_higher_ranks && length(higher_ranks) > 0) {
-    accepted <- checklist_add_higher_ranks(accepted, ranks = higher_ranks)
-  }
+  accepted <- accepted[
+    !is.na(accepted$checklist_name) & accepted$checklist_name != "",
+  ]
 
   if (any(duplicated(accepted$checklist_name))) {
     warning(
@@ -216,15 +171,9 @@ checklist_load_avilist <- function(
   list(accepted = accepted, synonyms = NULL)
 }
 
-# ---- 1a. Rank-aware helpers shared by any checklist_load_*() adapter -------
-# Neither of these is AviList-specific -- they operate purely on the
-# standardized $accepted shape from section 1, so any adapter can call them.
-
-# Sets any hierarchy column finer than a row's own checklist_rank to NA (e.g.
-# a family-rank row keeps kingdom..family but has genus/species blanked).
-# Ranks this doesn't recognize (checklist_rank NA, or some other value the
-# source uses -- "hybrid", "form", etc.) are left untouched rather than
-# guessed at.
+# Sets every hierarchy column finer than a row's own rank to NA. Not
+# AviList-specific -- it works on the $accepted shape above, so any adapter can
+# call it. An unrecognized rank is left untouched rather than guessed at.
 checklist_blank_finer_ranks <- function(df) {
   rank_level <- c(
     kingdom = 1,
@@ -257,40 +206,11 @@ checklist_blank_finer_ranks <- function(df) {
   df
 }
 
-# Synthesizes one checklist row per distinct genus/family/order value found
-# in `accepted`'s hierarchy columns, so a bare "Accipiter" or "Accipitridae"
-# in MetaNetworks can get an exact match even when the source checklist only
-# ships species/subspecies rows (as AviList's published docs suggest, though
-# this wasn't independently confirmed -- if avilist_2025 turns out to already
-# have its own genus/family/order rows, they're excluded upstream by
-# rank_filter and these synthesized ones are used instead, so behavior is the
-# same either way).
-checklist_add_higher_ranks <- function(
-  accepted,
-  ranks = c("genus", "family", "order")
-) {
-  synthesized <- lapply(ranks, function(r) {
-    values <- unique(accepted[[r]])
-    values <- values[!is.na(values) & values != ""]
-    if (length(values) == 0) {
-      return(NULL)
-    }
+# ---- 2. Exact matching ------------------------------------------------------
 
-    rows <- accepted[match(values, accepted[[r]]), ]
-    rows$checklist_id <- values
-    rows$checklist_name <- values
-    rows$checklist_rank <- r
-    rows
-  })
-
-  combined <- dplyr::bind_rows(accepted, synthesized)
-  checklist_blank_finer_ranks(combined)
-}
-
-# ---- 2. Exact match a vector of names against a standardized checklist -----
-# Case-insensitive, whitespace-trimmed exact match only (see design notes for
-# why fuzzy isn't attempted here). Checks $accepted first, then $synonyms if
-# present. Returns one row per input name (NA columns where nothing matched).
+# Case-insensitive, whitespace-squished exact match. $accepted first, then
+# $synonyms if the source has one. One row out per name in, NA where nothing
+# matched.
 checklist_match_exact <- function(query_names, checklist) {
   key_query <- tolower(stringr::str_squish(query_names))
   accepted_key <- tolower(stringr::str_squish(
@@ -301,7 +221,9 @@ checklist_match_exact <- function(query_names, checklist) {
   result <- data.frame(
     query_name = query_names,
     checklist_id = checklist$accepted$checklist_id[idx],
+    avibase_id = checklist$accepted$avibase_id[idx],
     checklist_name = checklist$accepted$checklist_name[idx],
+    checklist_rank = checklist$accepted$checklist_rank[idx],
     checklist_match_source = dplyr::if_else(
       !is.na(idx),
       "accepted",
@@ -331,7 +253,11 @@ checklist_match_exact <- function(query_names, checklist) {
       result$checklist_id[rows] <- checklist$accepted$checklist_id[
         accepted_via_syn
       ]
+      result$avibase_id[rows] <- checklist$accepted$avibase_id[accepted_via_syn]
       result$checklist_name[rows] <- checklist$accepted$checklist_name[
+        accepted_via_syn
+      ]
+      result$checklist_rank[rows] <- checklist$accepted$checklist_rank[
         accepted_via_syn
       ]
       result$checklist_match_source[rows] <- dplyr::if_else(
@@ -352,79 +278,41 @@ checklist_match_exact <- function(query_names, checklist) {
   result
 }
 
-# ---- 3. Orchestrator: GBIF crosswalk -> <checklist> crosswalk --------------
+# ---- 3. Orchestrator: GBIF crosswalk -> checklist crosswalk -----------------
+
+# Keeps every intermediate column (direct_*, via_gbif_*) so a disagreement can
+# be traced back to the hop that caused it; section 5 trims for publication.
 taxa_build_checklist_crosswalk <- function(
   gbif_crosswalk, # output of taxa_build_gbif_crosswalk(), already reviewed
   checklist, # a checklist_load_*() result
   checklist_source # short label, e.g. "avilist_2025" -- stamped into output
-  # and used to key the manual-corrections CSV
 ) {
   stopifnot(all(
-    c("raw_name", "query_name", "final_usageKey", "match_status") %in%
+    c(
+      "raw_name",
+      "query_name",
+      "final_usageKey",
+      "final_canonicalName",
+      "match_status"
+    ) %in%
       names(gbif_crosswalk)
   ))
 
-  # ---- 3a. the GBIF-resolved name to match the checklist against -----------
-  # Confirmed against GBIF's live match API (2026-09-17) at two rank levels:
-  #   - species-rank synonym "Dendroica coronata" -> `species` comes back
-  #     "Setophaga coronata" (the ACCEPTED name; speciesKey == acceptedUsageKey)
-  #   - genus-rank synonym "Dendroica" -> there's no `species` value at all
-  #     (nothing exists at species rank to report), but `genus` comes back
-  #     "Setophaga" (again the accepted name)
-  #   In both cases canonicalName/scientificName keep the QUERIED synonym's
-  #   own spelling ("Dendroica coronata" / "Dendroica"), never the accepted one.
-  # So the accepted name always lives in whichever hierarchy column matches
-  # the matched taxon's OWN rank -- species for a species-rank match, genus
-  # for a genus-rank match, and so on -- not always in `species`. An earlier
-  # version of this line only checked `species`, which is right for the
-  # ordinary Accipiter/Astur species-level case but silently fell back to the
-  # stale synonym name (via canonicalName) for a genus/family/order-level
-  # synonym -- exactly the case genus-level matching exists to catch.
-  # coalesce() picks the finest non-NA hierarchy column, which is always the
-  # matched taxon's own rank whether or not it's a synonym: no live lookup
-  # needed, and it's the same "finest non-NA wins" rule
-  # checklist_blank_finer_ranks() already applies on the checklist side.
-  col_or_na <- function(col) {
-    if (col %in% names(gbif_crosswalk)) {
-      gbif_crosswalk[[col]]
-    } else {
-      rep(NA_character_, nrow(gbif_crosswalk))
-    }
-  }
+  # the GBIF hop already resolved this: final_canonicalName is the ACCEPTED
+  # taxon's own name at its own rank (trinomials included), where
+  # canonicalName keeps the queried spelling
+  gbif_resolved_name <- gbif_crosswalk$final_canonicalName
 
-  gbif_resolved_name <- dplyr::coalesce(
-    col_or_na("species"),
-    col_or_na("genus"),
-    col_or_na("family"),
-    col_or_na("order"),
-    col_or_na("class"),
-    col_or_na("phylum"),
-    col_or_na("kingdom"),
-    gbif_crosswalk$canonicalName
-  )
-  # canonicalName is the last resort, for a row where GBIF returned no
-  # classification at all (e.g. needs_manual_id) -- that keeps
-  # gbif_resolved_name non-NA where possible, but a row like that will still
-  # be "unmatched" against the checklist and land in the review CSV, which is
-  # the right outcome for a name GBIF itself couldn't place.
-
-  # ---- 3b. which rows are even eligible for checklist matching -------------
-  # Genus/family/order-level names ARE matchable now that the checklist
-  # carries synthesized higher-rank entries (see checklist_add_higher_ranks())
-  # -- only cf./aff./morphospecies codes are structurally never going to match
-  # anything, so only "excluded" is kept out of "unmatched" review.
+  # cf./aff./morphospecies codes can never match anything; everything else,
+  # higher ranks included, is worth attempting
   eligible <- !(gbif_crosswalk$name_category %in% "excluded")
 
-  # ---- 3c. tier 1: direct match on the cleaned MetaNetworks name -----------
-  # Uses query_name, not raw_name: query_name is the same cleaned-up string
-  # taxa_build_gbif_crosswalk() itself sent to GBIF (whitespace-squished, and
-  # for higher_rank_expected rows, with a trailing "sp."/"unid." stripped) --
-  # matching on raw_name here would silently fail a bare-genus entry like
-  # "Accipiter sp." against the checklist's "Accipiter" row.
+  # tier 1 uses query_name, not raw_name -- it is the cleaned string the GBIF
+  # hop itself sent, with any trailing "sp."/"unid." already stripped, so a
+  # bare-genus entry can hit the checklist's genus row
   direct <- checklist_match_exact(gbif_crosswalk$query_name, checklist)
   names(direct) <- paste0("direct_", names(direct))
 
-  # ---- 3d. tier 2: match on the GBIF-resolved name, only where tier 1 missed
   via_gbif <- checklist_match_exact(gbif_resolved_name, checklist)
   names(via_gbif) <- paste0("via_gbif_", names(via_gbif))
 
@@ -450,9 +338,14 @@ taxa_build_checklist_crosswalk <- function(
         direct_checklist_id,
         via_gbif_checklist_id
       ),
+      avibase_id = dplyr::coalesce(direct_avibase_id, via_gbif_avibase_id),
       checklist_name = dplyr::coalesce(
         direct_checklist_name,
         via_gbif_checklist_name
+      ),
+      checklist_rank = dplyr::coalesce(
+        direct_checklist_rank,
+        via_gbif_checklist_rank
       ),
       hierarchy_source = dplyr::if_else(
         !is.na(checklist_id),
@@ -463,49 +356,133 @@ taxa_build_checklist_crosswalk <- function(
       phylum = dplyr::coalesce(direct_phylum, via_gbif_phylum, phylum),
       class = dplyr::coalesce(direct_class, via_gbif_class, class),
       order = dplyr::coalesce(direct_order, via_gbif_order, order),
-      # staged separately (not overwritten yet) so hierarchy_conflict below can
-      # compare against the still-original GBIF family in this same mutate()
-      family_checklist = dplyr::coalesce(direct_family, via_gbif_family),
+      # the checklist's OWN hierarchy, with no GBIF fallback -- NA wherever
+      # the checklist did not match. checklist_species is the parent binomial
+      # on a subspecies row (AviList's species column is word(name, 1, 2)) and
+      # the name itself on a species row, so it is the key for joining a
+      # species-level table to a crosswalk that holds subspecies. NA above
+      # genus, where there is no binomial to have.
+      checklist_order = dplyr::coalesce(direct_order, via_gbif_order),
+      checklist_family = dplyr::coalesce(direct_family, via_gbif_family),
+      checklist_genus = dplyr::coalesce(direct_genus, via_gbif_genus),
+      checklist_species = dplyr::coalesce(direct_species, via_gbif_species),
       genus_final = dplyr::coalesce(direct_genus, via_gbif_genus, genus),
       species_final = dplyr::coalesce(
         direct_species,
         via_gbif_species,
         species
       ),
-      # family is the rank most likely to move under an AOS-type reassignment
-      # (the Accipiter/Astur case is a genus move, but family-level splits
-      # happen too) -- flag disagreement for a human to glance at, never block.
-      hierarchy_conflict = !is.na(family_checklist) &
+      # family is the rank most likely to move under an AOS-type
+      # reassignment -- flag disagreement for a human, never block. Compared
+      # here, before the merged `family` below overwrites the GBIF value.
+      hierarchy_conflict = !is.na(checklist_family) &
         !is.na(family) &
-        tolower(family_checklist) != tolower(family)
+        tolower(checklist_family) != tolower(family)
     ) |>
     dplyr::mutate(
-      family = dplyr::coalesce(family_checklist, family),
+      family = dplyr::coalesce(checklist_family, family),
       genus = genus_final,
       species = species_final
     ) |>
-    dplyr::select(-family_checklist, -genus_final, -species_final)
+    dplyr::select(-genus_final, -species_final)
 
   crosswalk
 }
 
-# ---- 4. Manual corrections: checklist hop -----------------------------------
-# Same frozen-registry pattern as the GBIF hop's registry in
-# harmonize_names_to_gbif.R, keyed additionally by checklist_source so one
-# CSV can serve several checklists over time. Uses base-R subsetting (not
-# dplyr::filter) for the checklist_source comparisons below on purpose: the
-# function argument and the data column share the name "checklist_source",
-# and dplyr's data-masking would otherwise silently resolve
-# `checklist_source == checklist_source` against the DATA COLUMN on both
-# sides (an always-true tautology) once that column exists in the data.
+# ---- 4. Manual corrections --------------------------------------------------
+# Base-R subsetting rather than dplyr::filter() for the checklist_source
+# comparisons below, on purpose: the argument and the data column share that
+# name, and data-masking would resolve both sides to the column once it exists.
+
+# Which datasheets each name was typed into, so a reviewer can go find the one
+# to fix. Written by harmonize_taxonomy_gbif() in 3aux_clean_data_taxonomy.R,
+# which runs downstream of standardize_taxon_names() -- 2_harmonized_df.rds is
+# saved before that, so its names no longer join to the crosswalk's raw_name.
+checklist_load_taxa_sources <- function(
+  path = "./R/L0/3aux_clean_data_taxonomy_taxa_sources.csv"
+) {
+  taxa <- utils::read.csv(
+    path,
+    stringsAsFactors = FALSE,
+    colClasses = "character"
+  )
+
+  missing_cols <- setdiff(
+    c("raw_name", "taxa_group", "source_file"),
+    names(taxa)
+  )
+  if (length(missing_cols) > 0) {
+    stop(
+      "checklist_load_taxa_sources(): ",
+      path,
+      " has no column(s): ",
+      paste(missing_cols, collapse = ", "),
+      call. = FALSE
+    )
+  }
+
+  taxa[!is.na(taxa$raw_name) & taxa$raw_name != "", ]
+}
+
+# Collapses taxa to one row per raw_name -- the registry's key, and what keeps
+# the join below from duplicating a name used under two taxa_groups.
+checklist_review_context <- function(taxa) {
+  join_distinct <- function(x) {
+    x <- sort(unique(x[!is.na(x) & x != ""]))
+    if (length(x) == 0) NA_character_ else paste(x, collapse = "; ")
+  }
+
+  if (!"source_file" %in% names(taxa)) {
+    taxa$source_file <- NA_character_
+  }
+
+  taxa |>
+    dplyr::filter(!is.na(raw_name)) |>
+    dplyr::group_by(raw_name) |>
+    dplyr::summarise(
+      source_files = join_distinct(source_file),
+      .groups = "drop"
+    ) |>
+    as.data.frame()
+}
+
+# Appends newly-flagged names to the CSV. Rows already there are left exactly
+# as they are, so hand-entered matches are never clobbered -- to re-flag one
+# (to pick up a column added later, say) delete it by hand. `taxa` is optional
+# and only fills source_files.
 taxa_export_checklist_review_template <- function(
   checklist_crosswalk,
   checklist_source,
-  path
+  path,
+  taxa = NULL
 ) {
   flagged <- checklist_crosswalk |>
     dplyr::filter(metanetworks_to_checklist_method == "unmatched") |>
     dplyr::distinct(raw_name, query_name, gbif_resolved_name, checklist_source)
+
+  context <- if (is.null(taxa)) {
+    data.frame(
+      raw_name = character(0),
+      source_files = character(0),
+      stringsAsFactors = FALSE
+    )
+  } else {
+    checklist_review_context(taxa)
+  }
+  flagged <- dplyr::left_join(flagged, context, by = "raw_name")
+
+  n_without_context <- sum(is.na(flagged$source_files))
+  if (!is.null(taxa) && n_without_context > 0) {
+    warning(
+      "taxa_export_checklist_review_template(): ",
+      n_without_context,
+      " of ",
+      nrow(flagged),
+      " flagged name(s) had no match in `taxa` -- source_files left blank ",
+      "for those rows. If that is most of them, `taxa` was probably built ",
+      "from datasheets that had not been through standardize_taxon_names()."
+    )
+  }
 
   existing <- if (file.exists(path)) {
     utils::read.csv(path, stringsAsFactors = FALSE, colClasses = "character")
@@ -515,12 +492,17 @@ taxa_export_checklist_review_template <- function(
       query_name = character(0),
       gbif_resolved_name = character(0),
       checklist_source = character(0),
+      source_files = character(0),
       manual_checklist_id = character(0),
       manual_checklist_name = character(0),
       notes = character(0),
       date_added = character(0),
       stringsAsFactors = FALSE
     )
+  }
+  # a CSV written before source_files existed still binds cleanly
+  if (!"source_files" %in% names(existing)) {
+    existing$source_files <- NA_character_
   }
 
   already_covered <- existing[
@@ -556,6 +538,12 @@ taxa_export_checklist_review_template <- function(
   invisible(updated)
 }
 
+# Reads the CSV back, overrides the match for rows it covers, and backfills
+# the name, rank, Avibase id and hierarchy from the checklist -- a reviewer
+# supplies one identifier, not a classification. That identifier can be an
+# Avibase id in manual_checklist_id or a scientific name in
+# manual_checklist_name; either column alone is enough. "NO_MATCH" records
+# "looked, there isn't one" so the name stops being re-flagged.
 taxa_apply_checklist_manual_matches <- function(
   checklist_crosswalk,
   checklist,
@@ -578,18 +566,94 @@ taxa_apply_checklist_manual_matches <- function(
   )
   corrections <- corrections[
     !is.na(corrections$checklist_source) &
-      corrections$checklist_source == checklist_source &
-      !is.na(corrections$manual_checklist_id) &
-      corrections$manual_checklist_id != "",
+      corrections$checklist_source == checklist_source,
   ]
+
+  # A reviewer may fill in manual_checklist_id (an Avibase id, or a minted
+  # "avilist:<rank>:<name>" above species), or manual_checklist_name, or both.
+  # Whichever is there becomes the lookup key, so a reviewer who only knows the
+  # name never has to go find an id.
+  blank_to_na <- function(x) {
+    if (is.null(x)) {
+      return(rep(NA_character_, nrow(corrections)))
+    }
+    x <- trimws(x)
+    x[x == ""] <- NA_character_
+    x
+  }
+  manual_key <- dplyr::coalesce(
+    blank_to_na(corrections$manual_checklist_id),
+    blank_to_na(corrections$manual_checklist_name)
+  )
+
+  corrections <- corrections[!is.na(manual_key), ]
+  manual_key <- manual_key[!is.na(manual_key)]
   if (nrow(corrections) == 0) {
     return(checklist_crosswalk)
   }
 
-  hier_idx <- match(
-    corrections$manual_checklist_id,
-    checklist$accepted$checklist_id
+  # the join below is on raw_name alone, so two rows for one name would
+  # duplicate every crosswalk row they touch
+  duplicated_names <- unique(corrections$raw_name[
+    duplicated(corrections$raw_name)
+  ])
+  if (length(duplicated_names) > 0) {
+    stop(
+      "taxa_apply_checklist_manual_matches(): ",
+      path,
+      " has more than one row for checklist_source \"",
+      checklist_source,
+      "\" and raw_name: ",
+      paste(duplicated_names, collapse = ", "),
+      ". Delete the extra row(s) by hand.",
+      call. = FALSE
+    )
+  }
+
+  # try the key as an id first, then as a name
+  hier_idx <- match(manual_key, checklist$accepted$checklist_id)
+  by_name <- is.na(hier_idx) & manual_key != "NO_MATCH"
+  if (any(by_name)) {
+    hier_idx[by_name] <- match(
+      tolower(stringr::str_squish(manual_key[by_name])),
+      tolower(stringr::str_squish(checklist$accepted$checklist_name))
+    )
+  }
+
+  # neither a known id nor a known name: a typo, which would otherwise write a
+  # row of NAs over a perfectly good automated match
+  unresolved <- is.na(hier_idx) & manual_key != "NO_MATCH"
+  if (any(unresolved)) {
+    warning(
+      "taxa_apply_checklist_manual_matches(): ",
+      sum(unresolved),
+      " manual entr(ies) matched no checklist_id and no checklist_name, and ",
+      "were skipped: ",
+      paste(unique(manual_key[unresolved]), collapse = ", ")
+    )
+    corrections <- corrections[!unresolved, ]
+    manual_key <- manual_key[!unresolved]
+    hier_idx <- hier_idx[!unresolved]
+    if (nrow(corrections) == 0) {
+      return(checklist_crosswalk)
+    }
+  }
+
+  # everything below comes from the checklist row the key resolved to, the
+  # name included -- what a reviewer typed into manual_checklist_name is how
+  # they found the taxon, not the spelling to publish. "NO_MATCH" resolves to
+  # nothing and keeps its own value.
+  corrections$manual_checklist_id <- dplyr::coalesce(
+    checklist$accepted$checklist_id[hier_idx],
+    manual_key
   )
+  corrections$avibase_id <- checklist$accepted$avibase_id[hier_idx]
+  corrections$checklist_name <- checklist$accepted$checklist_name[hier_idx]
+  corrections$checklist_rank <- checklist$accepted$checklist_rank[hier_idx]
+  corrections$checklist_order <- checklist$accepted$order[hier_idx]
+  corrections$checklist_family <- checklist$accepted$family[hier_idx]
+  corrections$checklist_genus <- checklist$accepted$genus[hier_idx]
+  corrections$checklist_species <- checklist$accepted$species[hier_idx]
   corrections$kingdom <- checklist$accepted$kingdom[hier_idx]
   corrections$phylum <- checklist$accepted$phylum[hier_idx]
   corrections$class <- checklist$accepted$class[hier_idx]
@@ -604,7 +668,13 @@ taxa_apply_checklist_manual_matches <- function(
         dplyr::select(
           raw_name,
           manual_checklist_id,
-          manual_checklist_name,
+          avibase_id,
+          checklist_name,
+          checklist_rank,
+          checklist_order,
+          checklist_family,
+          checklist_genus,
+          checklist_species,
           kingdom,
           phylum,
           class,
@@ -624,10 +694,40 @@ taxa_apply_checklist_manual_matches <- function(
         manual_checklist_id,
         checklist_id
       ),
+      avibase_id = dplyr::if_else(
+        is_manual_match,
+        avibase_id_manual,
+        avibase_id
+      ),
       checklist_name = dplyr::if_else(
         is_manual_match,
-        manual_checklist_name,
+        checklist_name_manual,
         checklist_name
+      ),
+      checklist_rank = dplyr::if_else(
+        is_manual_match,
+        checklist_rank_manual,
+        checklist_rank
+      ),
+      checklist_order = dplyr::if_else(
+        is_manual_match,
+        checklist_order_manual,
+        checklist_order
+      ),
+      checklist_family = dplyr::if_else(
+        is_manual_match,
+        checklist_family_manual,
+        checklist_family
+      ),
+      checklist_genus = dplyr::if_else(
+        is_manual_match,
+        checklist_genus_manual,
+        checklist_genus
+      ),
+      checklist_species = dplyr::if_else(
+        is_manual_match,
+        checklist_species_manual,
+        checklist_species
       ),
       kingdom = dplyr::if_else(is_manual_match, kingdom_manual, kingdom),
       phylum = dplyr::if_else(is_manual_match, phylum_manual, phylum),
@@ -649,7 +749,13 @@ taxa_apply_checklist_manual_matches <- function(
     ) |>
     dplyr::select(
       -manual_checklist_id,
-      -manual_checklist_name,
+      -checklist_name_manual,
+      -avibase_id_manual,
+      -checklist_rank_manual,
+      -checklist_order_manual,
+      -checklist_family_manual,
+      -checklist_genus_manual,
+      -checklist_species_manual,
       -is_no_match,
       -is_manual_match,
       -kingdom_manual,
@@ -662,20 +768,65 @@ taxa_apply_checklist_manual_matches <- function(
     )
 }
 
+# ---- 5. The published layout ------------------------------------------------
+# Selects columns; rows are untouched. One row per (raw_name, taxa_group) is
+# already guaranteed -- taxa_update_gbif_crosswalk() asserts that key is unique
+# and section 3 only cbind()s onto it.
+taxa_checklist_published_cols <- function() {
+  c(
+    # the key, and the MetaNetworks name as entered and as queried
+    "raw_name",
+    "taxa_group",
+    "query_name",
+    # what GBIF resolved it to
+    "final_canonicalName",
+    "final_rank",
+    "final_usageKey",
+    # what the checklist resolved it to
+    "checklist_source",
+    "checklist_name",
+    "checklist_rank",
+    "avibase_id",
+    "checklist_id",
+    # the checklist's own hierarchy. checklist_species is the parent binomial
+    # on a subspecies row, so a species-level table joins on it directly.
+    "checklist_order",
+    "checklist_family",
+    "checklist_genus",
+    "checklist_species",
+    # which hop did it, so an exact hit is distinguishable from a hand match
+    "metanetworks_to_checklist_method"
+  )
+}
+
+# A missing column is an error, not a silent omission -- a dropped identifier
+# should stop a release.
+taxa_checklist_published_crosswalk <- function(checklist_crosswalk) {
+  wanted <- taxa_checklist_published_cols()
+  missing_cols <- setdiff(wanted, names(checklist_crosswalk))
+  if (length(missing_cols) > 0) {
+    stop(
+      "taxa_checklist_published_crosswalk(): missing column(s): ",
+      paste(missing_cols, collapse = ", "),
+      call. = FALSE
+    )
+  }
+  checklist_crosswalk[, wanted, drop = FALSE]
+}
+
 # =============================================================================
 # EXAMPLE USAGE
 # =============================================================================
-# gbif_crosswalk arrives here already built AND reviewed -- its
-# build -> export -> hand-fill -> apply cycle (taxa_build_gbif_crosswalk() ->
-# taxa_export_gbif_review_template() -> aux_gbif_manual_matches.csv ->
-# taxa_apply_gbif_manual_matches()) all happens in harmonize_names_to_gbif.R
-# now. Nothing here should be rebuilding or re-correcting the GBIF hop.
-#
-gbif_crosswalk <- read.csv(
-  "./docs/master_metanetworks_gbif_crosswalk.csv"
-) # from harmonize_names_to_gbif.R, already reviewed
+# The GBIF hop's own build -> export -> hand-fill -> apply cycle has already
+# run in 3aux_clean_data_taxonomy_harmonize_names_to_gbif.R. Nothing here
+# rebuilds or re-corrects it.
 
-avilist <- checklist_load_avilist()
+gbif_crosswalk <- read.csv("./docs/master_metanetworks_gbif_crosswalk.csv") |>
+  filter(taxa_group == "bird")
+
+avilist <- checklist_load_avilist(
+  "./docs/checklists/AviList-v2025-11Jun-extended.xlsx"
+)
 
 checklist_crosswalk <- taxa_build_checklist_crosswalk(
   gbif_crosswalk = gbif_crosswalk,
@@ -683,15 +834,20 @@ checklist_crosswalk <- taxa_build_checklist_crosswalk(
   checklist_source = "avilist_2025"
 )
 
-# flag anything that still needs a human:
+# flag anything that still needs a human. `taxa` only fills source_files; drop
+# it and that column is written as NA.
+taxa <- checklist_load_taxa_sources(
+  "./R/L0/3aux_clean_data_taxonomy_taxa_sources.csv"
+)
+
 taxa_export_checklist_review_template(
   checklist_crosswalk,
   "avilist_2025",
-  "./R/L0/4_checklist_manual_matches.csv"
+  "./R/L0/4_checklist_manual_matches.csv",
+  taxa = taxa
 )
 
-# ... fill in aux_checklist_manual_matches.csv by hand, then re-run with
-# corrections applied:
+# ... fill in the CSV by hand, then re-run with corrections applied:
 checklist_crosswalk <- taxa_apply_checklist_manual_matches(
   checklist_crosswalk,
   avilist,
@@ -699,24 +855,11 @@ checklist_crosswalk <- taxa_apply_checklist_manual_matches(
   "./R/L0/4_checklist_manual_matches.csv"
 )
 
-# final columns of interest:
-checklist_crosswalk |>
-  dplyr::select(
-    raw_name,
-    final_usageKey,
-    canonicalName,
-    match_status,
-    checklist_source,
-    checklist_id,
-    checklist_name,
-    metanetworks_to_checklist_method,
-    hierarchy_source,
-    hierarchy_conflict,
-    kingdom,
-    phylum,
-    class,
-    order,
-    family,
-    genus,
-    species
-  )
+published <- taxa_checklist_published_crosswalk(checklist_crosswalk)
+
+utils::write.csv(
+  published,
+  "./docs/master_metanetworks_avilist_crosswalk.csv",
+  row.names = FALSE,
+  na = ""
+)
