@@ -1,91 +1,68 @@
-
-# Generate summary table for generic interaction categories and standardized colors
 generate_interaction_table <- function(){
   interaction_categories <- data.frame(
     interaction = c(
-      # Trophic (Dark Red)
       "predation",
-      # Mobbing (Pink)
       "mobbing",
-      # Competition (Dark Blues)
       "competition",
-      # Facilitation (Greens)
       "facilitation", "facilitation-mixed flocking", "facilitation-comigration",
       "facilitation-feeding/foraging", "communal nesting", "communal roosting",
-      # Commensalism (Purples)
       "commensalism", "commensalism-scavenge", "commensalism-chick adoption",
       "commensalism-call mimicry",
-      # Parasitism (Oranges/Browns)
       "kleptoparasitism", "brood parasitism", "nest takeover",
-      # Amenalism (Black)
       "amensalism",
-      # Other (Grays)
       "co-occur", "hybridization", "copulation", "courtship", "play", "accidental killing"
     ),
     category = c(
-      # Trophic
-      "Trophic",
-      # Mobbing
-      "Mobbing",
-      # Competition
-      "Competition",
-      # Facilitation
-      rep("Facilitation", 6),
-      # Commensalism
-      rep("Commensalism", 4),
-      # Parasitism
-      rep("Parasitism", 3),
-      # Amenalism
-      "Amenalism",
-      # N/A
-      rep("Other", 6)
-    ),
-    color = c(
-      # Trophic (Reds/Oranges)
-      "#800000",
-      # Mobbing (Teal)
-      "#E0115F",
-      # Competition (Dark Blues)
-      "#00008B",
-      # Facilitation (Greens)
-      "#006400", "#228B22", "#32CD32", "#00A86B", "#50C878", "#3CB371",
-      # Commensalism (Purples)
-      "#4B0082", "#6A5ACD", "#9370DB", "#BA55D3",
-      # Parasitism (Oranges/Browns)
-      "#D2691E", "#DEB887", "#F4A460",
-      # Amenalism (Black)
-      "#000000",
-      # N/A (Grays)
-      "#808080", "#696880", "#373737", "#7C6E7F", "#9897A9", "#787276"
-    ),
-    category_color = c(
-      # Trophic
-      "#800000",
-      # Mobbing
-      "#E0115F",
-      # Competition
-      "#00008B",
-      # Facilitation
-      rep("#006400", 6),
-      # Commensalism
-      rep("#4B0082", 4),
-      # Parasitism
-      rep("#D2691E", 3),
-      # Amenalism
-      "#000000",
-      # Other
-      rep("#808080", 6)
+      "Trophic", "Mobbing", "Competition",
+      rep("Facilitation", 6), rep("Commensalism", 4), rep("Parasitism", 3),
+      "Amenalism", rep("Other", 6)
     ),
     stringsAsFactors = FALSE
   )
 
-  # Define category order for plotting
-  category_order <- c("Trophic", "Mobbing", "Competition", "Facilitation",
-                      "Commensalism", "Parasitism", "Amenalism",
-                      "Other")
+  # Base color per category (Okabe-Ito-based, colorblind safe)
+  category_palette <- c(
+    "Trophic"      = "#D55E00",
+    "Mobbing"      = "#CC79A7",
+    "Competition"  = "#0072B2",
+    "Facilitation" = "#009E73",
+    "Commensalism" = "#E69F00",
+    "Parasitism"   = "#000000",
+    "Amenalism"    = "#999999",
+    "Other"        = "#F0E442"
+  )
 
+  # Make n shades of a base color: the base itself first, then alternating
+  # darker / lighter steps. `step` controls how far each shade moves.
+  make_shades <- function(base, n, step = 0.18) {
+    if (n == 1) return(base)
+    # ramp: black -> base -> white
+    ramp <- colorRampPalette(c("black", base, "white"))(201)
+    mid  <- 101                              # index of the base color
+    offsets <- c(0, rep(seq_len(ceiling((n - 1) / 2)), each = 2) * c(-1, 1))
+    offsets <- offsets[seq_len(n)]
+    idx <- pmin(pmax(mid + round(offsets * step * 100), 1), 201)
+    ramp[idx]
+  }
+
+  category_order <- names(category_palette)
   interaction_categories$category <- factor(interaction_categories$category,
                                             levels = category_order)
+
+  interaction_categories$category_color <-
+    unname(category_palette[as.character(interaction_categories$category)])
+
+  # Sub-shades within each category
+  interaction_categories$color <- NA_character_
+  for (cat in category_order) {
+    rows <- which(interaction_categories$category == cat)
+    n_cat <- length(rows)
+    # tighter spread for categories with many subtypes so shades stay in family
+    step <- if (n_cat > 3) 0.12 else 0.18
+    interaction_categories$color[rows] <-
+      make_shades(category_palette[[cat]], n_cat, step = step)
+  }
+
   return(interaction_categories)
 }
 
