@@ -232,7 +232,7 @@ df <- readRDS("./R/L0/2_harmonized_df.rds")
 # paths -- adjust to your folder layout
 schema_path <- "./docs/interaction_metadata_schemas/column_names.csv"
 corrections_path <- "./R/L0/3aux_interaction_corrections.csv"
-output_path <- "../MetaNetworksProject-Working/3_df_final.csv"
+output_path <- "../MetaNetworksProject-Working/L0/complete_harmonized_metanetwork.csv"
 
 # the published crosswalk (kingdom to subspecies). The GBIF script also writes
 # master_metanetworks_gbif_crosswalk_full.csv beside it, carrying every rank,
