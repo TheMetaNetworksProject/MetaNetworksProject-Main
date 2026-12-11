@@ -1,6 +1,7 @@
 # TITLE:            4_harmonize_names_to_checklist.R
 # PROJECT:          The MetaNetworks Project
-# AUTHORS:          Kelly Kapsar
+# AUTHORS:          Kelly Kapsar, Phoebe Zarnetske, Lucas Mansfield, Jenna Baljunas,
+#                   Minyoung Lee, Patrick Bills
 # COLLABORATORS:
 # DATA INPUT:       (1) ./docs/master_metanetworks_gbif_crosswalk.csv -- the
 #                       reviewed MetaNetworks -> GBIF crosswalk.
@@ -48,7 +49,12 @@
 #                   releases. AviList publishes them at species and subspecies
 #                   rank only, so checklist_id carries a minted
 #                   "avilist:<rank>:<name>" above species and avibase_id stays
-#                   NA there.
+#                   NA there. checklist_id is therefore the only identifier
+#                   populated at every rank, and what downstream scripts join
+#                   on. Its two derivations live in
+#                   aux_checklist_identifiers.R, sourced below, because
+#                   5_generate_avilist_regions.R mints the same ids from the
+#                   same workbook and the two must agree exactly.
 #
 #                   MANUAL CORRECTIONS: the frozen-registry pattern used
 #                   elsewhere in this project. Export flags unmatched names,
@@ -66,8 +72,10 @@
 #                     5. the published layout
 # REQUIRES:         3aux_clean_data_taxonomy_harmonize_names_to_gbif.R must
 #                   have produced a fully reviewed crosswalk, including its
-#                   query_name and final_canonicalName columns. dplyr,
-#                   stringr, readxl.
+#                   query_name and final_canonicalName columns.
+#                   ./R/auxiliary_scripts/aux_checklist_identifiers.R for
+#                   checklist_clean_avibase_id() and checklist_mint_id().
+#                   dplyr, stringr, readxl.
 # NOTES:            AviList carries only currently-recognized taxa, no synonym
 #                   table, so a direct match only succeeds when a MetaNetworks
 #                   name already equals AviList's current spelling. AviList can
@@ -77,6 +85,8 @@
 #                   "AVIBASE ID"), so that release needs its own adapter.
 
 library(tidyverse)
+
+source("./R/L0/4_5_aux_make_checklist_id.R")
 
 # ---- 1. Checklist adapter contract ------------------------------------------
 # Every source needs a checklist_load_<source>() returning a list with:
@@ -99,6 +109,7 @@ checklist_load_avilist <- function(
 
   required_cols <- c(
     "Scientific_name",
+    "English_name_AviList",
     "Taxon_rank",
     "Order",
     "Family",
@@ -124,19 +135,22 @@ checklist_load_avilist <- function(
   checklist_rank <- tolower(trimws(avilist$Taxon_rank))
 
   # blank above species, where AviList publishes no ID
-  avibase_id <- trimws(as.character(avilist$AvibaseID))
-  avibase_id[avibase_id %in% c("", "n/a", "N/A", "NA")] <- NA_character_
+  avibase_id <- checklist_clean_avibase_id(avilist$AvibaseID)
 
   accepted <- data.frame(
     avibase_id = avibase_id,
     # the join key: the real ID where there is one, a minted surrogate above
     # species. avibase_id stays NA there, so nothing invented is ever passed
     # off as an Avibase ID.
-    checklist_id = dplyr::coalesce(
+    checklist_id = checklist_mint_id(
       avibase_id,
-      paste0("avilist:", checklist_rank, ":", checklist_name)
+      checklist_rank,
+      checklist_name
     ),
     checklist_name = checklist_name,
+    # AviList's English name for the concept. Blank above species, where
+    # AviList publishes none, so it is never a substitute for checklist_name.
+    checklist_common_name = stringr::str_squish(avilist$English_name_AviList),
     checklist_rank = checklist_rank,
     kingdom = NA_character_,
     phylum = NA_character_,
@@ -223,6 +237,7 @@ checklist_match_exact <- function(query_names, checklist) {
     checklist_id = checklist$accepted$checklist_id[idx],
     avibase_id = checklist$accepted$avibase_id[idx],
     checklist_name = checklist$accepted$checklist_name[idx],
+    checklist_common_name = checklist$accepted$checklist_common_name[idx],
     checklist_rank = checklist$accepted$checklist_rank[idx],
     checklist_match_source = dplyr::if_else(
       !is.na(idx),
@@ -257,6 +272,9 @@ checklist_match_exact <- function(query_names, checklist) {
       result$checklist_name[rows] <- checklist$accepted$checklist_name[
         accepted_via_syn
       ]
+      result$checklist_common_name[
+        rows
+      ] <- checklist$accepted$checklist_common_name[accepted_via_syn]
       result$checklist_rank[rows] <- checklist$accepted$checklist_rank[
         accepted_via_syn
       ]
@@ -342,6 +360,10 @@ taxa_build_checklist_crosswalk <- function(
       checklist_name = dplyr::coalesce(
         direct_checklist_name,
         via_gbif_checklist_name
+      ),
+      checklist_common_name = dplyr::coalesce(
+        direct_checklist_common_name,
+        via_gbif_checklist_common_name
       ),
       checklist_rank = dplyr::coalesce(
         direct_checklist_rank,
@@ -649,6 +671,9 @@ taxa_apply_checklist_manual_matches <- function(
   )
   corrections$avibase_id <- checklist$accepted$avibase_id[hier_idx]
   corrections$checklist_name <- checklist$accepted$checklist_name[hier_idx]
+  corrections$checklist_common_name <- checklist$accepted$checklist_common_name[
+    hier_idx
+  ]
   corrections$checklist_rank <- checklist$accepted$checklist_rank[hier_idx]
   corrections$checklist_order <- checklist$accepted$order[hier_idx]
   corrections$checklist_family <- checklist$accepted$family[hier_idx]
@@ -670,6 +695,7 @@ taxa_apply_checklist_manual_matches <- function(
           manual_checklist_id,
           avibase_id,
           checklist_name,
+          checklist_common_name,
           checklist_rank,
           checklist_order,
           checklist_family,
@@ -703,6 +729,11 @@ taxa_apply_checklist_manual_matches <- function(
         is_manual_match,
         checklist_name_manual,
         checklist_name
+      ),
+      checklist_common_name = dplyr::if_else(
+        is_manual_match,
+        checklist_common_name_manual,
+        checklist_common_name
       ),
       checklist_rank = dplyr::if_else(
         is_manual_match,
@@ -750,6 +781,7 @@ taxa_apply_checklist_manual_matches <- function(
     dplyr::select(
       -manual_checklist_id,
       -checklist_name_manual,
+      -checklist_common_name_manual,
       -avibase_id_manual,
       -checklist_rank_manual,
       -checklist_order_manual,
@@ -785,6 +817,7 @@ taxa_checklist_published_cols <- function() {
     # what the checklist resolved it to
     "checklist_source",
     "checklist_name",
+    "checklist_common_name",
     "checklist_rank",
     "avibase_id",
     "checklist_id",
