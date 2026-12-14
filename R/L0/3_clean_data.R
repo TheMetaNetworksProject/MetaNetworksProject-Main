@@ -2,7 +2,7 @@
 # PROJECT:          The MetaNetworks Project
 # AUTHORS:          Kelly Kapsar, Phoebe Zarnetske, Lucas Mansfield, Jenna Baljunas,
 #                   Minyoung Lee, Patrick Bills
-# DATA INPUT:       ./R/L0/2_harmonized_df.rds -- one row per interaction
+# DATA INPUT:       ../MetaNetworksProject-Working/L0/2_harmonized_df.rds -- one row per interaction
 #                     record, tagged with the source_file it came from
 #                   column_names.csv -- the schema: each column's data type
 #                     and whether it is mandatory
@@ -227,7 +227,7 @@ move_flagged_files <- function(
 
 # ---- 4. Run -----------------------------------------------------------------
 
-df <- readRDS("./R/L0/2_harmonized_df.rds")
+df <- readRDS("../MetaNetworksProject-Working/L0/2_harmonized_df.rds")
 
 # paths -- adjust to your folder layout
 schema_path <- "./docs/interaction_metadata_schemas/column_names.csv"
