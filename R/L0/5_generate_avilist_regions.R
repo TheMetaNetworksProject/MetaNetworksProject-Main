@@ -2,24 +2,31 @@
 # PROJECT:          The MetaNetworks Project
 # AUTHORS:          Kelly Kapsar
 # COLLABORATORS:
-# DATA INPUT:       (1) AviList-v2025-11Jun-extended.xlsx, from avilist.org.
+# DATA INPUT:       (1) AviList-v2026-20Oct2026-extended-version.xlsx, from
+#                       avilist.org.
 #                   (2) Avibase regional checklists saved as local .html, one
-#                       per region, reported in AviList 2025 nomenclature.
-#                   (3) ./docs/master_metanetworks_avilist_crosswalk.csv --
-#                       the published MetaNetworks -> AviList crosswalk, one
-#                       row per MetaNetworks name.
-# DATA OUTPUT:      ./docs/master_metanetworks_avilist_crosswalk_with_regions.csv
+#                       per region, reported in AviList 2026 nomenclature.
+#                   (3) ./docs/master_metanetworks_avilist2026_crosswalk.csv --
+#                       the published MetaNetworks -> AviList v2026 crosswalk,
+#                       one row per MetaNetworks name.
+# DATA OUTPUT:      ./docs/master_metanetworks_avilist2026_crosswalk_with_regions.csv
 #                     -- the crosswalk's published columns plus one logical
 #                     occurrence column per region, its status_ companion, and
 #                     IUCN_Red_List_Category. One row per AviList taxon at any
 #                     rank, in any region or none, including taxa with no
 #                     MetaNetworks record.
-#                   ./docs/master_metanetworks_avilist_crosswalk_canada_ak_conus.csv
-#                     -- the same, restricted to one region.
-#                   ./R/L0/missing_cac_species_avilist_2025.csv -- regional
-#                     species MetaNetworks has never recorded.
-# DATE:             initiated: 10 December 2026
-# OVERVIEW:         Flags each AviList v2025 taxon by whether it occurs in each
+#                   ./docs/master_metanetworks_avilist2026_crosswalk_canada_ak_conus.csv
+#                     -- the same, restricted to one region. Occurrence columns
+#                     include canada_ak_conus, assembled from the Canada,
+#                     Alaska and CONUS checklists; see COMBINED REGIONS below.
+#                   ./R/L0/missing_cac_species_avilist_2026.csv -- species
+#                     established on at least one of the Canada, Alaska or
+#                     CONUS checklists that MetaNetworks has never recorded.
+#                     Species listed only as rare, accidental, extinct or
+#                     extirpated in all three are left out.
+# DATE:             initiated: 10 December 2026; updated for AviList v2026
+#                   14 December 2026
+# OVERVIEW:         Flags each AviList v2026 taxon by whether it occurs in each
 #                   region of interest, then attaches the crosswalk.
 #
 #                   Occurrence is assigned on the AviList checklist rather than
@@ -32,6 +39,40 @@
 #                   information, so a consumer wanting only regional taxa
 #                   filters on them, while one joining the full MetaNetworks
 #                   name list still finds every taxon.
+#
+#                   COLUMN NAMES: AviList v2026 renamed every column in the
+#                   workbook ("SCIENTIFIC NAME", "RANK", "AVIBASE ID", and so
+#                   on). Rather than spell the new names throughout, the
+#                   workbook is renamed once on read to the internal names the
+#                   rest of this script uses -- see avilist_col_map in Inputs.
+#                   A future release is then a change to that one block.
+#
+#                   COMBINED REGIONS: a region's flag normally comes from its
+#                   own Avibase checklist. canada_ak_conus does not, because
+#                   Avibase publishes no checklist covering exactly Canada,
+#                   Alaska and the lower 48 -- its two nearest equivalents are
+#                   both wider ("North America (US + CA)" is whole-country, and
+#                   the American Birding Association checklist includes Hawaii
+#                   despite its own description saying otherwise). So that one
+#                   column is assembled from the three checklists Avibase does
+#                   publish, in the "Combine regions" block below.
+#                   After that block it is an ordinary region. It has a flag
+#                   column and a status_ column like every other region, and
+#                   nothing downstream knows or cares where it came from.
+#
+#                   OCCURS vs ESTABLISHED: every region carries two logical
+#                   columns. <region> is TRUE where the checklist lists the
+#                   species at all. established_<region> is TRUE where it does
+#                   so with a status that is not marginal (see
+#                   marginal_status_pattern) -- present, and not only as a rare,
+#                   accidental, extinct or extirpated record.
+#                   Both are plain booleans, so a combined region is the OR of
+#                   its components for each: a species counts as established in
+#                   canada_ak_conus when it is established in at least one of
+#                   the three. Nothing has to decide which of three conflicting
+#                   status strings wins, because no combined status string is
+#                   built. The three status_ columns are kept as they are, so
+#                   any established_ flag can be checked against them.
 #
 #                   RANKS: the regional checklists are species-level. Species
 #                   rows are flagged directly and subspecies rows inherit their
@@ -50,29 +91,41 @@
 #                   "avilist:<rank>:<name>" above species, so it is populated at
 #                   every rank. It is derived here by the same functions script
 #                   4 used to build the crosswalk, so the two agree exactly.
+#                   The workbook is read with col_types = "text" for the same
+#                   reason: readxl guessing a type differently here than in
+#                   script 4 would produce ids that do not match.
+#
+#                   EXTRACT REGION: the single-region extract is built for
+#                   whichever region extract_region names. Set it once, in
+#                   Inputs; everything downstream reads it, so switching the
+#                   extract to another region is a one-line change. Any region
+#                   is a valid choice, canada_ak_conus included.
 #
 #                   CHECKLIST COLUMNS: the checklist_* columns describe the
 #                   AviList concept, not the MetaNetworks record, so they are
 #                   filled from AviList for every row. Only the MetaNetworks and
 #                   GBIF columns (raw_name, query_name, final_*) stay NA where
-#                   MetaNetworks has no record of a taxon. AviList publishes
-#                   English names at species rank only, so
-#                   checklist_common_name is NA above it.
-# REQUIRES:         4_harmonize_names_to_checklist.R must have produced a fully
-#                   reviewed crosswalk.
-#                   ./R/auxiliary_scripts/aux_checklist_identifiers.R for
+#                   MetaNetworks has no record of a taxon.
+# REQUIRES:         4_harmonize_names_to_checklist.R, 4a_avilist_2026_adapter.R
+#                   and 4b_reconcile_checklist_versions.R must have produced a
+#                   fully reviewed v2026 crosswalk.
+#                   ./R/L0/4_5_aux_make_checklist_id.R for
 #                   checklist_clean_avibase_id() and checklist_mint_id().
 #                   ./R/auxiliary_scripts/aux_scrape_avibase.R for
 #                   read_avibase(). dplyr, purrr, stringr, readxl, tibble.
-# NOTES:            AviList column names changed in v2026 ("SCIENTIFIC NAME",
-#                   "RANK", "AVIBASE ID"), so that release needs its own column
-#                   mapping here as well as its own adapter in script 4.
+# NOTES:            v2026 publishes an English name at order and family rank,
+#                   which v2025 did not. checklist_common_name is therefore
+#                   filled above species now, where it used to be NA.
 #                   The crosswalk holds one row per MetaNetworks name, so
 #                   several names can resolve to one taxon and a taxon can
 #                   appear on more than one row of the output.
 #                   Names the crosswalk could not resolve to an AviList concept
 #                   (unmatched, confirmed_no_match) have no checklist_id and so
 #                   do not appear here at all.
+#                   The v2026 crosswalk's split columns (was_split,
+#                   split_alternative_names, ...) are carried through, and stay
+#                   NA on taxa MetaNetworks has no record of, since there is no
+#                   record there to be ambiguous about.
 
 library(dplyr)
 library(purrr)
@@ -84,12 +137,52 @@ source("./R/L0/4_5_aux_make_checklist_id.R")
 
 # ---- Inputs -----------------------------------------------------------------
 
+# AviList v2026 column name -> the internal name this script uses.
+# Written as c(internal_name = "WORKBOOK NAME"), the same direction as
+# dplyr::rename(new = old). The internal names are the v2025 spellings, so the
+# body of this script did not have to change when the workbook did.
+avilist_col_map <- c(
+  Taxon_rank = "RANK",
+  Order = "ORDER",
+  Family = "FAMILY",
+  Scientific_name = "SCIENTIFIC NAME",
+  English_name_AviList = "ENGLISH NAME: AVILIST",
+  IUCN_Red_List_Category = "IUCN RED LIST CATEGORY",
+  AvibaseID = "AVIBASE ID"
+)
+
+avilist_path <- "./docs/checklists/AviList-v2026-20Oct2026-extended-version.xlsx"
+avilist_sheet <- "AviList v2026"
+
+# col_types = "text" matches script 4's adapter, so a checklist_id minted here
+# is character-for-character the one on a crosswalk row.
+avilist_raw <- readxl::read_excel(
+  path = avilist_path,
+  sheet = avilist_sheet,
+  col_types = "text"
+)
+
+# Fail loudly and name the missing columns, rather than letting a renamed
+# workbook surface later as a column full of NAs.
+missing_cols <- setdiff(avilist_col_map, names(avilist_raw))
+if (length(missing_cols) > 0) {
+  stop(
+    "5_generate_avilist_regions.R: ",
+    avilist_path,
+    " sheet \"",
+    avilist_sheet,
+    "\" has no column(s): ",
+    paste(missing_cols, collapse = ", "),
+    ". Those are the AviList v2026 spellings; update avilist_col_map if this ",
+    "is a different release.",
+    call. = FALSE
+  )
+}
+
 # checklist_id is minted by the same functions script 4 used, so an id built
 # here and one carried on a crosswalk row are the same string.
-avilist <- readxl::read_excel(
-  path = "./docs/checklists/AviList-v2025-11Jun-extended.xlsx",
-  sheet = "AviList v2025 extended"
-) |>
+avilist <- avilist_raw |>
+  rename(all_of(avilist_col_map)) |>
   mutate(
     avibase_id = checklist_clean_avibase_id(AvibaseID),
     checklist_id = checklist_mint_id(
@@ -99,25 +192,36 @@ avilist <- readxl::read_excel(
     )
   )
 
-crosswalk <- read.csv("./docs/master_metanetworks_avilist_crosswalk.csv")
+crosswalk <- read.csv(
+  "./docs/master_metanetworks_avilist2026_crosswalk.csv"
+)
 
 # Region registry. Adding a region means adding one row here.
 #   region_code - region label as Avibase presents it
 #   flag_col    - name of the logical occurrence column created for the region
 #   path        - local saved copy of the Avibase checklist page
 regions <- tibble::tribble(
-  ~region_code              , ~flag_col         , ~path                                                                   ,
-  "Nearctic"                , "nearctic"        , "./docs/checklists/Avibase bird checklist - Nearctic.html"              ,
-  "North America (US + CA)" , "canada_ak_conus" , "./docs/checklists/Avibase bird checklist - North America (US+CA).html" ,
-  "Central America"         , "central_america" , "./docs/checklists/Avibase bird checklist - Central America.html"       ,
-  "Heredia"                 , "heredia"         , "./docs/checklists/Avibase bird checklist - Heredia.html"               ,
-  "South America"           , "south_america"   , "./docs/checklists/Avibase bird checklist - South America.html"
+  ~region_code                   , ~flag_col , ~path                                                                                      ,
+  "Canada"                       , "canada"  , "./docs/checklists/Avibase bird checklist - Canada_Avilist2026.html"                       ,
+  "Alaska"                       , "alaska"  , "./docs/checklists/Avibase bird checklist - Alaska_Avilist2026.html"                       ,
+  "CONUS"                        , "conus"   , "./docs/checklists/Avibase bird checklist - US lower 48_Avilist2026.html"                  ,
+  "American Birding Association" , "aba"     , "./docs/checklists/Avibase bird checklist - American Birding Association_Avilist2026.html" ,
 )
 
 region_cols <- regions$flag_col
 status_cols <- paste0("status_", regions$flag_col)
 
-checklist_source_label <- "avilist_2025"
+# Statuses meaning the species is only marginally present where a checklist
+# reports it. Read once per region, to turn each region's status column into
+# an established_<region> logical; see OCCURS vs ESTABLISHED in the header.
+marginal_status_pattern <- regex("rare|extinct|extirpat", ignore_case = TRUE)
+
+# Which region the single-region extract at the bottom is built for. Any of
+# region_cols is valid, including the combined canada_ak_conus. Checked after
+# the combine block below, once region_cols is complete.
+extract_region <- "canada_ak_conus"
+
+checklist_source_label <- "avilist_2026"
 
 # Whether a genus row inherits the union of its species' regional flags.
 #
@@ -210,6 +314,50 @@ species_flags <- avilist_joined |>
   ) |>
   mutate(flag_key = str_squish(flag_key))
 
+
+# ---- Combine regions --------------------------------------------------------
+
+# For each region, whether the species is established there: listed by the
+# checklist, and not listed only as rare, accidental, extinct or extirpated.
+#
+# A missing status counts as established rather than marginal. The checklist
+# reporting a species with no status attached says it occurs; it does not say
+# the occurrence is marginal, and assuming so would quietly drop species.
+for (region in region_cols) {
+  status <- species_flags[[paste0("status_", region)]]
+  species_flags[[paste0("established_", region)]] <-
+    species_flags[[region]] &
+    !(!is.na(status) & str_detect(status, marginal_status_pattern))
+}
+
+# canada_ak_conus: Canada + Alaska + the lower 48. Built here because Avibase
+# publishes no checklist for exactly that area; see COMBINED REGIONS in the
+# header. Both columns are a plain OR of the three components -- occurring in
+# any of them is occurring in the combination, and being established in any of
+# them is being established in the combination.
+species_flags$canada_ak_conus <- species_flags$canada |
+  species_flags$alaska |
+  species_flags$conus
+
+species_flags$established_canada_ak_conus <- species_flags$established_canada |
+  species_flags$established_alaska |
+  species_flags$established_conus
+
+# From these lines on canada_ak_conus is an ordinary region. It has no status_
+# column of its own, which is the only way it differs, and nothing reads one.
+region_cols <- c(region_cols, "canada_ak_conus")
+established_cols <- paste0("established_", region_cols)
+
+if (!extract_region %in% region_cols) {
+  stop(
+    "5_generate_avilist_regions.R: extract_region \"",
+    extract_region,
+    "\" is not one of: ",
+    paste(region_cols, collapse = ", "),
+    call. = FALSE
+  )
+}
+
 # Genus-rank truth table, keyed on the genus name: TRUE where any species of
 # the genus occurs in the region. Emptied when the switch is off, so genus rows
 # find no match and keep the NA that every rank above species carries. No
@@ -217,7 +365,10 @@ species_flags <- avilist_joined |>
 genus_flags <- species_flags |>
   mutate(flag_key = word(flag_key, 1)) |>
   group_by(flag_key) |>
-  summarise(across(all_of(region_cols), any), .groups = "drop")
+  summarise(
+    across(all_of(c(region_cols, established_cols)), any),
+    .groups = "drop"
+  )
 
 if (!ascribe_regions_to_genus_ranks) {
   genus_flags <- genus_flags[0, ]
@@ -246,7 +397,11 @@ avilist_with_regions <- avilist_joined |>
       tolower(Taxon_rank) == "genus" ~ str_squish(Scientific_name)
     )
   ) |>
-  select(-all_of(region_cols), -all_of(status_cols)) |>
+  # any_of rather than all_of: these vectors now include the combined
+  # canada_ak_conus and every established_ column, none of which avilist_joined
+  # carries -- they are built on species_flags, not read from a checklist. The
+  # columns that ARE here are dropped; the rest are ignored.
+  select(-any_of(c(region_cols, established_cols, status_cols))) |>
   left_join(flags, by = "flag_key")
 
 
@@ -270,11 +425,13 @@ regional_crosswalk <- avilist_with_regions |>
   # The checklist_ columns describe the AviList concept, so they are filled for
   # rows MetaNetworks has no record of. coalesce() leaves anything the checklist
   # hop already resolved untouched, manual matches included. Derivations match
-  # checklist_load_avilist(): names squished, rank lowercased, genus the first
-  # token of the name, species the first two.
+  # checklist_load_avilist_2026(): names squished, rank lowercased, genus the
+  # first token of the name, species the first two.
   mutate(
     checklist_source = coalesce(checklist_source, checklist_source_label),
     checklist_name = coalesce(checklist_name, str_squish(Scientific_name)),
+    # v2026 publishes an English name at order and family rank too, so this now
+    # fills above species where in v2025 it stayed NA.
     checklist_common_name = coalesce(
       checklist_common_name,
       str_squish(English_name_AviList)
@@ -292,12 +449,13 @@ regional_crosswalk <- avilist_with_regions |>
     any_of(names(crosswalk)),
     IUCN_Red_List_Category,
     all_of(region_cols),
+    all_of(established_cols),
     all_of(status_cols)
   )
 
 write.csv(
   regional_crosswalk,
-  "./docs/master_metanetworks_avilist_crosswalk_with_regions.csv",
+  "./docs/master_metanetworks_avilist2026_crosswalk_with_regions.csv",
   row.names = FALSE,
   na = ""
 )
@@ -306,35 +464,52 @@ write.csv(
 # ---- Single-region extract --------------------------------------------------
 
 # The columns are already correct, so this is a filter plus dropping the other
-# regions' flag and status columns. Rows with an NA flag are dropped here, as
-# an unassessable rank is not evidence of occurrence.
+# regions' occurrence columns. Rows with an NA flag are dropped here, as an
+# unassessable rank is not evidence of occurrence.
+# .data[[extract_region]] rather than a bare column name, so the region is set
+# once in Inputs instead of being spelled out several times down here.
+#
+# The status_ columns are kept whichever region is extracted. They are what
+# the established_ flags were computed from, so keeping them is what makes
+# established_canada_ak_conus auditable: a reader can see that a species was
+# dropped because all three checklists call it accidental, rather than taking
+# the flag on trust.
 cac_crosswalk <- regional_crosswalk |>
-  filter(canada_ak_conus) |>
+  filter(.data[[extract_region]]) |>
   select(
     -any_of(c(
-      setdiff(region_cols, "canada_ak_conus"),
-      setdiff(status_cols, "status_canada_ak_conus")
+      setdiff(region_cols, extract_region),
+      setdiff(established_cols, paste0("established_", extract_region))
     ))
   )
 
 write.csv(
   cac_crosswalk,
-  "./docs/master_metanetworks_avilist_crosswalk_canada_ak_conus.csv",
+  "./docs/master_metanetworks_avilist2026_crosswalk_canada_ak_conus.csv",
   row.names = FALSE,
   na = ""
 )
 
-drop_pattern <- regex("rare|extinct|extirpat", ignore_case = TRUE)
-
+# Regional species MetaNetworks has never recorded.
+#
+# established_<region> rather than the plain occurrence flag, so a species
+# listed only as rare, accidental, extinct or extirpated in EVERY component
+# checklist is left out, while one that is established in any single component
+# is kept. Resident in Canada and accidental in Alaska is kept; accidental in
+# all three is not.
+#
+# To list every regional species regardless of status, swap the established_
+# line for the occurrence flag:
+#   .data[[extract_region]],
 cac_filtered <- cac_crosswalk |>
   filter(
     checklist_rank == "species",
-    !str_detect(status_canada_ak_conus, drop_pattern),
+    .data[[paste0("established_", extract_region)]],
     is.na(raw_name)
   )
 
 write.csv(
   cac_filtered,
-  "./R/L0/missing_cac_species_avilist_2025.csv",
-  row.names = F
+  "./R/L0/missing_cac_species_avilist_2026.csv",
+  row.names = FALSE
 )

@@ -53,7 +53,7 @@ library(tidyverse)
 # never appear in the metanetwork; there are tens of thousands of them and they
 # share that empty key, so they are dropped before the joins below.
 cross <- read.csv(
-  "./docs/master_metanetworks_avilist_crosswalk_with_regions.csv"
+  "./docs/master_metanetworks_avilist2026_crosswalk_with_regions.csv"
 ) |>
   filter(raw_name != "")
 
@@ -177,3 +177,8 @@ na_interactions <- df_av |>
     text_excerpt = interaction_excerpt,
     both_taxa_in_region
   )
+
+write.csv(
+  na_interactions,
+  "../MetaNetworksProject-Working/L1/avian_metanetwork_canada_ak_conus_avilist2026.csv"
+)
