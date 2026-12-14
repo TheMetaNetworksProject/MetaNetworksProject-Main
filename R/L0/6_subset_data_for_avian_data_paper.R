@@ -53,7 +53,7 @@ library(tidyverse)
 # never appear in the metanetwork; there are tens of thousands of them and they
 # share that empty key, so they are dropped before the joins below.
 cross <- read.csv(
-  "./docs/master_metanetworks_avilist2026_crosswalk_with_regions.csv"
+  "./docs/master_metanetworks_avilist2026_crosswalk_canada_ak_conus.csv"
 ) |>
   filter(raw_name != "")
 
@@ -108,7 +108,7 @@ cross_sub <- cross |>
     checklist_rank,
     checklist_id,
     avibase_id,
-    canada_ak_conus
+    established_canada_ak_conus
   )
 
 # Join the crosswalk once per taxon position, matching on the verbatim name.
@@ -123,7 +123,7 @@ df_av <- df |>
         tx1_rank = checklist_rank,
         tx1_checklist_id = checklist_id,
         tx1_avibase_id = avibase_id,
-        tx1_in_region = canada_ak_conus
+        tx1_in_region = established_canada_ak_conus
       ),
     by = "taxa1_scientific"
   ) |>
@@ -136,7 +136,7 @@ df_av <- df |>
         tx2_rank = checklist_rank,
         tx2_checklist_id = checklist_id,
         tx2_avibase_id = avibase_id,
-        tx2_in_region = canada_ak_conus
+        tx2_in_region = established_canada_ak_conus
       ),
     by = "taxa2_scientific"
   )
