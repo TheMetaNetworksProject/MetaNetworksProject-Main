@@ -152,7 +152,7 @@ mammal,plant,herbivory-synzoochory,trophic,no,1,1,"intentional seed dispersal, i
 invertebrate,plant,herbivory-xylophagy,trophic,yes,1,-1,consumption of wood,NA,NA
 bird,plant,herbivory-gummivory,trophic,yes,1,-1,"consumption of plant exudates, such as tree gums, saps, and resins",added 11/10/2026,NA
 mammal,plant,herbivory-gummivory,trophic,yes,1,-1,"consumption of plant exudates, such as tree gums, saps, and resins",added 11/10/2026,NA
-insect,plant,herbivory-gummivory,trophic,yes,1,-1,"consumption of plant exudates, such as tree gums, saps, and resins",added 11/10/2026,NA
+invertebrate,plant,herbivory-gummivory,trophic,yes,1,-1,"consumption of plant exudates, such as tree gums, saps, and resins",added 11/10/2026,NA
 invertebrate,invertebrate,hybridization,other,no,0,0,when species successfully mate and produce hybrid offspring; includes intergrades (hybrids of subspecies). both species = 0,NA,NA
 bird,bird,hybridization,other,no,0,0,when species successfully mate and produce hybrid offspring; includes intergrades (hybrids of subspecies). both species = 0,NA,NA
 mammal,mammal,hybridization,other,no,0,0,when species successfully mate and produce hybrid offspring; includes intergrades (hybrids of subspecies). both species = 0,NA,NA
@@ -267,3 +267,20 @@ invertebrate,amphibian,parasitism-hematophagy,parasitism,yes,1,-1,"one organism 
 mammal,mammal,parasitism-hematophagy,parasitism,yes,1,-1,"one organism (parasite) consumes the blood of a host organism. parasite = 1, host = -1.",added 11/20/2026,NA
 mammal,mammal,communal roosting,facilitation,no,1,1,"roosting together in the same place/area, typically during nonbreeding season (indicate in ""nonbreedingseason"" column). both species = 1",added 11/20/2026,NA
 mammal,fish,predation,trophic,yes,1,-1,predator eats prey. predator = 1; prey = -1,added 11/20/2026,NA
+amphibian,invertebrate,disease transmission,amensalism,yes,0,-1,"one organism (a host vector) transmits a parasite (i.e. protist, bacteria, virus) to a second organism that becomes a new host. transmitting organism = 0, receiving organism = -1",NA,NA
+invertebrate,bacteria,predation,trophic,yes,1,-1,predator eats prey. predator = 1; prey = -1,NA,NA
+amphibian,plant,herbivory,trophic,yes,-1,1,consumption of plant material,NA,NA
+plant,invertebrate,parasitism,parasitism,yes,1,-1,"living (at least some of the time) on or inside another organism, the host, causing it some harm; parasite = 1, host = -1",NA,NA
+bacteria,invertebrate,commensalism-metabiosis,commensalism,yes,0,1,"one organism creates or prepares a suitable environment for another, without harm to either individual. metabiont (the organism that creates the habitat) = 0; dependent organism = 1",NA,NA
+fungus,plant,parasitism-infection,parasitism,yes,-1,1,"one species parasitizes another species by endoparasitic infection (i.e. diseases caused by bacteria, viruses). Host species = -1, infecting species = 1",added 12/4/2026,NA
+fungus,plant,defense-immune response,defense,yes,1,-1,immune system response (such as producing antibodies) that targets specific pathogens,added 12/4/2026,NA
+mammal,plant,herbivory-xylophagy,trophic,yes,1,-1,consumption of wood,added 12/4/2026,NA
+plant,bacteria,facilitation,facilitation,no,1,1,where both species benefit (if we do not have a specific interaction for it); both species = 1,added 12/4/2026,NA
+bird,plant,herbivory-xylophagy,trophic,yes,1,-1,consumption of wood,added 12/4/2026,NA
+plant,plant,commensalism-metabiosis,commensalism,yes,0,1,"one organism creates or prepares a suitable environment for another, without harm to either individual. metabiont (the organism that creates the habitat) = 0; dependent organism = 1",added 12/4/2026,NA
+reptile,plant,herbivory,trophic,yes,-1,1,consumption of plant material,added 12/4/2026,NA
+invertebrate,invertebrate,commensalism-metabiosis,commensalism,yes,0,1,"one organism creates or prepares a suitable environment for another, without harm to either individual. metabiont (the organism that creates the habitat) = 0; dependent organism = 1",added 12/4/2026,NA
+mammal,invertebrate,commensalism,commensalism,yes,0,1,one species benefits and the other receives no effect. species that benefits from the interaction = 1; species that provides the benefit = 0.,added 12/4/2026,NA
+invertebrate,fish,commensalism-scavenge,commensalism,yes,0,1,case of commensalism in which a bird consumes/scavanges a previously deceased bird or deserted/addled eggs: scavenger=1; dead bird=0,added 12/4/2026,NA
+invertebrate,algae,herbivory,trophic,yes,-1,1,consumption of plant material,added 12/4/2026,NA
+plant,plant,pollination,facilitation,yes,1,1,transfer of pollen between flowers,NA,NA

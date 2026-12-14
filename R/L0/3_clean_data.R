@@ -1,58 +1,66 @@
-# TITLE:            Master cleaning script for the harmonized data frame
+# TITLE:            3_clean_data.R
 # PROJECT:          The MetaNetworks Project
 # AUTHORS:          Kelly Kapsar, Phoebe Zarnetske, Lucas Mansfield, Jenna Baljunas,
 #                   Minyoung Lee, Patrick Bills
-# DATA INPUT:       The harmonized data frame `df` produced by
-#                   2_harmonize_datasheet_versions.R (one row per
-#                   interaction record, tagged with source_file), plus
-#                   column_names.csv (schema with data_format and
-#                   mandatory_col flags) and 3aux_interaction_corrections.csv
-#                   (known interaction-type typos). For the taxonomy step:
-#                   ./docs/master_metanetworks_gbif_crosswalk.csv
-#                   (existing GBIF crosswalk, if any) and
-#                   3aux_clean_data_taxonomy_gbif_manual_matches.csv (hand-
-#                   filled manual GBIF matches, if any)
-# DATA OUTPUT:      (1) df_clean: the full data frame with `errors` and
-#                       `warnings` columns (nothing dropped)
-#                   (2) df_final: df_clean minus every row from any source
-#                       file with at least one error; those source files are
-#                       moved to taxa_flagged
-#                   (3) updated ./docs/master_metanetworks_gbif_crosswalk.csv
-#                       (new names appended) and
-#                       3aux_clean_data_taxonomy_gbif_manual_matches.csv
-#                       (newly flagged names appended)
-# DATE:             initiated: 10 Aug 2026; last updated: October 2026
-# OVERVIEW:         Orchestrates cleaning in this order:
-#                     1. basic text cleaning        (clean_data_basic.R)
-#                     2. column-specific cleaning   (clean_data_<column>.R)
-#                     3. taxonomy: GBIF names       (3aux_clean_data_taxonomy.R)
-#                        -- names not yet in the crosswalk are queried and
-#                        appended; names that still don't resolve are errors
-#                     4. validation and typing      (clean_data_basic.R)
-#                   then, as a separate step, move_flagged_files().
+# DATA INPUT:       ../MetaNetworksProject-Working/L0/2_harmonized_df.rds -- one row per interaction
+#                     record, tagged with the source_file it came from
+#                   column_names.csv -- the schema: each column's data type
+#                     and whether it is mandatory
+#                   3aux_interaction_corrections.csv -- known interaction-type
+#                     typos and what they should say
+#                   The GBIF crosswalk and manual-matches CSVs, if they exist
+#                     (see 3aux_clean_data_taxonomy_harmonize_names_to_gbif.R)
+# DATA OUTPUT:      df_clean  -- every row, with `errors` and `warnings`
+#                     columns describing what cleaning found
+#                   df_final  -- df_clean minus every row belonging to a
+#                     source file that had at least one error; written to
+#                     ../MetaNetworksProject-Working/3_df_final.csv
+#                   Flagged source files are moved into taxa_flagged and their
+#                     errors appended to flagged_file_metadata.csv.
+#                   The two GBIF crosswalk CSVs and the manual-matches CSV are
+#                     rewritten by the taxonomy step, as is the taxa-sources
+#                     CSV: the standardized taxon names paired with the
+#                     datasheets they were typed into, which
+#                     4_harmonize_names_to_checklist.R reads to tell its manual
+#                     reviewers where to go and fix a name.
+# DATE:             initiated: 10 Aug 2026; last updated: December 2026
+# OVERVIEW:         Cleans the harmonized interaction data in four passes, in
+#                   this order for a reason:
+#                     1. text cleaning, so later steps see tidy strings
+#                     2. column-specific cleaning, while values are still
+#                        strings (type coercion would break string recoding)
+#                     3. taxonomy, so the names queried against GBIF are the
+#                        cleaned ones
+#                     4. validation and type coercion last, so values filled
+#                        in by earlier steps are not flagged as missing
+#                   Then, separately, move_flagged_files() takes every source
+#                   file with an error out of circulation.
 #
-#                   Mandatory columns are passed in as a character vector.
-#                   Invalid values in a mandatory column are logged as
-#                   errors; invalid values in any other column are logged as
-#                   warnings. Only errors get a source file flagged.
+#                   Every problem is recorded, not fixed silently. A bad value
+#                   in a mandatory column is an `error`; the same value
+#                   anywhere else is a `warning`. Only errors flag a file.
 #
 #                   TO ADD A NEW COLUMN-SPECIFIC CLEANER:
 #                     1. write 3aux_clean_data_<column>.R defining a function
-#                        that takes df (plus on_invalid and any other
-#                        arguments it needs) and returns df with notes
-#                        appended to `errors` / `warnings` (see add_note()
-#                        in 3aux_clean_data_basic_formatting.R)
-#                     2. source() it at the top of this script
-#                     3. add a call to it in step 2 of clean_data(), using
-#                        on_invalid_for(<column>, mandatory_cols) to choose
+#                        that takes df (plus on_invalid and whatever else it
+#                        needs) and returns df with notes appended to `errors`
+#                        / `warnings` -- see add_note() in
+#                        3aux_clean_data_basic_formatting.R
+#                     2. source() it in section 1 below
+#                     3. call it in pass 2 of clean_data(), using
+#                        on_invalid_for(<column>, mandatory_cols) to decide
 #                        error vs. warning
-# REQUIRES:         aux_harmonize_datasheet_versions.R (run first, so `df`
-#                   exists), clean_data_basic.R, clean_data_life_history.R,
-#                   aux_clean_data_taxonomy_harmonize_names_to_gbif.R
-#                   (rgbif, tidyverse), 3aux_clean_data_taxonomy.R. The
-#                   taxonomy step needs a network connection (live GBIF).
-# NOTE:              Original version of this code was manually created, but was refactored and
-#                    comments were added using AI. All code was human-reviewed after refactoring.
+# REQUIRES:         2_harmonize_datasheet_versions.R must have run.
+#                   3aux_clean_data_basic_formatting.R,
+#                   3aux_clean_data_life_history.R,
+#                   3aux_clean_data_interaction.R,
+#                   3aux_clean_data_taxonomy.R, 1aux_flagged_files.R.
+#                   rgbif and tidyverse. The taxonomy pass calls GBIF over the
+#                   network.
+# NOTE:             Original version of this code was manually created, but was refactored and
+#                   comments were added using AI. All code was human-reviewed after refactoring.
+
+# ---- 1. Dependencies --------------------------------------------------------
 
 source("./R/L0/3aux_clean_data_basic_formatting.R")
 source("./R/L0/3aux_clean_data_life_history.R")
@@ -60,36 +68,28 @@ source("./R/L0/3aux_clean_data_interaction.R")
 source("./R/L0/3aux_clean_data_taxonomy.R") # needs the line above first
 source("./R/L0/1aux_flagged_files.R") # flag_files(), flagged_dir, taxa_source_dirs
 
-# ============================================================================
-# MASTER CLEANING FUNCTION
-# ============================================================================
+# ---- 2. Master cleaning function --------------------------------------------
 
-#' Run all basic, then column-specific, cleaning on the harmonized data frame
+#' Run every cleaning pass over the harmonized data frame
 #'
-#' Phase order matters:
-#'   1. text cleaning first, so column-specific cleaners see tidy strings
-#'   2. column-specific cleaners next (one explicit call per column), while
-#'      values are still the original strings (type coercion would break
-#'      string recoding)
-#'   3. taxonomy: taxa1/taxa2 names harmonized to GBIF (check_taxa_gbif()),
-#'      after text cleaning so cleaned names are what get queried. Handled
-#'      separately from the per-column cleaners in step 2 because it needs
-#'      the two CSV paths and handles both name columns in one GBIF batch.
-#'   4. lat/long validation, type coercion, and the mandatory-field check
-#'      last, so NAs filled in by cleaners aren't flagged as missing
-#' @param df harmonized data frame (must have a source_file column)
-#' @param schema data frame from column_names.csv (columns: column_name,
-#'   data_format, ...)
+#' Nothing is dropped and nothing is corrected silently: each pass appends to
+#' the `errors` and `warnings` columns. See the OVERVIEW above for why the
+#' passes run in this order.
+#' @param df harmonized data frame; must have a source_file column
+#' @param schema data frame from column_names.csv (column_name, data_format,
+#'   mandatory_col)
 #' @param corrections data frame with columns "incorrect" and "correct"
-#' @param mandatory_cols character vector of mandatory column names; invalid
-#'   values in these are errors, in all other columns warnings
-#' @param gbif_crosswalk_path path to the GBIF crosswalk CSV
-#' @param gbif_manual_matches_path path to the manual GBIF matches CSV
-#' @param new_crosswalk TRUE = rebuild the GBIF crosswalk from scratch;
-#'   FALSE = only query names not already in it
-#' @returns full data frame with `errors` and `warnings` columns plus
-#'   tx1_gbif / tx1_gbif_rank / tx1_gbif_usageKey (and tx2_*); no rows
-#'   are dropped
+#' @param mandatory_cols names of the mandatory columns; a bad value in one of
+#'   these is an error, anywhere else a warning
+#' @param gbif_crosswalk_path where the published GBIF crosswalk is written
+#' @param gbif_manual_matches_path the manual GBIF matches CSV
+#' @param taxa_sources_path where to write the (raw_name, taxa_group,
+#'   source_file) table, or NULL to write nothing. Written during pass 3, so
+#'   the names in it have been through standardize_taxon_names() and match the
+#'   crosswalk's raw_name -- unlike 2_harmonized_df.rds, which is saved before
+#'   this script runs.
+#' @param new_crosswalk TRUE = re-query every name against GBIF
+#' @returns df with `errors`, `warnings` and the six tx1_/tx2_ GBIF columns
 clean_data <- function(
   df,
   schema,
@@ -97,6 +97,7 @@ clean_data <- function(
   mandatory_cols,
   gbif_crosswalk_path,
   gbif_manual_matches_path,
+  taxa_sources_path = NULL,
   new_crosswalk = FALSE
 ) {
   stopifnot("source_file" %in% names(df))
@@ -106,12 +107,12 @@ clean_data <- function(
 
   df <- init_note_cols(df)
 
-  # 1. basic text cleaning
+  # pass 1: text cleaning
   df <- clean_collapse_spaces(df)
   df <- clean_numeric_commas(df, numeric_cols)
   df <- flag_backfilled_urls(df)
 
-  # 2. column-specific cleaning
+  # pass 2: column-specific cleaning
   df <- standardize_life_history_season(
     df,
     "tx1_life_history_season",
@@ -129,62 +130,55 @@ clean_data <- function(
   )
   df <- check_effect_values(df)
 
-  # 3. taxonomy: add GBIF names; unresolved names are errors (file flagged)
+  # pass 3: taxonomy. Names that will not resolve to a GBIF taxon are errors,
+  # which flags their source file.
   df <- standardize_taxon_names(df)
   df <- check_taxa_gbif(
     df,
     crosswalk_path = gbif_crosswalk_path,
     manual_matches_path = gbif_manual_matches_path,
+    taxa_sources_path = taxa_sources_path,
     new_crosswalk = new_crosswalk,
     on_invalid = "error"
   )
 
-  # 4. validation and typing
+  # pass 4: validation and typing
   df <- validate_latlon(df, mandatory_cols)
   df <- coerce_col_types(df, schema, mandatory_cols)
   df <- check_mandatory_fields(df, mandatory_cols)
 
-  df
+  # each taxon's entered name beside the GBIF taxon it resolved to
+  taxon_cols_first(df)
 }
 
-# ============================================================================
-# MOVE FLAGGED FILES
-# ============================================================================
+# ---- 3. Move flagged files out of circulation -------------------------------
 
-#' Move source files with at least one error into taxa_flagged
+#' Quarantine every source file that produced at least one error
 #'
-#' Any file with a non-NA `errors` value in at least one row is moved out of
-#' its current folder into `flagged_dir`, and ALL of its rows are removed
-#' from the data frame. Files with only warnings are left alone. Every file
-#' is located before anything is moved, so a missing file stops the function
-#' with nothing moved.
+#' A file with any non-NA `errors` value is moved out of its folder into
+#' `flagged_dir`, and all of its rows are removed from the data frame. Files
+#' with only warnings are left alone. Every file is located before anything
+#' moves, so a missing file stops the function with nothing moved. The files
+#' themselves are moved unmodified.
 #'
-#' The error messages are appended (source_file, row, error) to
-#' `flagged_file_metadata.csv` in `flagged_dir`, which is created if it does not
-#' exist and shared with 1_schema_audit.R. Duplicate rows are not re-added. The
-#' file itself is moved as-is (unmodified). A message reports how many files
-#' were moved.
+#' The errors are appended to `flagged_file_metadata.csv` in `flagged_dir`,
+#' one row per (source file, row number, individual error message); duplicates
+#' are not re-added. That file is shared with 1_schema_audit.R.
 #'
-#' `flagged` has one row per unique combination of source file, row number,
-#' and error message. If `df` has a `row_col` column (source_row, stamped in
-#' harmonize_datasheet() before any rows are dropped or reshaped), that is
-#' the row number reported. Otherwise it falls back to the row's position
-#' within its source file in `df`, which shifts if anything upstream removed
-#' rows and requires that df hasn't been filtered or reordered. Messages are
-#' split on "; " only where the next piece starts with "<column>: ", so
-#' values that themselves contain "; " stay intact.
-#' @param df cleaned data frame from clean_data() (needs `errors` and the
-#'   file column)
-#' @param source_dirs character vector of folders the source files might be
-#'   in (e.g. taxa_to_check and taxa_checked_raw)
-#' @param flagged_dir folder to move flagged files into (taxa_flagged)
-#' @param file_col name of the column holding the source file name
-#' @param row_col name of the column holding each row's original row number
-#'   in its source file; if not in df, position within file is used instead
-#' @param move TRUE = append to flagged_file_metadata.csv and move the files;
-#'   FALSE = dry run that only locates and lists them (nothing written/moved)
-#' @returns list(data = df without rows from flagged files,
-#'   flagged = data frame with columns source_file, row, error)
+#' Row numbers come from `row_col` (source_row, stamped before any rows were
+#' dropped or reshaped). Without it, the row's position within its source file
+#' is used instead, which only holds if nothing upstream filtered or reordered
+#' df. A combined error message is split back apart on "; " only where the next
+#' piece starts with "<column>: ", so values containing "; " survive intact.
+#' @param df cleaned data frame from clean_data()
+#' @param source_dirs folders the source files might be in
+#' @param flagged_dir folder to move flagged files into
+#' @param file_col column holding the source file name
+#' @param row_col column holding each row's original row number in its file
+#' @param move TRUE = write the metadata and move the files; FALSE = dry run
+#'   that only locates and lists them
+#' @returns list(data = df without the flagged files' rows,
+#'   flagged = data frame of source_file, row, error)
 move_flagged_files <- function(
   df,
   source_dirs,
@@ -198,12 +192,12 @@ move_flagged_files <- function(
   flagged_files <- unique(df[[file_col]][!is.na(df$errors)])
   in_flagged <- df[[file_col]] %in% flagged_files
 
-  # one row per (file, row within file, individual error message)
-  if (row_col %in% names(df)) {
-    row_in_file <- df[[row_col]]
+  row_in_file <- if (row_col %in% names(df)) {
+    df[[row_col]]
   } else {
-    row_in_file <- ave(seq_len(nrow(df)), df[[file_col]], FUN = seq_along)
+    ave(seq_len(nrow(df)), df[[file_col]], FUN = seq_along)
   }
+
   error_rows <- which(!is.na(df$errors))
   messages <- strsplit(
     df$errors[error_rows],
@@ -220,8 +214,7 @@ move_flagged_files <- function(
   flagged <- flagged[order(flagged$source_file, flagged$row), ]
   rownames(flagged) <- NULL
 
-  # locate every file (stop if any is missing), append `flagged` to
-  # flagged_file_metadata.csv, then move the files (see _flagged_files.R)
+  # locates every file, appends to flagged_file_metadata.csv, then moves them
   flag_files(
     flagged,
     source_dirs = source_dirs,
@@ -232,24 +225,28 @@ move_flagged_files <- function(
   list(data = df[!in_flagged, ], flagged = flagged)
 }
 
-# ============================================================================
-# RUN
-# ============================================================================
+# ---- 4. Run -----------------------------------------------------------------
 
-# Read in concatenated data from step 2
-df <- readRDS("./R/L0/2_harmonized_df.rds")
+df <- readRDS("../MetaNetworksProject-Working/L0/2_harmonized_df.rds")
 
 # paths -- adjust to your folder layout
 schema_path <- "./docs/interaction_metadata_schemas/column_names.csv"
 corrections_path <- "./R/L0/3aux_interaction_corrections.csv"
+output_path <- "../MetaNetworksProject-Working/L0/complete_harmonized_metanetwork.csv"
+
+# the published crosswalk (kingdom to subspecies). The GBIF script also writes
+# master_metanetworks_gbif_crosswalk_full.csv beside it, carrying every rank,
+# and reads that one back on the next run.
 gbif_crosswalk_path <- "./docs/master_metanetworks_gbif_crosswalk.csv"
 gbif_manual_matches_path <- "./R/L0/3aux_clean_data_taxonomy_gbif_manual_matches.csv"
-source_dirs <- taxa_source_dirs # defined in _flagged_files.R
-# flagged_dir is also defined in _flagged_files.R, so this script and
-# 1_schema_audit.R always write to the same flagged_file_metadata.csv
 
-# expects df from source("./R/auxiliary_scripts/aux_harmonize_datasheet_versions.R")
-stopifnot(exists("df"))
+# the standardized names and the datasheets they came from, read by
+# 4_harmonize_names_to_checklist.R. Set to NULL to skip writing it.
+taxa_sources_path <- "./R/L0/3aux_clean_data_taxonomy_taxa_sources.csv"
+
+# both defined in 1aux_flagged_files.R, so this script and 1_schema_audit.R
+# always write to the same flagged_file_metadata.csv
+source_dirs <- taxa_source_dirs
 
 schema <- read.csv(schema_path, stringsAsFactors = FALSE)
 schema <- schema[!is.na(schema$column_name), ]
@@ -259,7 +256,6 @@ mandatory_cols <- schema$column_name[
   !is.na(schema$mandatory_col) & schema$mandatory_col == "x"
 ]
 
-
 df_clean <- clean_data(
   df,
   schema = schema,
@@ -267,16 +263,17 @@ df_clean <- clean_data(
   mandatory_cols = mandatory_cols,
   gbif_crosswalk_path = gbif_crosswalk_path,
   gbif_manual_matches_path = gbif_manual_matches_path,
-  new_crosswalk = FALSE # set TRUE to rebuild the GBIF crosswalk from scratch
+  taxa_sources_path = taxa_sources_path,
+  new_crosswalk = FALSE # TRUE = re-query every name against GBIF
 )
 
 result <- move_flagged_files(
   df_clean,
   source_dirs = source_dirs,
   flagged_dir = flagged_dir,
-  move = TRUE # set TRUE to write flagged_file_metadata.csv and move files
+  move = FALSE # FALSE = dry run; list the files but move nothing
 )
 df_final <- result$data
 df_flagged <- result$flagged
 
-write.csv("../MetaNetworksProject-Working/")
+write.csv(df_final, output_path, row.names = FALSE)
