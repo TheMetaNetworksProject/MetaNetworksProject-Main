@@ -365,18 +365,21 @@ version_upgraders <- list(
 
 # ============================================================================
 
-finalize_harmonized_schema <- function(df) {
-  df |>
-    # Remove columns no longer deemed useful
+finalize_harmonized_schema <- function(df, drop_cooccur = TRUE) {
+  # Drop unused columns, then fill in columns that older data sheets lack
+  out <- df |>
     dplyr::select(-any_of(c("n_studies", "name_changes"))) |>
-    # Add in taxa groups to v1 to v4 data sheets (assumed bird)
     add_missing_cols(c("taxa1_group", "taxa2_group"), fill = "bird") |>
+    add_missing_cols("BOW_evidence")
 
-    add_missing_cols("BOW_evidence") |>
+  # Remove co-occurrence interactions; rows with a missing interaction are kept
+  if (drop_cooccur) {
+    out <- out |>
+      filter(!coalesce(str_detect(str_to_lower(interaction), "occur"), FALSE))
+  }
 
-    # Remove co-occur interactions
-    filter(!coalesce(str_detect(str_to_lower(interaction), "occur"), FALSE)) |>
-    # Remove rows with no taxa names or interaction (assumed erroneous extra rows)
+  # Remove rows with no taxa names or interaction (assumed erroneous extra rows)
+  out |>
     filter(
       !if_all(c(taxa1_scientific, taxa2_scientific, interaction), is.na)
     ) |>
@@ -406,7 +409,8 @@ harmonize_datasheet <- function(
   schema_name,
   schema_registry,
   version_upgraders,
-  version_sequence
+  version_sequence,
+  drop_cooccur = TRUE
 ) {
   if (!schema_name %in% names(schema_registry)) {
     stop(sprintf(
@@ -456,7 +460,7 @@ harmonize_datasheet <- function(
 
   # 4. Apply the one-time cleanup that defines the final unified schema.
   out |>
-    finalize_harmonized_schema() |>
+    finalize_harmonized_schema(drop_cooccur) |>
     clean_na()
 }
 
@@ -498,4 +502,7 @@ harmonized_df <- harmonize_all_datasheets(
   version_sequence
 )
 
-saveRDS(harmonized_df, "../MetaNetworksProject-Working/L0/2_harmonized_df.rds")
+saveRDS(
+  harmonized_df,
+  "../MetaNetworksProject-Working/L0/2_harmonized_df_with_cooccur.rds"
+)
