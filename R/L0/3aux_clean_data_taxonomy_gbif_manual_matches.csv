@@ -392,3 +392,86 @@ Rubus fruticosus,Rubus fruticosus,full_name,needs_review_rank_mismatch,,,,,12/14
 P. longuemareu,P. longuemareu,full_name,needs_review_rank_mismatch,4FQ2C,Phaethornis longuemareus,,,12/14/2026,bird,1,Glaucis_aeneus_LB.csv
 Camegiea gigantea,Camegiea gigantea,full_name,needs_review_rank_mismatch,,,,,12/14/2026,plant,1,Glaucis_aeneus_LB.csv
 C. raymondii,C. raymondii,full_name,needs_review_rank_mismatch,,,,,12/14/2026,plant,1,Glaucis_aeneus_LB.csv
+Arremon kuehnerii,Arremon kuehnerii,full_name,needs_review_rank_mismatch,67T7V,Arremon brunneinucha,unrecognized,,12/14/2026,bird,1,Henicorhina_leucophrys_SEP_CR.csv
+Trachycineta bicolor,Trachycineta bicolor,full_name,needs_review_rank_mismatch,54CBB,Tachycineta bicolor,typo,,12/14/2026,bird,1,melanerpes_lewis_IH_EP.csv
+Thryothorus pleurostictus acaciarum,Thryothorus pleurostictus acaciarum,full_name,needs_review_rank_mismatch,7L5BS,Thryophilus pleurostictus acaciarum,Old name,,12/14/2026,bird,1,Polioptila_albiloris_SEP_CR.csv
+Micropallas graysoni,Micropallas graysoni,full_name,needs_review_rank_mismatch,5JNY3,Micrathene whitneyi graysoni,Old name,,12/14/2026,bird,1,Troglodytes_sissonii_JNS_CR.csv
+Pipilo carmani,Pipilo carmani,full_name,needs_review_rank_mismatch,5KGFS,Pipilo maculatus socorroensis,Old name,,12/14/2026,bird,1,Troglodytes_sissonii_JNS_CR.csv
+S. sula,S. sula,full_name,needs_review_rank_mismatch,53FBJ,Sula sula,Short name,,12/14/2026,bird,1,Troglodytes_tanneri_OG_CR.csv
+Columbigallina talpacoti rufipennis,Columbigallina talpacoti rufipennis,full_name,needs_review_rank_mismatch,5GKFS,Columbina talpacoti rufipennis,typo,,12/14/2026,bird,1,Caryothraustes_poliogaster_OG.csv
+E. gouldi,E. gouldi,full_name,needs_review_rank_mismatch,3CMPD,Euphonia gouldi,short name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
+E. affinis,E. affinis,full_name,needs_review_rank_mismatch,3CMP2,Euphonia affinis,short name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
+Mimus orpheus,Mimus orpheus,full_name,needs_review_rank_mismatch,5JPYK,Mimus polyglottos orpheus,short name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
+Dendroica auricapilla,Dendroica auricapilla,full_name,needs_review_rank_mismatch,7L3PL,Setophaga petechia eoa,old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
+Vireo caymanensis,Vireo caymanensis,full_name,needs_review_rank_mismatch,5LRYF,Vireo magister caymanensis,Short name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
+Euetheia olivacea,Euetheia olivacea,full_name,needs_review_rank_mismatch,7BYPJ,Tiaris olivaceus,old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
+Centurus caymanensis,Centurus caymanensis,full_name,needs_review_rank_mismatch,5JL9N,Melanerpes superciliaris caymanensis,old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
+Columbigallina passerina insularis,Columbigallina passerina insularis,full_name,needs_review_rank_mismatch,5GKF6,Columbina passerina insularis,typo,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
+Contopus vicinus,Contopus vicinus,full_name,needs_review_rank_mismatch,XVSB,Contopus virens,old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
+Butorides saturatus,Butorides saturatus,full_name,needs_review_rank_mismatch,NZ6M,Butorides virescens,old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
+Centurus santacruzi pauper,Centurus santacruzi pauper,full_name,needs_review_rank_mismatch,7XFJK,Melanerpes santacruzi pauper,old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
+Thryothorus maculipectus umbrinus,Thryothorus maculipectus umbrinus,full_name,needs_review_rank_mismatch,5KCTC,Pheugopedius maculipectus umbrinus,old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
+Rhynchocyclus cinereiceps,Rhynchocyclus cinereiceps,full_name,needs_review_rank_mismatch,57BJZ,Tolmomyias sulphurescens,old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
+Rupornis ruficauda,Rupornis ruficauda,full_name,needs_review_rank_mismatch,4TQN2,Rupornis magnirostris,old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
+Chiromachæris candæi,Chiromachæris candæi,full_name,needs_review_rank_mismatch,3XSTS,Manacus candei�,old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
+Elainea pagana,Elainea pagana,full_name,needs_review_rank_mismatch,38XGJ,Elaenia flavogaster,old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
+Volatinia splendens,Volatinia splendens,full_name,needs_review_rank_mismatch,5LS6V,Volatinia jacarina splendens,old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
+Dendrornis eburneirostris,Dendrornis eburneirostris,full_name,needs_review_rank_mismatch,7L8CJ,Xiphorhynchus flavigaster eburneirostris,old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
+Rhamphcoænus rufiventris,Rhamphcoænus rufiventris,full_name,needs_review_rank_mismatch,7KPQ6,Ramphocaenus melanurus rufiventris�,typo,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
+Ceophlœus scapularis,Ceophlœus scapularis,full_name,needs_review_rank_mismatch,5GZFQ,Dryocopus lineatus scapularis,old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
+Myiozetetes texensis,Myiozetetes texensis,full_name,needs_review_rank_mismatch,CQRV2,Myiozetetes similis texensis,subspecies,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
+Merula grayi,Merula grayi,full_name,needs_review_rank_mismatch,59PLL,Turdus grayi,old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
+Troglodytes furvus intermedius,Troglodytes furvus intermedius,full_name,needs_review_rank_mismatch,5LMNL,Troglodytes aedon intermedius,old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
+Cyphorhinus lawrencii,Cyphorhinus lawrencii,full_name,needs_review_rank_mismatch,5GS9Z,Cyphorhinus phaeocephalus lawrencii,subspecies,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
+Thanmophilus nævius,Thanmophilus nævius,full_name,needs_review_rank_mismatch,563GS,Thamnophilus ambiguus,old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
+Dendroica decora,Dendroica decora,full_name,needs_review_rank_mismatch,5L65L,Setophaga graciae decora,old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
+Contopus brachytarsus,Contopus brachytarsus,full_name,needs_review_rank_mismatch,CQ8JS,Contopus bogotensis brachytarsus,subspecies,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
+Phœnicothraupis salvini,Phœnicothraupis salvini,full_name,needs_review_rank_mismatch,VCDPX,Driophlox fuscicauda salvini,old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
+Guiraca concreta,Guiraca concreta,full_name,needs_review_rank_mismatch,5GQY8,Cyanoloxia cyanoides concreta,old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
+Ramphastos tocard,Ramphastos tocard,full_name,needs_review_rank_mismatch,4RCDW,Ramphastos ambiguus,French name?,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
+Glyphorhynchus cuneatus,Glyphorhynchus cuneatus,full_name,needs_review_rank_mismatch,5HHJ2,Glyphorynchus spirurus cuneatus,Subspecies,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
+Chrysuronia eliciae,Chrysuronia eliciae,full_name,needs_review_rank_mismatch,8KQHG,Chlorestes eliciae,Old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
+Phaethornis adolphi,Phaethornis adolphi,full_name,needs_review_rank_mismatch,4FQ2L,Phaethornis striigularis,Old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
+Dendrocincla olivacea,Dendrocincla olivacea,full_name,needs_review_rank_mismatch,34PM5,Dendrocincla fuliginosa�,old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
+Caica hæmatotis,Caica hæmatotis,full_name,needs_review_rank_mismatch,C3R7J,Pyrilia haematotis,old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
+Melospiza mexicana,Melospiza mexicana,full_name,needs_review_rank_mismatch,5JMNY,Melospiza melodia mexicana,subspecies,,12/14/2026,bird,1,Geothlypis_speciosa_LB.csv
+Melospiza rivularis,Melospiza rivularis,full_name,needs_review_rank_mismatch,5JMP5,Melospiza melodia rivularis,subspecies,,12/14/2026,bird,1,Geothlypis_speciosa_LB.csv
+G. speciosa,G. speciosa,full_name,needs_review_rank_mismatch,3FT5G,Geothlypis speciosa,Short name,,12/14/2026,bird,1,Geothlypis_speciosa_LB.csv
+G. trichas,G. trichas,full_name,needs_review_rank_mismatch,3FT5J,Geothlypis trichas,Short name,,12/14/2026,bird,1,Geothlypis_speciosa_LB.csv
+G. poliocephala,G. poliocephala,full_name,needs_review_rank_mismatch,3FT5D,Geothlypis poliocephala,Short name,,12/14/2026,bird,1,Geothlypis_speciosa_LB.csv
+E. alba,E. alba,full_name,needs_review_rank_mismatch,GCHR,Ardea alba,Short name,,12/14/2026,bird,1,Geothlypis_speciosa_LB.csv
+Charadrius vociferans,Charadrius vociferans,full_name,needs_review_rank_mismatch,TMXQ,Charadrius vociferus,Typo,,12/14/2026,bird,1,Geothlypis_speciosa_LB.csv
+Z. macroura,Z. macroura,full_name,needs_review_rank_mismatch,5D2BZ,Zenaida macroura,Short name,,12/14/2026,bird,1,Geothlypis_speciosa_LB.csv
+Gaucidium palmarum,Gaucidium palmarum,full_name,needs_review_rank_mismatch,3G648,Glaucidium palmarum,typo,,12/14/2026,bird,1,Glaucidium_palmarum_AJ.csv
+Polyborus cheriway,Polyborus cheriway,full_name,needs_review_rank_mismatch,9F2RJ,Caracara plancus cheriway,old name,,12/14/2026,bird,1,Peucaea_sumichrasti_LB.csv
+Iridoprocne albinea,Iridoprocne albinea,full_name,needs_review_rank_mismatch,54CB9,Tachycineta albilinea,old name,,12/14/2026,bird,1,Peucaea_sumichrasti_LB.csv
+Psaltriparus melanotis,Psaltriparus melanotis,full_name,needs_review_rank_mismatch,5KPR6,Psaltriparus minimus melanotis,subspecies,,12/14/2026,bird,1,Peucaea_sumichrasti_LB.csv
+Tripsurus pucherani,Tripsurus pucherani,full_name,needs_review_rank_mismatch,3Z72N,Melanerpes pucherani,old name,,12/14/2026,bird,1,Peucaea_sumichrasti_LB.csv
+Myrmecocich lasemirufa,Myrmecocich lasemirufa,full_name,needs_review_rank_mismatch,44B87,Monticola semirufus,old name,,12/14/2026,bird,1,Spinus_notatus_SEP.csv
+Melanoptila glabrirostris cozumelae,Melanoptila glabrirostris cozumelae,full_name,needs_review_rank_mismatch,3ZB35,Melanoptila glabrirostris,no subspecies,,12/14/2026,bird,1,Vireo_Bairdi_MA.csv
+Charadriiform sp.,Charadriiform sp.,higher_rank_expected,needs_review_coarsest_group_only,X3,Charadriiformes,,,12/14/2026,bird,1,Junco_hyemalis_EP_IH.csv
+Contingidae sp.,Contingidae sp.,higher_rank_expected,needs_review_coarsest_group_only,8MB,Cotingidae�,,,12/14/2026,bird,1,Setophaga_pitiayumi_EP_IH.csv
+Colaptes cafer mexicanoides,Colaptes cafer mexicanoides,full_name,needs_review_rank_mismatch,5GJTL,Colaptes auratus mexicanoides,old name,,12/14/2026,bird,1,Spinus_atriceps_SEP_LM.csv
+Thryophilus rutilus,Thryophilus rutilus,full_name,needs_review_rank_mismatch,4G3KL,Pheugopedius rutilus,old name,,12/14/2026,bird,1,Thryophilus_rufalbus_VS_CR.csv
+Columbigallina passerina socorroensis,Columbigallina passerina socorroensis,full_name,needs_review_rank_mismatch,5GKFH,Columbina passerina socorroensis,old name,,12/14/2026,bird,1,Troglodytes_sissonii_JNS_CR.csv
+Crane sp.,Crane sp.,higher_rank_expected,needs_review_coarsest_group_only,625DG,Gruidae,,,12/14/2026,bird,1,Xema_sabini_EP_IH.csv
+Golden-chested tanager,Golden-chested tanager,full_name,needs_review_rank_mismatch,KKD9,Bangsia rothschildi,common name,,12/14/2026,bird,1,Amaurolimnas_concolor_AJ.csv
+Thraupis cana diaconus,Thraupis cana diaconus,full_name,needs_review_rank_mismatch,5LJ73,Thraupis episcopus cana,old name,,12/14/2026,bird,1,Arremonops_chloronotus_VS.csv
+Caprimulgus vociferus,Caprimulgus vociferus,full_name,needs_review_rank_mismatch,F4NC,Antrostomus vociferus,old name,,12/14/2026,bird,1,Atticora_pileata_ECP.csv
+Automolus rubiginosus,Automolus rubiginosus,full_name,needs_review_rank_mismatch,DD9DW,Clibanornis rubiginosus,old name,,12/14/2026,bird,1,Atticora_pileata_ECP.csv
+Peristera cinerea,Peristera cinerea,full_name,needs_review_rank_mismatch,VR79,Claravis pretiosa,old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
+Columbigallina rufipennis,Columbigallina rufipennis,full_name,needs_review_rank_mismatch,5GKFS,Columbina talpacoti rufipennis,subspecies,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
+Engyptila vinaceiventris,Engyptila vinaceiventris,full_name,needs_review_rank_mismatch,5JBMF,Leptotila cassinii cerviniventris,subspecies,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
+Picolaptes compressus,Picolaptes compressus,full_name,needs_review_rank_mismatch,7K8PN,Lepidocolaptes souleyetii compressus,old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
+Tigrisoma excellens,Tigrisoma excellens,full_name,needs_review_rank_mismatch,56W68,Tigrisoma mexicanum,old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
+Leucopternis gheisbrechti,Leucopternis gheisbrechti,full_name,needs_review_rank_mismatch,CVMRS,Pseudastur albicollis ghiesbreghti,subspecies,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
+Prionirhynchus carinatus,Prionirhynchus carinatus,full_name,needs_review_rank_mismatch,6F2YM,Electron carinatum,old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
+Galbula melanogenia,Galbula melanogenia,full_name,needs_review_rank_mismatch,7K59T,Galbula ruficauda melanogenia,subspecies,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
+A. oratrix,A. oratrix,full_name,needs_review_rank_mismatch,CKF3,Amazona oratrix,Short name,,12/14/2026,bird,1,Eupsittula_canicularis_AJ.csv
+Agelaius gubernator,Agelaius gubernator,full_name,needs_review_rank_mismatch,5FFYF,Agelaius phoeniceus gubernator,subspecies,,12/14/2026,bird,1,Geothlypis_speciosa_LB.csv
+G. beldingi,G. beldingi,full_name,needs_review_rank_mismatch,3FT57,Geothlypis beldingi,Short name,,12/14/2026,bird,1,Geothlypis_speciosa_LB.csv
+Camplyioterus hemileucurcus,Camplyioterus hemileucurcus,full_name,needs_review_rank_mismatch,QHJR,Campylopterus hemileucurus,typo,,12/14/2026,bird,1,Lophornis_brachylophus_MA.csv
+C. boucardi,C. boucardi,full_name,needs_review_rank_mismatch,323MF,Crypturellus boucardi,Short name,,12/14/2026,bird,1,Penelopina_nigra_AJ.csv
+Pangara rufigula,Pangara rufigula,full_name,needs_review_rank_mismatch,9G835,Ixothraupis rufigula,typo,,12/14/2026,bird,1,Piranga_leucoptera_JNS.csv
+P. rufiventris,P. rufiventris,full_name,needs_review_rank_mismatch,C4DN7,Poicephalus rufiventris,Short name,,12/14/2026,bird,1,Spinus_notatus_SEP.csv
+Saxicola albofasciatus,Saxicola albofasciatus,full_name,needs_review_rank_mismatch,5L2FT,Saxicola torquatus albofasciatus,subspecies,,12/14/2026,bird,1,Spinus_notatus_SEP.csv
