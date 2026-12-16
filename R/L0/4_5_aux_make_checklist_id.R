@@ -6,8 +6,10 @@
 # DATA INPUT:       none -- function definitions only
 # DATA OUTPUT:      none -- function definitions only
 # DATE:             initiated: 11 December 2026
-# OVERVIEW:         The two derivations that turn an AviList row into a taxon
-#                   identifier, shared by every script that needs to key on one.
+# OVERVIEW:         The two steps that turn an AviList row into a taxon
+#                   identifier -- normalizing the workbook's blanks, then
+#                   minting the id from what survives -- shared by every script
+#                   that needs to key on one.
 #
 #                   Avibase IDs are circumscription IDs -- a rename keeps one, a
 #                   split or lump replaces it -- so they are the only safe thing
@@ -31,9 +33,16 @@
 #                   not column names, so they are unaffected; the callers that
 #                   read the workbook are the ones that need updating.
 
-# AviList publishes Avibase IDs at species and subspecies rank only. Normalizes
-# the workbook's several spellings of "no id" to NA.
-checklist_clean_avibase_id <- function(x) {
+# Normalizes the workbook's several spellings of "nothing here" to NA. AviList
+# leaves a cell blank, "n/a" or the literal string "NA" more or less
+# interchangeably, and readxl returns all three as text under col_types =
+# "text", so every column read off the workbook needs this before it is
+# compared, joined on, or tested with is.na().
+#
+# This is what empties the AVIBASE ID column above species rank, where AviList
+# writes "n/a" rather than leaving the cell blank -- checklist_mint_id() below
+# depends on that being a true NA.
+checklist_clean_blank <- function(x) {
   x <- trimws(as.character(x))
   x[x %in% c("", "n/a", "N/A", "NA")] <- NA_character_
   x

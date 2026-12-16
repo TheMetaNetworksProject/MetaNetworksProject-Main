@@ -29,9 +29,16 @@
 #                   5_generate_avilist_regions.R (produces the crosswalk read here)
 # NOTES:            Common names as entered are retained in taxa1_common/taxa2_common; the
 #                   AviList English names are added as taxa1_avilist_common/
-#                   taxa2_avilist_common. AviList publishes English names at species rank
-#                   only, so those are NA for genus-and-above taxa whose scientific name
-#                   is present.
+#                   taxa2_avilist_common. AviList v2026 publishes English names at order
+#                   and family rank as well as at species, so unlike under v2025 these are
+#                   populated above species too.
+#                   taxa1_cornell_code/taxa2_cornell_code are AviList's eBird/Clements
+#                   species codes, carried for phylogenetic work downstream. They are
+#                   populated at SPECIES RANK ONLY -- NA above species and NA at
+#                   subspecies, deliberately: a subspecies does not inherit its parent
+#                   species' code. Filtering or joining on them therefore drops every
+#                   record that is not a species; use taxa1_checklist_id/
+#                   taxa2_checklist_id for that.
 #                   Verbatim names are retained in taxa1_scientific/taxa2_scientific; the
 #                   harmonized names are added as taxa1_avilist_name/taxa2_avilist_name.
 #                   taxa1_checklist_id/taxa2_checklist_id are populated at every rank;
@@ -53,12 +60,12 @@ library(tidyverse)
 # never appear in the metanetwork; there are tens of thousands of them and they
 # share that empty key, so they are dropped before the joins below.
 cross <- read.csv(
-  "./docs/master_metanetworks_avilist2026_crosswalk_canada_ak_conus.csv"
+  "./docs/master_metanetworks_avilist2026_crosswalk_with_regions.csv"
 ) |>
   filter(raw_name != "")
 
 full_df <- read.csv(
-  "../MetaNetworksProject-Working/L0/complete_harmonized_metanetwork.csv"
+  "../MetaNetworksProject-Working/L0/complete_harmonized_metanetwork_with_cooccur.csv"
 )
 
 # Bird-bird records from the harmonized datasheet versions.
@@ -89,7 +96,7 @@ interaction_types <- c(
   "nest takeover",
   "amensalism",
   "mobbing",
-  "co-occurrence",
+  "co-occur",
   "play",
   "hybridization",
   "copulation",
@@ -105,6 +112,7 @@ cross_sub <- cross |>
     raw_name,
     checklist_name,
     checklist_common_name,
+    checklist_cornell_code,
     checklist_rank,
     checklist_id,
     avibase_id,
@@ -120,6 +128,7 @@ df_av <- df |>
         taxa1_scientific = raw_name,
         tx1_name = checklist_name,
         tx1_common = checklist_common_name,
+        tx1_cornell_code = checklist_cornell_code,
         tx1_rank = checklist_rank,
         tx1_checklist_id = checklist_id,
         tx1_avibase_id = avibase_id,
@@ -133,6 +142,7 @@ df_av <- df |>
         taxa2_scientific = raw_name,
         tx2_name = checklist_name,
         tx2_common = checklist_common_name,
+        tx2_cornell_code = checklist_cornell_code,
         tx2_rank = checklist_rank,
         tx2_checklist_id = checklist_id,
         tx2_avibase_id = avibase_id,
@@ -156,7 +166,8 @@ na_interactions <- df_av |>
     taxa1_common, # common name as entered
     taxa1_avilist_common = tx1_common, # AviList English name, NA above species
     taxa1_scientific, # verbatim name as entered
-    taxa1_avilist_name = tx1_name, # harmonized AviList v2025 name
+    taxa1_avilist_name = tx1_name, # harmonized AviList v2026 name
+    taxa1_cornell_code = tx1_cornell_code, # eBird code; species rank only
     taxa1_rank = tx1_rank,
     taxa1_checklist_id = tx1_checklist_id,
     taxa1_avibase_id = tx1_avibase_id,
@@ -164,6 +175,7 @@ na_interactions <- df_av |>
     taxa2_avilist_common = tx2_common,
     taxa2_scientific,
     taxa2_avilist_name = tx2_name,
+    taxa2_cornell_code = tx2_cornell_code, # eBird code; species rank only
     taxa2_rank = tx2_rank,
     taxa2_checklist_id = tx2_checklist_id,
     taxa2_avibase_id = tx2_avibase_id,

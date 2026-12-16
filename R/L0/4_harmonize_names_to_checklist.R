@@ -56,6 +56,15 @@
 #                   5_generate_avilist_regions.R mints the same ids from the
 #                   same workbook and the two must agree exactly.
 #
+#                   SPECIES CODES: checklist_cornell_code carries the
+#                   eBird/Clements code AviList publishes at species rank, for
+#                   joining out to eBird, BBS and Birds of the World. It is a
+#                   label, not a key: NA above species AND at subspecies, so
+#                   anything joining on it drops both. Join on checklist_id.
+#                   The v2025 workbook read here does not carry the column, so
+#                   checklist_load_avilist() emits it as all-NA to keep the
+#                   adapter shape identical to checklist_load_avilist_2026().
+#
 #                   MANUAL CORRECTIONS: the frozen-registry pattern used
 #                   elsewhere in this project. Export flags unmatched names,
 #                   a human fills in manual_checklist_id (or "NO_MATCH"), and
@@ -74,7 +83,7 @@
 #                   have produced a fully reviewed crosswalk, including its
 #                   query_name and final_canonicalName columns.
 #                   ./R/auxiliary_scripts/aux_checklist_identifiers.R for
-#                   checklist_clean_avibase_id() and checklist_mint_id().
+#                   checklist_clean_blank() and checklist_mint_id().
 #                   dplyr, stringr, readxl.
 # NOTES:            AviList carries only currently-recognized taxa, no synonym
 #                   table, so a direct match only succeeds when a MetaNetworks
@@ -91,8 +100,12 @@ source("./R/L0/4_5_aux_make_checklist_id.R")
 # ---- 1. Checklist adapter contract ------------------------------------------
 # Every source needs a checklist_load_<source>() returning a list with:
 #   $accepted  one row per recognized taxon: checklist_id, checklist_name,
-#              checklist_rank, kingdom..species (NA at ranks the source does
-#              not provide), plus any source-specific columns (avibase_id here)
+#              checklist_common_name, checklist_cornell_code, checklist_rank,
+#              kingdom..species (NA at ranks the source does not provide), plus
+#              any source-specific columns (avibase_id here). Every one of
+#              those is indexed by name below, so a source that does not
+#              publish it must still emit the column as NA -- see
+#              checklist_cornell_code in checklist_load_avilist().
 #   $synonyms  synonym_name + checklist_id, or NULL where the source ships no
 #              synonymy -- the AviList case
 # A new adapter is one function returning this shape; nothing else changes.
@@ -135,7 +148,7 @@ checklist_load_avilist <- function(
   checklist_rank <- tolower(trimws(avilist$Taxon_rank))
 
   # blank above species, where AviList publishes no ID
-  avibase_id <- checklist_clean_avibase_id(avilist$AvibaseID)
+  avibase_id <- checklist_clean_blank(avilist$AvibaseID)
 
   accepted <- data.frame(
     avibase_id = avibase_id,
@@ -151,6 +164,13 @@ checklist_load_avilist <- function(
     # AviList's English name for the concept. Blank above species, where
     # AviList publishes none, so it is never a substitute for checklist_name.
     checklist_common_name = stringr::str_squish(avilist$English_name_AviList),
+    # The v2026 workbook publishes an eBird/Clements species code; this v2025
+    # sheet is not read for one. Emitted as NA so $accepted has the same
+    # columns whichever adapter produced it -- checklist_match_exact() and
+    # everything downstream of it index this column by name and would fail on
+    # a checklist that simply lacked it. If a v2025 run needs real codes, map
+    # the workbook's own species-code column here; nothing else changes.
+    checklist_cornell_code = NA_character_,
     checklist_rank = checklist_rank,
     kingdom = NA_character_,
     phylum = NA_character_,
@@ -238,6 +258,7 @@ checklist_match_exact <- function(query_names, checklist) {
     avibase_id = checklist$accepted$avibase_id[idx],
     checklist_name = checklist$accepted$checklist_name[idx],
     checklist_common_name = checklist$accepted$checklist_common_name[idx],
+    checklist_cornell_code = checklist$accepted$checklist_cornell_code[idx],
     checklist_rank = checklist$accepted$checklist_rank[idx],
     checklist_match_source = dplyr::if_else(
       !is.na(idx),
@@ -275,6 +296,9 @@ checklist_match_exact <- function(query_names, checklist) {
       result$checklist_common_name[
         rows
       ] <- checklist$accepted$checklist_common_name[accepted_via_syn]
+      result$checklist_cornell_code[
+        rows
+      ] <- checklist$accepted$checklist_cornell_code[accepted_via_syn]
       result$checklist_rank[rows] <- checklist$accepted$checklist_rank[
         accepted_via_syn
       ]
@@ -364,6 +388,10 @@ taxa_build_checklist_crosswalk <- function(
       checklist_common_name = dplyr::coalesce(
         direct_checklist_common_name,
         via_gbif_checklist_common_name
+      ),
+      checklist_cornell_code = dplyr::coalesce(
+        direct_checklist_cornell_code,
+        via_gbif_checklist_cornell_code
       ),
       checklist_rank = dplyr::coalesce(
         direct_checklist_rank,
@@ -674,6 +702,8 @@ taxa_apply_checklist_manual_matches <- function(
   corrections$checklist_common_name <- checklist$accepted$checklist_common_name[
     hier_idx
   ]
+  corrections$checklist_cornell_code <-
+    checklist$accepted$checklist_cornell_code[hier_idx]
   corrections$checklist_rank <- checklist$accepted$checklist_rank[hier_idx]
   corrections$checklist_order <- checklist$accepted$order[hier_idx]
   corrections$checklist_family <- checklist$accepted$family[hier_idx]
@@ -696,6 +726,7 @@ taxa_apply_checklist_manual_matches <- function(
           avibase_id,
           checklist_name,
           checklist_common_name,
+          checklist_cornell_code,
           checklist_rank,
           checklist_order,
           checklist_family,
@@ -734,6 +765,11 @@ taxa_apply_checklist_manual_matches <- function(
         is_manual_match,
         checklist_common_name_manual,
         checklist_common_name
+      ),
+      checklist_cornell_code = dplyr::if_else(
+        is_manual_match,
+        checklist_cornell_code_manual,
+        checklist_cornell_code
       ),
       checklist_rank = dplyr::if_else(
         is_manual_match,
@@ -782,6 +818,7 @@ taxa_apply_checklist_manual_matches <- function(
       -manual_checklist_id,
       -checklist_name_manual,
       -checklist_common_name_manual,
+      -checklist_cornell_code_manual,
       -avibase_id_manual,
       -checklist_rank_manual,
       -checklist_order_manual,
@@ -818,6 +855,8 @@ taxa_checklist_published_cols <- function() {
     "checklist_source",
     "checklist_name",
     "checklist_common_name",
+    # species rank only; NA above species and at subspecies
+    "checklist_cornell_code",
     "checklist_rank",
     "avibase_id",
     "checklist_id",

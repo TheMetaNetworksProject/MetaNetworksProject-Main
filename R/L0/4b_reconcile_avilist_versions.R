@@ -262,6 +262,13 @@ taxa_carry_forward_avibase_ids <- function(
     crosswalk$avibase_id[resolved] <- acc$avibase_id[idx]
     crosswalk$checklist_name[resolved] <- acc$checklist_name[idx]
     crosswalk$checklist_common_name[resolved] <- acc$checklist_common_name[idx]
+    # Taken from the new release's row like everything else here. Without this
+    # line every pure rename -- the whole Emberiza / Troglodytes /
+    # Basileuterus set this tier exists to catch -- would reach the published
+    # crosswalk with a NA species code.
+    crosswalk$checklist_species_code[resolved] <- acc$checklist_species_code[
+      idx
+    ]
     crosswalk$checklist_rank[resolved] <- acc$checklist_rank[idx]
 
     # The checklist's own hierarchy columns.

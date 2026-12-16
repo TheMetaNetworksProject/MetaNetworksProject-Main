@@ -2,28 +2,39 @@
 # PROJECT:          The MetaNetworks Project
 # AUTHORS:          Kelly Kapsar, Phoebe Zarnetske, Lucas Mansfield, Jenna Baljunas,
 #                   Minyoung Lee, Patrick Bills
-# DATA INPUT:       CSV files listed in aux_files_with_schema.csv (path: ./R/L0/aux_files_with_schema.csv),
-#                    each tagged with a schema_name (schema_1 through schema_10) identifying which of
+# DATA INPUT:       CSV files listed in 1_files_with_schema.csv (path: ./R/L0/1_files_with_schema.csv),
+#                    each tagged with a schema_name (schema_1 through schema_11) identifying which of
 #                    the historical column layouts that file was collected under
-# DATA OUTPUT:      A single, harmonized data frame combining every schema (schema_1 through
-#                    schema_10) into the latest unified column structure, with an original_version
-#                    column recording which meaningful version each row's source file came in as
-# DATE:             initiated: August 2026; last updated: October 2026
+# DATA OUTPUT:      2_harmonized_df_with_cooccur.rds: a single, harmonized data frame combining
+#                    every schema (schema_1 through schema_11) into the latest unified column
+#                    structure, with an original_version column recording which meaningful version
+#                    each row's source file came in as. Co-occurrence records are dropped unless
+#                    keep_cooccurrence is TRUE; see the RUN section at the bottom.
+#                   2_rows_per_version.csv: row counts per data sheet version, showing how many rows
+#                    each version contributed and what the harmonization steps did to them.
+# DATE:             initiated: August 2026; last updated: December 2026
 # OVERVIEW:         Harmonizes each raw data sheet to the newest schema, one file at a time.
 #                    A small registry maps each schema_name to (a) the meaningful "version" of the
 #                    data collection protocol that it represents, and (b) any column-naming quirks specific
 #                    to that schema that need fixing before it matches its version's canonical shape.
 #                    A second registry holds one "upgrader" per version transition (v1->v2, v2->v3,
-#                    v3->v4), capturing only the changes that reflect real changes to the data
-#                    (as opposed to incidental naming differences between data sheets of the same
-#                    version). harmonize_datasheet() runs a single file through its schema fix and then
-#                    the chain of version upgraders up to the newest version, tagging the file with
-#                    original_version along the way so that tag is never touched again.
+#                    v3->v4, v4->v5), capturing only the changes that reflect real changes to the
+#                    data (as opposed to incidental naming differences between data sheets of the
+#                    same version). harmonize_datasheet() runs a single file through its schema fix
+#                    and then the chain of version upgraders up to the newest version, tagging the
+#                    file with original_version along the way so that tag is never touched again.
+#                    It also returns per-file row counts at each stage, which the RUN section at the
+#                    bottom summarises by version.
 # NOTE:              "Schemas" represent unique combinations of columns in the MetaNetworks
 #                    CSVs. Sometimes these column combinations were the result of deliberate changes
 #                    in the data sheet and other time, they were accidental misspellings or deletions.
 #                    All schemas are assigned to the appropriate major "version" of the data in the
 #                    this script.
+#
+#                    schema_registry below is the single source of truth for which schema belongs to
+#                    which version. The same mapping is also annotated by hand in the version row of
+#                    1_schema_cols.xlsx, but that copy is for reading only -- nothing in the pipeline
+#                    reads it, and it can fall out of date.
 #
 #                    To add a schema in the future: add one entry to schema_registry with its version
 #                    and any needed column fixes. To add a new version: append it to version_sequence
@@ -92,6 +103,20 @@ has_content <- function(x) {
   !is.na(x) & x != "" & x != "NA"
 }
 
+# Whether each value of an interaction column is a co-occurrence record.
+#
+# The test is a substring match on "occur", so it catches "co-occurrence",
+# "co-occur" and "cooccurrence" alike -- but NOT a misspelling that loses the
+# doubled c, such as "co-ocurrence". Those have always come through, and are
+# handled as typos in 3aux_interaction_corrections.csv.
+#
+# Used in two places: finalize_harmonized_schema() drops these rows, and
+# harmonize_datasheet() counts them. Defining the test once keeps the number
+# reported and the rows removed from drifting apart.
+is_cooccurrence <- function(x) {
+  coalesce(str_detect(str_to_lower(x), "occur"), FALSE)
+}
+
 # Add each named column as NA if it isn't already present in df; leaves any
 # column that already exists untouched. Used by version upgraders to add
 # fields that only started being tracked as of that version, without
@@ -110,6 +135,10 @@ add_missing_cols <- function(df, cols, fill = NA_character_) {
 # into a long format with one source_URL / text_excerpt pair per row,
 # dropping rows where both the URL and notes are empty; preserves original
 # row order via a temporary .orig_row index.
+#
+# This is the only step in the whole harmonization that changes the number of
+# rows in a file: a row citing three sources becomes three rows, and a row
+# citing none disappears.
 #
 # BACKFILL: if a later source's URL column (e.g. sourceB_URL) is blank but
 # its paired notes column (e.g. notesB) has content, the URL is backfilled
@@ -272,6 +301,9 @@ version_upgraders <- list(
   # notesX wide columns into long source_URL / text_excerpt rows, and the
   # data started tracking life stage, interaction strength, time of year,
   # and source citation.
+  #
+  # reshape_sources() changes the row count -- see its comment above, and the
+  # rows_added_by_reshape column in the RUN section's version summary.
   v2 = function(df) {
     df |>
       reshape_sources(
@@ -365,21 +397,31 @@ version_upgraders <- list(
 
 # ============================================================================
 
-finalize_harmonized_schema <- function(df, drop_cooccur = TRUE) {
-  # Drop unused columns, then fill in columns that older data sheets lack
-  out <- df |>
+finalize_harmonized_schema <- function(df, keep_cooccurrence = FALSE) {
+  df <- df |>
+    # Remove columns no longer deemed useful
     dplyr::select(-any_of(c("n_studies", "name_changes"))) |>
+    # Add in taxa groups to v1 to v4 data sheets (assumed bird)
     add_missing_cols(c("taxa1_group", "taxa2_group"), fill = "bird") |>
+
     add_missing_cols("BOW_evidence")
 
-  # Remove co-occurrence interactions; rows with a missing interaction are kept
-  if (drop_cooccur) {
-    out <- out |>
-      filter(!coalesce(str_detect(str_to_lower(interaction), "occur"), FALSE))
+  # Remove co-occur interactions, unless this run wants them. Co-occurrence
+  # records that two taxa were seen in the same place, not that either
+  # affected the other, so it is not an interaction in the project's sense and
+  # is dropped by default. See is_cooccurrence() above for exactly which values
+  # count as co-occurrence.
+  #
+  # Keeping these rows is only half the job: 3_clean_data.R flags any value
+  # missing from interactions.csv as an error, and an error removes the whole
+  # source file, so a run with this TRUE needs "co-occurrence" in that script's
+  # extra_interactions.
+  if (!keep_cooccurrence) {
+    df <- df |> filter(!is_cooccurrence(interaction))
   }
 
-  # Remove rows with no taxa names or interaction (assumed erroneous extra rows)
-  out |>
+  df |>
+    # Remove rows with no taxa names or interaction (assumed erroneous extra rows)
     filter(
       !if_all(c(taxa1_scientific, taxa2_scientific, interaction), is.na)
     ) |>
@@ -395,22 +437,30 @@ finalize_harmonized_schema <- function(df, drop_cooccur = TRUE) {
 #
 # file:              path to one raw CSV
 # schema_name:       which schema (schema_1, schema_2, ...) this file was
-#                     registered under (see aux_schema_register.R)
+#                     registered under (see 1b_schema_register.R)
 # schema_registry:   named list, see above
 # version_upgraders: named list, see above
 # version_sequence:  character vector of versions oldest to newest, see above
+# keep_cooccurrence: FALSE (default) drops co-occurrence records; TRUE keeps
+#                     them. See finalize_harmonized_schema().
 #
-# Returns the file's data harmonized to the newest version's columns, with
-# original_version recording the (meaningful) version this file's schema
-# natively belonged to -- set once, immediately after load, and never
-# touched by anything downstream.
+# Returns a list with two elements:
+#   data    the file's data harmonized to the newest version's columns, with
+#            original_version recording the (meaningful) version this file's
+#            schema natively belonged to -- set once, immediately after load,
+#            and never touched by anything downstream.
+#   counts  a one-row data frame of row counts at each stage of the
+#            harmonization, used by the version summary in the RUN section.
+#
+# NOTE FOR CALLERS: this returns a list, not a data frame. Code that just
+# wants the harmonized data needs the $data element.
 harmonize_datasheet <- function(
   file,
   schema_name,
   schema_registry,
   version_upgraders,
   version_sequence,
-  drop_cooccur = TRUE
+  keep_cooccurrence = FALSE
 ) {
   if (!schema_name %in% names(schema_registry)) {
     stop(sprintf(
@@ -445,6 +495,8 @@ harmonize_datasheet <- function(
       source_row = row_number() + 1L
     )
 
+  n_raw_rows <- nrow(out)
+
   # 2. Fix up whatever column-naming quirks are specific to this one schema,
   #    so it matches the shared canonical shape for its native version.
   out <- schema_def$normalize(out)
@@ -458,10 +510,42 @@ harmonize_datasheet <- function(
     }
   }
 
+  # reshape_sources(), inside the v2 -> v3 upgrade, is the only step in steps
+  # 2 and 3 that changes the number of rows: it splits each row into one row
+  # per cited source. So the change in row count here is entirely down to that
+  # reshape. It is 0 for files already at v3 or newer, and it can be NEGATIVE,
+  # because reshape_sources() also drops rows whose URL and notes columns are
+  # all empty.
+  n_rows_after_upgrade <- nrow(out)
+
+  # Count co-occurrence records before step 4 removes them. With
+  # keep_cooccurrence = TRUE they stay in the output, so this is "how many
+  # co-occurrence rows this file has", not "how many were dropped" -- the RUN
+  # section below reports which of the two applies to a given run.
+  n_cooccurrence_rows <- sum(is_cooccurrence(out$interaction))
+
   # 4. Apply the one-time cleanup that defines the final unified schema.
-  out |>
-    finalize_harmonized_schema(drop_cooccur) |>
+  out <- out |>
+    finalize_harmonized_schema(keep_cooccurrence = keep_cooccurrence) |>
     clean_na()
+
+  # The counts travel back with the data rather than being recomputed from it:
+  # the co-occurrence rows and the empty rows dropped in step 4 are gone from
+  # the output, so they cannot be counted after the fact.
+  list(
+    data = out,
+    counts = data.frame(
+      source_file = basename(file),
+      schema_name = schema_name,
+      version = native_version,
+      n_raw_rows = n_raw_rows,
+      n_rows_after_upgrade = n_rows_after_upgrade,
+      rows_added_by_reshape = n_rows_after_upgrade - n_raw_rows,
+      n_cooccurrence_rows = n_cooccurrence_rows,
+      n_final_rows = nrow(out),
+      stringsAsFactors = FALSE
+    )
+  )
 }
 
 # Harmonize every file listed in file_info and combine the results.
@@ -470,39 +554,112 @@ harmonize_datasheet <- function(
 # column missing for a given file is simply filled with NA in the combined
 # result.
 #
-# NOTE TO KELLY TO DOUBLE CHECK BIND_ROWS ISN'T ADDING IN A BUNCH OF NA
-# VALUES IN COLUMNS THAT SHOULD EXIST....
+# Returns a list with two elements:
+#   data    every file's harmonized data, row-bound into one data frame
+#   counts  the per-file row counts, row-bound into one data frame (one row
+#            per source file)
+#
 harmonize_all_datasheets <- function(
   file_info,
   schema_registry,
   version_upgraders,
-  version_sequence
+  version_sequence,
+  keep_cooccurrence = FALSE
 ) {
-  file_info |>
+  results <- file_info |>
     purrr::pmap(function(file, schema_name, ...) {
       harmonize_datasheet(
         file,
         schema_name,
         schema_registry,
         version_upgraders,
-        version_sequence
+        version_sequence,
+        keep_cooccurrence = keep_cooccurrence
       )
-    }) |>
-    dplyr::bind_rows()
+    })
+
+  list(
+    data = dplyr::bind_rows(purrr::map(results, "data")),
+    counts = dplyr::bind_rows(purrr::map(results, "counts"))
+  )
 }
 
 # ============================================================================
 # RUN
 # ============================================================================
 
-harmonized_df <- harmonize_all_datasheets(
+# Keep co-occurrence records in the harmonized output? FALSE is the long-
+# standing behaviour and the right default: co-occurrence says two taxa were
+# seen in the same place, not that either affected the other.
+#
+# 2_harmonized_df.rds is shared by everything downstream, so flipping this
+# changes what every consumer of that file sees -- it is not scoped to one
+# analysis. A run with it TRUE also needs "co-occurrence" listed in
+# extra_interactions in 3_clean_data.R, or every datasheet containing one is
+# flagged and loses all of its rows.
+keep_cooccurrence <- TRUE
+
+harmonized <- harmonize_all_datasheets(
   file_info,
   schema_registry,
   version_upgraders,
-  version_sequence
+  version_sequence,
+  keep_cooccurrence = keep_cooccurrence
 )
+
+harmonized_df <- harmonized$data
+row_counts <- harmonized$counts # one row per source file
 
 saveRDS(
   harmonized_df,
   "../MetaNetworksProject-Working/L0/2_harmonized_df_with_cooccur.rds"
+)
+
+# ============================================================================
+# ROWS PER DATA SHEET VERSION
+# How many rows each version of the data sheet contributed, and what the
+# harmonization steps did to them. Versions come from schema_registry, so this
+# summary cannot drift out of step with the harmonization itself.
+# ============================================================================
+
+#   n_files                files of this version that were harmonized
+#   n_raw_rows             data rows in those CSVs as read (should match the
+#                           nrows column of 1_files_with_schema.csv)
+#   rows_added_by_reshape  net rows the v2 -> v3 source reshape added; 0 for
+#                           v3 and newer, and negative where it removed more
+#                           source-less rows than it split
+#   n_cooccurrence_rows    co-occurrence records found before the final cleanup
+#   n_final_rows           rows this version contributed to harmonized_df
+#
+# n_final_rows is lower than n_raw_rows + rows_added_by_reshape by the
+# co-occurrence rows (when keep_cooccurrence is FALSE) plus the rows
+# finalize_harmonized_schema() drops for having no taxa names or interaction.
+version_summary <- row_counts |>
+  group_by(version) |>
+  summarise(
+    n_files = n(),
+    n_raw_rows = sum(n_raw_rows),
+    rows_added_by_reshape = sum(rows_added_by_reshape),
+    n_cooccurrence_rows = sum(n_cooccurrence_rows),
+    n_final_rows = sum(n_final_rows)
+  )
+
+print(version_summary)
+
+message(sprintf(
+  "Source reshape (v2 -> v3) net change: %+d row(s).",
+  sum(row_counts$rows_added_by_reshape)
+))
+
+message(sprintf(
+  "Co-occurrence records: %d (keep_cooccurrence = %s, so they were %s).",
+  sum(row_counts$n_cooccurrence_rows),
+  keep_cooccurrence,
+  if (keep_cooccurrence) "kept" else "dropped"
+))
+
+write.csv(
+  version_summary,
+  "./R/L0/2_rows_per_version.csv",
+  row.names = FALSE
 )
