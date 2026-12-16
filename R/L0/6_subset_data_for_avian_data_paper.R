@@ -52,6 +52,8 @@
 
 library(tidyverse)
 
+source("./R/L0/_chunk_it.R") # For saving output files in chunks
+
 # ---- Inputs ------------------------------------------------------------------
 
 # Crosswalk: raw_name is the verbatim MetaNetworks name, checklist_name is its
@@ -64,9 +66,12 @@ cross <- read.csv(
 ) |>
   filter(raw_name != "")
 
-full_df <- read.csv(
+full_df <- load_chunk(
   "../MetaNetworksProject-Working/L0/complete_harmonized_metanetwork_with_cooccur.csv"
 )
+# full_df <- read.csv(
+#   "../MetaNetworksProject-Working/L0/complete_harmonized_metanetwork_with_cooccur.csv"
+# )
 
 # Bird-bird records from the harmonized datasheet versions.
 df <- full_df |>
@@ -161,7 +166,21 @@ na_interactions <- df_av |>
   filter(!is.na(tx1_name), !is.na(tx2_name)) |>
   # Retain an interaction if either partner occurs in Canada/Alaska/CONUS.
   filter(tx1_in_region | tx2_in_region) |>
-  mutate(both_taxa_in_region = tx1_in_region & tx2_in_region) |>
+  mutate(both_taxa_in_region = tx1_in_region & tx2_in_region)
+
+# Save output in chunks
+chunk_it(
+  na_interactions,
+  "../MetaNetworksProject-Working/L1/avian_metanetwork_canada_ak_conus_avilist2026_wide.csv"
+)
+# write.csv(
+#   na_interactions,
+#   "../MetaNetworksProject-Working/L1/avian_metanetwork_canada_ak_conus_avilist2026_wide.csv",
+#   row.names = F
+# )
+
+na_interactions_narrow <-
+  na_interactions |>
   select(
     taxa1_common, # common name as entered
     taxa1_avilist_common = tx1_common, # AviList English name, NA above species
@@ -190,7 +209,13 @@ na_interactions <- df_av |>
     both_taxa_in_region
   )
 
-write.csv(
-  na_interactions,
+# Save output in chunks
+chunk_it(
+  na_interactions_narrow,
   "../MetaNetworksProject-Working/L1/avian_metanetwork_canada_ak_conus_avilist2026.csv"
 )
+# write.csv(
+#   na_interactions_narrow,
+#   "../MetaNetworksProject-Working/L1/avian_metanetwork_canada_ak_conus_avilist2026.csv",
+#   row.names = F
+# )

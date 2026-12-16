@@ -48,6 +48,8 @@
 
 library(tidyverse)
 
+source("./R/L0/_chunk_it.R")
+
 file_info_path <- "./R/L0/1_files_with_schema.csv"
 file_info <- read.csv(file_info_path)
 
@@ -610,7 +612,12 @@ harmonized <- harmonize_all_datasheets(
 harmonized_df <- harmonized$data
 row_counts <- harmonized$counts # one row per source file
 
-saveRDS(
+# Save output (divided by rows into chunks)
+# saveRDS(
+#   harmonized_df,
+#   "../MetaNetworksProject-Working/L0/2_harmonized_df_with_cooccur.rds"
+# )
+chunk_it(
   harmonized_df,
   "../MetaNetworksProject-Working/L0/2_harmonized_df_with_cooccur.rds"
 )

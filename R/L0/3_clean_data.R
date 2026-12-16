@@ -67,6 +67,7 @@ source("./R/L0/3aux_clean_data_life_history.R")
 source("./R/L0/3aux_clean_data_interaction.R")
 source("./R/L0/3aux_clean_data_taxonomy.R") # needs the line above first
 source("./R/L0/1aux_flagged_files.R") # flag_files(), flagged_dir, taxa_source_dirs
+source("./R/L0/_chunk_it.R") # For saving output files in chunks
 
 # ---- 2. Master cleaning function --------------------------------------------
 
@@ -237,7 +238,7 @@ move_flagged_files <- function(
 
 # ---- 4. Run -----------------------------------------------------------------
 
-df <- readRDS(
+df <- load_chunk(
   "../MetaNetworksProject-Working/L0/2_harmonized_df_with_cooccur.rds"
 )
 
@@ -307,4 +308,6 @@ result <- move_flagged_files(
 df_final <- result$data
 df_flagged <- result$flagged
 
-write.csv(df_final, output_path, row.names = FALSE)
+# Save output in chunks
+chunk_it(df_final, output_path)
+# write.csv(df_final, output_path, row.names = FALSE)
