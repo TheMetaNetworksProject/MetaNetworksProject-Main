@@ -2,25 +2,16 @@
 
 get_avicommons_image <- function(sci_name, size = 480) {
 
-  #Try auk::ebird_species()
-  ebird_code <- tryCatch(
-    ebird_species(sci_name, type = "code"),
-    error = function(e) NA
-  )
-
-  #If that fails, try Clements CSV
-  if (is.na(ebird_code) || length(ebird_code) == 0) {
 
     #Match case-insensitive
-    clem_row <- clem %>%
-      filter(tolower(scientific.name) == tolower(sci_name))
+    check_row <- checklist %>%
+      filter(tolower(checklist_name) == tolower(sci_name))
 
-    if (nrow(clem_row) == 0) {
+    if (nrow(check_row) == 0) {
       stop("Species not found in eBird or Clements.")
     }
 
-    ebird_code <- clem_row$species_code[1]
-  }
+    ebird_code <- check_row$checklist_cornell_code[1]
 
   #Look for that species in Avicommons
   row <- avi %>% filter(code == ebird_code)

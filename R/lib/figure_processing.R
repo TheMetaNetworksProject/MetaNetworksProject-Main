@@ -18,7 +18,7 @@ library(igraph)
 library(ggraph)
 library(cowplot)
 
-inter_NA <- read.csv(here::here("../MetaNetworksProject-Working/L1/amn_cac.csv")) #NA avian interaction data
+inter_NA <- read.csv(here::here("../MetaNetworksProject-Working/L1/avian_metanetwork_canada_ak_conus_avilist2026.csv")) #NA avian interaction data
 
 # --------------------------------------------------------------------
 # Interaction color scheme and ordering
@@ -34,10 +34,10 @@ inter_NA_slim <- inter_NA %>%
   rowwise() %>%
   mutate(
     #Create columns of the species pairs in alphabetical order
-    sp_min = min(taxa1_clements, taxa2_clements),
-    sp_max = max(taxa1_clements, taxa2_clements),
+    sp_min = min(taxa1_checklist_id, taxa2_checklist_id),
+    sp_max = max(taxa1_checklist_id, taxa2_checklist_id),
     #Check if order is swapped
-    swapped = taxa1_clements > taxa2_clements,
+    swapped = taxa1_checklist_id > taxa2_checklist_id,
     #Normalize effects based on alphabetical order
     eff_min_on_max = if_else(swapped, effect_tx2_on_tx1, effect_tx1_on_tx2),
     eff_max_on_min = if_else(swapped, effect_tx1_on_tx2, effect_tx2_on_tx1)
@@ -76,104 +76,129 @@ type_summ_total$interaction <- factor(type_summ_total$interaction,
 # Phylogeny figure data processing, tree generation, and plot function
 # --------------------------------------------------------------------
 
-#load in clements data for identifying subspecies and species
-spp <- read.csv(here::here("./data/L1/species_checklists/spp_clem_in_amn_cac.csv"))
+#load in avilist checklist for attaching families and IDs
+checklist <- read.csv(here::here("./docs/master_metanetworks_avilist2026_crosswalk_with_regions.csv"))
 
 inter_NA_trim <- inter_NA_slim %>%
-  #Join with spp to get category information for both taxa
-  left_join(spp %>% select(scientific.name, category),
-            by = c("taxa1_clements" = "scientific.name")) %>%
-  rename(taxa1_category = category) %>%
-  left_join(spp %>% select(scientific.name, category),
-            by = c("taxa2_clements" = "scientific.name")) %>%
-  rename(taxa2_category = category) %>%
   #Keep rows where both taxa1 and taxa2 are subspecies
   filter(
-    taxa1_category %in% c("species", "subspecies"),
-    taxa2_category %in% c("species", "subspecies")
+    taxa1_rank %in% c("species", "subspecies"),
+    taxa2_rank %in% c("species", "subspecies")
   ) %>%
   #Collapse all to species level (simplifying subspecies)
   mutate(
-    taxa1_clements = word(taxa1_clements, 1, 2),
-    taxa2_clements = word(taxa2_clements, 1, 2)
+    taxa1_avilist_name = word(taxa1_avilist_name, 1, 2),
+    taxa2_avilist_name = word(taxa2_avilist_name, 1, 2)
   ) %>%
-  #Remove the temporary category columns
-  select(-taxa1_category, -taxa2_category) %>%
+  #reassign the IDs for new level
+  select(
+    -taxa1_checklist_id, -taxa2_checklist_id,
+    -taxa1_avibase_id, -taxa2_avibase_id
+  ) %>%
+  left_join(
+    checklist %>%
+      select(checklist_name, checklist_id, avibase_id) %>%
+      rename(
+        taxa1_avilist_name = checklist_name,
+        taxa1_checklist_id = checklist_id,
+        taxa1_avibase_id = avibase_id
+      ) %>%
+      distinct(),
+    by = "taxa1_avilist_name"
+  ) %>%
+    left_join(
+    checklist %>%
+      select(checklist_name, checklist_id, avibase_id) %>%
+      rename(
+        taxa2_avilist_name = checklist_name,
+        taxa2_checklist_id = checklist_id,
+        taxa2_avibase_id = avibase_id
+      ) %>%
+      distinct(),
+    by = "taxa2_avilist_name"
+  ) %>%
   #Remove self interactions
-  filter(taxa1_clements != taxa2_clements)
+  filter(taxa1_checklist_id != taxa2_checklist_id)
 
 inter_NA_clean <- inter_NA_trim %>%
   rowwise() %>% #This removes duplicate interactions (same sp pair and int type)
   mutate(       #by creating columns of the species pairs in alphabetical order
-    sp_min = min(taxa1_clements, taxa2_clements),
-    sp_max = max(taxa1_clements, taxa2_clements)
+    sp_min = min(taxa1_checklist_id, taxa2_checklist_id),
+    sp_max = max(taxa1_checklist_id, taxa2_checklist_id)
   ) %>%
   ungroup() %>%
   distinct(sp_min, sp_max, interaction, .keep_all = TRUE) %>% #removing duplicates
-  select(-sp_min, -sp_max) #and deleting the helper columns
+  select(-sp_min, -sp_max) %>% #and deleting the helper columns
+  select(taxa1_common, taxa1_avilist_name, taxa2_common, taxa2_avilist_name,
+         taxa1_checklist_id, taxa2_checklist_id, interaction, both_taxa_in_region)
 
 inter_NA_flip <- inter_NA_clean %>%
   rename(
     temp_sp1_com = .data[["taxa2_common"]],
     temp_sp2_com = .data[["taxa1_common"]],
-    temp_sp1_cle = .data[["taxa2_clements"]],
-    temp_sp2_cle = .data[["taxa1_clements"]]
+    temp_sp1_avi = .data[["taxa2_avilist_name"]],
+    temp_sp2_avi = .data[["taxa1_avilist_name"]],
+    temp_sp1_id = .data[["taxa2_checklist_id"]],
+    temp_sp2_id = .data[["taxa1_checklist_id"]]
   ) %>%
   rename(
     taxa1_common = temp_sp1_com,
     taxa2_common = temp_sp2_com,
-    taxa1_clements = temp_sp1_cle,
-    taxa2_clements = temp_sp2_cle
+    taxa1_avilist_name = temp_sp1_avi,
+    taxa2_avilist_name = temp_sp2_avi,
+    taxa1_checklist_id = temp_sp1_id,
+    taxa2_checklist_id = temp_sp2_id
   )
 
 inter_NA_full <- dplyr::union(inter_NA_clean, inter_NA_flip)
 inter_NAONLY_full <- inter_NA_full %>%
-  filter(taxa1_clements %in% spp$scientific.name[spp$canada_ak_conus == TRUE] &
-           taxa2_clements %in% spp$scientific.name[spp$canada_ak_conus == TRUE])
+  filter(both_taxa_in_region == TRUE)
 
-# Manual taxonomy corrections
-tax_fix <- c(
-  "Anthropoides virgo" = "Grus virgo",
-  "Coccothraustes vespertinus" = "Hesperiphona vespertina",
-  "Dryobates albolarvatus" = "Leuconotopicus albolarvatus",
-  "Dryobates arizonae" = "Leuconotopicus arizonae",
-  "Dryobates borealis" = "Leuconotopicus borealis",
-  "Dryobates stricklandi" = "Leuconotopicus stricklandi",
-  "Dryobates villosus" = "Leuconotopicus villosus"
+taxa_fix <- c(
+  "Camptostoma flaviventre" = "Camptostoma obsoletum",
+  "Icterus bullockiorum" = "Icterus bullockii",
+  "Nannus hiemalis" = "Troglodytes hiemalis",
+  "Nannus pacificus" = "Troglodytes pacificus",
+  "Nannus troglodytes" = "Troglodytes troglodytes",
+  "Pica nuttallii" = "Pica nuttalli",
+  "Ramphocelus bresilia" = "Ramphocelus bresilius",
+  "Schoeniclus schoeniclus" = "Emberiza schoeniclus"
 )
 
 inter_NA_phylo <- inter_NA_full %>%
-  count(species = taxa1_clements, name = "n_int") %>%
+  count(checklist_id = taxa1_checklist_id, name = "n_int") %>%
   left_join(inter_NA_full %>%
-              group_by(taxa1_clements) %>%
+              group_by(taxa1_checklist_id) %>%
               summarize(n_type = n_distinct(interaction), .groups = "drop") %>%
-              rename(species = taxa1_clements),
-            by = "species") %>%
-  left_join(spp %>%
-              transmute(species = word(scientific.name, 1, 2), family),
-            by = "species") %>%
+              rename(checklist_id = taxa1_checklist_id),
+            by = "checklist_id") %>%
+  left_join(checklist %>%
+              select(checklist_id, checklist_name, checklist_family) %>%
+              distinct(),
+            by = "checklist_id") %>%
   mutate(
-    species = recode(species, !!!tax_fix, .default = species)
+    checklist_name = recode(checklist_name, !!!taxa_fix, .default = checklist_name)
   )
 
 #same per-species summary, restricted to the North America-only dataset
 inter_NAONLY_phylo <- inter_NAONLY_full %>%
-  count(species = taxa1_clements, name = "n_int") %>%
-  left_join(inter_NAONLY_full %>%
-              group_by(taxa1_clements) %>%
+  count(checklist_id = taxa1_checklist_id, name = "n_int") %>%
+  left_join(inter_NA_full %>%
+              group_by(taxa1_checklist_id) %>%
               summarize(n_type = n_distinct(interaction), .groups = "drop") %>%
-              rename(species = taxa1_clements),
-            by = "species") %>%
-  left_join(spp %>%
-              transmute(species = word(scientific.name, 1, 2), family),
-            by = "species") %>%
+              rename(checklist_id = taxa1_checklist_id),
+            by = "checklist_id") %>%
+  left_join(checklist %>%
+              select(checklist_id, checklist_name, checklist_family) %>%
+              distinct(),
+            by = "checklist_id") %>%
   mutate(
-    species = recode(species, !!!tax_fix, .default = species)
+    checklist_name = recode(checklist_name, !!!taxa_fix, .default = checklist_name)
   )
 
 
-NA_tree <- extractTree(species = inter_NA_phylo$species, label_type = "scientific", taxonomy_year = 2025)
-NAONLY_tree <- extractTree(species = inter_NAONLY_phylo$species, label_type = "scientific", taxonomy_year = 2025)
+NA_tree <- extractTree(species = inter_NA_phylo$checklist_name, label_type = "scientific", taxonomy_year = 2025)
+NAONLY_tree <- extractTree(species = inter_NAONLY_phylo$checklist_name, label_type = "scientific", taxonomy_year = 2025)
 
 plot_phylo_combined <- function(tree, #input data
                                 data, #input tree
@@ -200,22 +225,22 @@ plot_phylo_combined <- function(tree, #input data
 
   #----- One row per species ---------------------------------------------------
   plot_data <- data %>%
-    rename(label = species) %>%
+    rename(label = checklist_name) %>%
     distinct(label, .keep_all = TRUE)
 
   #----- Family stats ----------------------------------------------------------
   fam_stats <- plot_data %>%
-    filter(!is.na(family)) %>%
-    group_by(family) %>%
+    filter(!is.na(checklist_family)) %>%
+    group_by(checklist_family) %>%
     summarise(n_species = n(),
               fam_mean  = mean(.data[[value_col]], na.rm = TRUE),
               .groups = "drop")
 
-  top_fams <- slice_max(fam_stats, n_species, n = 40, with_ties = FALSE)$family
+  top_fams <- slice_max(fam_stats, n_species, n = 40, with_ties = FALSE)$checklist_family
 
   #----- Tree geometry ---------------------------------------------------------
   td <- ggtree(tree)$data %>%
-    left_join(plot_data %>% select(label, family), by = "label")
+    left_join(plot_data %>% select(label, checklist_family), by = "label")
   n_tips <- length(tree$tip.label)
   x_max  <- max(td$x)
   to_angle <- function(y) 2 * pi * y / (n_tips + 1)
@@ -224,8 +249,8 @@ plot_phylo_combined <- function(tree, #input data
   unassigned <- td %>%
     filter(isTip) %>%
     arrange(y) %>%
-    mutate(prev_family = lag(family), next_family = lead(family)) %>%
-    filter(is.na(family)) %>%
+    mutate(prev_family = lag(checklist_family), next_family = lead(checklist_family)) %>%
+    filter(is.na(checklist_family)) %>%
     transmute(label,
               tip_index = y,
               reason = ifelse(label %in% plot_data$label,
@@ -261,15 +286,15 @@ plot_phylo_combined <- function(tree, #input data
   r_lab <- r_out * (1 + label_dist)
 
   fam_ext <- td %>%
-    filter(isTip, !is.na(family)) %>%
-    inner_join(fam_stats, by = "family") %>%
-    group_by(family, fam_mean) %>%
+    filter(isTip, !is.na(checklist_family)) %>%
+    inner_join(fam_stats, by = "checklist_family") %>%
+    group_by(checklist_family, fam_mean) %>%
     summarise(y0 = min(y) - 0.5, y1 = max(y) + 0.5, .groups = "drop") %>%
     arrange(y0) %>%
-    mutate(name = trimws(sub("\\s*\\(.*$", "", family)),
+    mutate(name = trimws(sub("\\s*\\(.*$", "", checklist_family)),
            num  = row_number(),
            lab  = if (number_all) as.character(num)
-           else ifelse(family %in% top_fams, name, NA_character_),
+           else ifelse(checklist_family %in% top_fams, name, NA_character_),
            ang  = to_angle((y0 + y1) / 2),
            ax   = r_out * cos(ang),
            ay   = r_out * sin(ang),
@@ -283,7 +308,7 @@ plot_phylo_combined <- function(tree, #input data
     ys <- seq(fam_ext$y0[i], fam_ext$y1[i], length.out = 40)
     th <- to_angle(c(ys, rev(ys)))
     r <- c(rep(r_out, 40), rep(r_in, 40))
-    data.frame(family = fam_ext$family[i], fam_mean = fam_ext$fam_mean[i],
+    data.frame(checklist_family = fam_ext$checklist_family[i], fam_mean = fam_ext$fam_mean[i],
                x = r * cos(th), y = r * sin(th))
   }))
 
@@ -371,7 +396,7 @@ plot_phylo_combined <- function(tree, #input data
   p <- ggplot() +
     geom_path(data = paths, aes(px, py, group = node),
               color = "grey35", linewidth = 0.3, lineend = "round") +
-    geom_polygon(data = ring_df, aes(x, y, group = family, fill = fam_mean),
+    geom_polygon(data = ring_df, aes(x, y, group = checklist_family, fill = fam_mean),
                  color = "white", linewidth = 0.25) +
     legend_layers +
     key_layers +
@@ -404,16 +429,14 @@ plot_phylo_combined <- function(tree, #input data
 
 source(here::here("R/lib/avicommons_clem.r"))
 avi <- jsonlite::fromJSON(here::here("data/L2/aux_avicommons_full.json"))
-clem <- readr::read_csv(here::here("data/L1/species_checklists/spp_clem_in_amn_cac.csv"))
-
 
 inter_NA_int <- inter_NA_clean %>% #removing "non-interactions"
   filter(interaction != "co-occur" & interaction != "hybridization") %>%
   left_join(interaction_categories, by = "interaction") %>%
   rowwise() %>% #This removes duplicate interactions (same sp pair and cat type)
   mutate(       #by creating columns of the species pairs in alphabetical order
-    sp_min = min(taxa1_clements, taxa2_clements),
-    sp_max = max(taxa1_clements, taxa2_clements)
+    sp_min = min(taxa1_checklist_id, taxa2_checklist_id),
+    sp_max = max(taxa1_checklist_id, taxa2_checklist_id)
   ) %>%
   ungroup() %>%
   distinct(sp_min, sp_max, category, .keep_all = TRUE) %>% #removing duplicates
@@ -435,13 +458,13 @@ get_category_palette <- function() {
 #among the species it interacts with
 get_focal_network_data <- function(data, focal_species) {
   focal_rows <- data %>%
-    filter(taxa1_clements == focal_species | taxa2_clements == focal_species)
+    filter(taxa1_avilist_name == focal_species | taxa2_avilist_name == focal_species)
 
-  network_species <- unique(c(focal_rows$taxa1_clements, focal_rows$taxa2_clements))
+  network_species <- unique(c(focal_rows$taxa1_checklist_id, focal_rows$taxa2_checklist_id))
 
   data %>%
-    filter(taxa1_clements %in% network_species,
-           taxa2_clements %in% network_species) %>%
+    filter(taxa1_checklist_id %in% network_species,
+           taxa2_checklist_id %in% network_species) %>%
     mutate(category = as.character(category))
 }
 
@@ -449,7 +472,7 @@ get_focal_network_data <- function(data, focal_species) {
 #`styles` is a data.frame with columns: species, shape, color
 build_network_graph <- function(network_data, focal_species, styles) {
   g <- graph_from_data_frame(
-    d = network_data[, c("taxa1_clements", "taxa2_clements")],
+    d = network_data[, c("taxa1_checklist_id", "taxa2_checklist_id")],
     vertices = NULL
   )
   E(g)$category <- network_data$category
@@ -470,6 +493,7 @@ build_network_graph <- function(network_data, focal_species, styles) {
 
 #Edges colored by category (curved/fanned if curve_edges = TRUE)
 add_category_edges <- function(plot, curve_edges, edge_width, edge_alpha) {
+  pal <- get_category_palette()
   edge_layer <- if (curve_edges) {
     geom_edge_fan(aes(color = category), strength = 0.75,
                   width = edge_width, alpha = edge_alpha)
@@ -477,7 +501,10 @@ add_category_edges <- function(plot, curve_edges, edge_width, edge_alpha) {
     geom_edge_link(aes(color = category),
                    width = edge_width, alpha = edge_alpha)
   }
-  plot + edge_layer + scale_edge_color_manual(values = get_category_palette())
+  plot + edge_layer +
+    scale_edge_color_manual(values = unname(pal),
+                            limits = names(pal),
+                            breaks = names(pal))
 }
 
 #Focal, other-focal, and regular nodes
@@ -678,7 +705,7 @@ create_combined_network <- function(data, #dataset (inter_NA_int)
 
   legend_plot <- ggplot(legend_data, aes(x = category, y = 1, color = category, group = category)) +
     geom_line(linewidth = legend_line_size) +
-    scale_color_manual(values = alpha(palette, edge_alpha)) +
+    scale_color_manual(values = setNames(alpha(palette, edge_alpha), names(palette))) +
     theme_void() +
     theme(legend.position = "bottom",
           legend.text = element_text(size = legend_text_size),
@@ -705,3 +732,4 @@ create_combined_network <- function(data, #dataset (inter_NA_int)
     geom_segment(aes(x = 2/3, xend = 2/3, y = 0.15, yend = 1),
                  linetype = "dashed", color = "black", linewidth = divider_width)
 }
+
