@@ -32,8 +32,9 @@ library(jsonlite)
 library(auk)
 library(magick)
 
-inter_NA <- read.csv(here::here("../MetaNetworksProject-Working/L1/avian_metanetwork_canada_ak_conus_avilist2026.csv")) 
-#NA avian interaction data
+source("./R/L0/_chunk_it.R")
+
+inter_NA <- load_chunk(here::here("../MetaNetworksProject-Working/L1/avian_metanetwork_canada_ak_conus_avilist2026_wide.csv")) #NA avian interaction data
 ```
 
 The distribution figure (Fig. 2) and example networks (Fig. 4) both employ a mutual color scheme and order of interactions. This is defined in the `interaction_categories_and_colors.R` script and called here:
