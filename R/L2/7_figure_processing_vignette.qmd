@@ -221,15 +221,6 @@ message("Now our database has increased to ", nrow(inter_NA_full), " rows, with 
 
 Union will automatically discard identical rows, and our initial cleanings ensure there are no species pair/interaction type duplicates left in the dataframe!
 
-We will also create a second subset of the data, deemed `NAONLY`, that only features interactions between two focal (North American) species. This will be helpful in our phylogeny figure.
-
-```{r}
-inter_NAONLY_full <- inter_NA_full %>%
-  filter(both_taxa_in_region == TRUE)
-
-message("The North America-only database contains ", nrow(inter_NAONLY_full), " rows")
-```
-
 Next, we simplify the dataframe for the phylogeny visualization. We create a new data frame with one row per species, column "n_int" for the total number of unique interactions that that species participates in, and "n_type" for the total number of distinct types of interactions per species. We also need to manually correct a few names which are outdated in the 2025 phylogenic tree we are using. Finally, we will attach each species a family from the Clements Checklist 2024.
 
 ```{r}
@@ -263,26 +254,17 @@ inter_NA_phylo <- inter_NA_full %>%
 head(inter_NA_phylo)
 ```
 
-We repeat these steps for the `NAONLY` dataset.
+We repeat create a second dataset filtered to only the North American species, for which we performed a full search.
 
 ```{r}
-#same per-species summary, restricted to the North America-only dataset
-inter_NAONLY_phylo <- inter_NAONLY_full %>%
-  count(checklist_id = taxa1_checklist_id, name = "n_int") %>%
-  left_join(inter_NA_full %>%
-              group_by(taxa1_checklist_id) %>%
-              summarize(n_type = n_distinct(interaction), .groups = "drop") %>%
-              rename(checklist_id = taxa1_checklist_id),
-            by = "checklist_id") %>%
-  left_join(checklist %>%
-              select(checklist_id, checklist_name, checklist_family) %>%
-              distinct(),
-            by = "checklist_id") %>%
-  mutate(
-    checklist_name = recode(checklist_name, !!!taxa_fix, .default = checklist_name)
-  )
+#same per-species summary, restricted to the North America (aka focal) species
 
-head(inter_NAONLY_phylo)
+NAsp <- checklist %>%
+  filter(established_canada_ak_conus == TRUE)
+
+inter_NAONLY_phylo <- inter_NA_phylo %>%
+  filter(checklist_id %in% NAsp$avibase_id)
+
 ```
 
 Now we can use `clootl` to extract a phylogenetic tree. We need to remove the underscores from the species names temporarily to search with `clootl`, but these are left in the `inter_NA_working` dataframe to match with the tip labels later.

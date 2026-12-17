@@ -271,6 +271,35 @@ ggplot(type_summ_total, aes(x = interaction, y = total, fill = interaction)) +
 #ggsave(here::here("data/L2/figs/distro.png"), dpi = 600, width = 16, height = 10, bg = "white")
 ```
 
+### Per-species Interactions Figure
+
+This figure plots all focal species on a histogram, representing their raw number of interactions, in order to quantify the variety in information for our studied species.
+
+```{r }
+ggplot(inter_NAONLY_phylo, aes(x = reorder(checklist_id, -n_int), y = n_int)) +
+  theme_light() +
+  geom_bar(stat = "identity", fill = "mediumpurple2", width = 1) +
+  theme(axis.text.x = element_blank(),    
+        axis.ticks.x = element_blank(),
+        axis.text.y = element_text(size = 12),   
+        panel.grid.major.x = element_blank(),
+        legend.position = "none") +
+  xlab("Focal Species") +
+  ylab("Number of Interactions") +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.05)))
+#ggsave(here::here("data/L2/figs/n_int_by_species.png"), dpi = 600, width = 16, height = 10, bg = "white")
+
+inter_NAONLY_phylo %>%
+  arrange(desc(n_int)) %>%
+  select(checklist_name, checklist_common_name, n_int) %>%
+  { bind_rows(head(., 10), tail(., 10)) } %>%
+  print(n = 20)
+
+```
+
+
+
+
 ### Interaction Phylogeny Figure
 
 This figure represents the richness of unique interactions for each family, focusing on focal (North American) species.

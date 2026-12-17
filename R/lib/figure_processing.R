@@ -151,8 +151,6 @@ inter_NA_flip <- inter_NA_clean %>%
   )
 
 inter_NA_full <- dplyr::union(inter_NA_clean, inter_NA_flip)
-inter_NAONLY_full <- inter_NA_full %>%
-  filter(both_taxa_in_region == TRUE)
 
 taxa_fix <- c(
   "Camptostoma flaviventre" = "Camptostoma obsoletum",
@@ -173,28 +171,19 @@ inter_NA_phylo <- inter_NA_full %>%
               rename(checklist_id = taxa1_checklist_id),
             by = "checklist_id") %>%
   left_join(checklist %>%
-              select(checklist_id, checklist_name, checklist_family) %>%
+              select(checklist_id, checklist_name, checklist_common_name, checklist_family) %>%
               distinct(),
             by = "checklist_id") %>%
   mutate(
     checklist_name = recode(checklist_name, !!!taxa_fix, .default = checklist_name)
   )
 
-#same per-species summary, restricted to the North America-only dataset
-inter_NAONLY_phylo <- inter_NAONLY_full %>%
-  count(checklist_id = taxa1_checklist_id, name = "n_int") %>%
-  left_join(inter_NA_full %>%
-              group_by(taxa1_checklist_id) %>%
-              summarize(n_type = n_distinct(interaction), .groups = "drop") %>%
-              rename(checklist_id = taxa1_checklist_id),
-            by = "checklist_id") %>%
-  left_join(checklist %>%
-              select(checklist_id, checklist_name, checklist_family) %>%
-              distinct(),
-            by = "checklist_id") %>%
-  mutate(
-    checklist_name = recode(checklist_name, !!!taxa_fix, .default = checklist_name)
-  )
+#same per-species summary, restricted to the North America (aka focal) species
+NAsp <- checklist %>%
+  filter(established_canada_ak_conus == TRUE)
+
+inter_NAONLY_phylo <- inter_NA_phylo %>%
+  filter(checklist_id %in% NAsp$avibase_id)
 
 
 NA_tree <- extractTree(species = inter_NA_phylo$checklist_name, label_type = "scientific", taxonomy_year = 2025)
