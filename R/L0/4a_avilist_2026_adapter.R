@@ -22,7 +22,7 @@
 #                   be rebuilt exactly as published, which a reviewer may ask
 #                   for.
 #
-#                   TWO BEHAVIOUR DIFFERENCES TO KNOW ABOUT:
+#                   THREE BEHAVIOUR DIFFERENCES TO KNOW ABOUT:
 #                     1. v2026 fills in an English name at order and family
 #                        rank (45 and 250 rows); v2025 left those blank and
 #                        kept family English names in their own column. So
@@ -34,11 +34,16 @@
 #                        rows. This adapter carries it through as
 #                        checklist_change_note, because it tells a reviewer in
 #                        one glance why a name moved.
+#                     3. This adapter carries the "SPECIES CODE CORNELL LAB"
+#                        column through as checklist_cornell_code, for joining
+#                        out to eBird, BBS and Birds of the World. The v2025
+#                        adapter emits the column as all-NA so the two shapes
+#                        still match; see checklist_load_avilist().
 #
 # REQUIRES:         4_harmonize_names_to_checklist.R must be sourced first --
 #                   this file uses checklist_blank_finer_ranks() from it.
 #                   ./R/L0/4_5_aux_make_checklist_id.R for
-#                   checklist_clean_avibase_id() and checklist_mint_id().
+#                   checklist_clean_blank() and checklist_mint_id().
 #                   dplyr, stringr, readxl.
 #
 # NOTES:            Row counts in v2026, for reference: 45 order, 250 family,
@@ -46,6 +51,8 @@
 #                   Avibase IDs are still published at species and subspecies
 #                   rank only, so checklist_id still carries a minted
 #                   "avilist:<rank>:<name>" above species.
+#                   checklist_cornell_code is narrower still: species rank
+#                   only, NA everywhere else, subspecies included.
 
 # ---- 1. The v2026 adapter ---------------------------------------------------
 
@@ -76,7 +83,8 @@ checklist_load_avilist_2026 <- function(
     "RANK",
     "ORDER",
     "FAMILY",
-    "AVIBASE ID"
+    "AVIBASE ID",
+    "SPECIES CODE CORNELL LAB"
   )
   missing_cols <- setdiff(required_cols, names(avilist))
   if (length(missing_cols) > 0) {
@@ -101,7 +109,7 @@ checklist_load_avilist_2026 <- function(
   # Blank out anything in the ID column that is not a real Avibase ID. AviList
   # publishes IDs at species and subspecies rank only, so this comes back NA
   # on every order, family and genus row.
-  avibase_id <- checklist_clean_avibase_id(avilist[["AVIBASE ID"]])
+  avibase_id <- checklist_clean_blank(avilist[["AVIBASE ID"]])
 
   # The "v2026 CHANGES" column is new in this release and is not guaranteed to
   # be present in a future one, so read it only if it is there.
@@ -129,6 +137,11 @@ checklist_load_avilist_2026 <- function(
     checklist_common_name = stringr::str_squish(
       avilist[["ENGLISH NAME: AVILIST"]]
     ),
+    # The eBird/Clements species code from the Cornell Lab ("amerob",
+    # "norcar"), for joining out to eBird, BBS and Birds of the World.
+    checklist_cornell_code = checklist_clean_blank(avilist[[
+      "SPECIES CODE CORNELL LAB"
+    ]]),
     checklist_rank = checklist_rank,
     # AviList does not publish these three ranks at all; they are kept so the
     # column layout matches checklist_load_avilist() exactly.

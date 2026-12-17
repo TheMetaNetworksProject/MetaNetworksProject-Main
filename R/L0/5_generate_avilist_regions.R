@@ -106,11 +106,20 @@
 #                   filled from AviList for every row. Only the MetaNetworks and
 #                   GBIF columns (raw_name, query_name, final_*) stay NA where
 #                   MetaNetworks has no record of a taxon.
+#
+#                   SPECIES CODES: checklist_cornell_code is AviList's
+#                   eBird/Clements code, filled at species rank only -- NA above
+#                   species and NA at subspecies, matching
+#                   checklist_load_avilist_2026(). A subspecies row does not
+#                   inherit its parent's code. It is a label for joining out to
+#                   eBird/BBS, never a key: joining on it drops every row that
+#                   is not a species.
 # REQUIRES:         4_harmonize_names_to_checklist.R, 4a_avilist_2026_adapter.R
 #                   and 4b_reconcile_checklist_versions.R must have produced a
 #                   fully reviewed v2026 crosswalk.
 #                   ./R/L0/4_5_aux_make_checklist_id.R for
-#                   checklist_clean_avibase_id() and checklist_mint_id().
+#                   checklist_clean_avibase_id(), checklist_clean_blank() and
+#                   checklist_mint_id().
 #                   ./R/auxiliary_scripts/aux_scrape_avibase.R for
 #                   read_avibase(). dplyr, purrr, stringr, readxl, tibble.
 # NOTES:            v2026 publishes an English name at order and family rank,
@@ -147,6 +156,7 @@ avilist_col_map <- c(
   Family = "FAMILY",
   Scientific_name = "SCIENTIFIC NAME",
   English_name_AviList = "ENGLISH NAME: AVILIST",
+  Species_code_Cornell = "SPECIES CODE CORNELL LAB",
   IUCN_Red_List_Category = "IUCN RED LIST CATEGORY",
   AvibaseID = "AVIBASE ID"
 )
@@ -184,7 +194,7 @@ if (length(missing_cols) > 0) {
 avilist <- avilist_raw |>
   rename(all_of(avilist_col_map)) |>
   mutate(
-    avibase_id = checklist_clean_avibase_id(AvibaseID),
+    avibase_id = checklist_clean_blank(AvibaseID),
     checklist_id = checklist_mint_id(
       avibase_id,
       tolower(trimws(Taxon_rank)),
@@ -195,6 +205,19 @@ avilist <- avilist_raw |>
 crosswalk <- read.csv(
   "./docs/master_metanetworks_avilist2026_crosswalk.csv"
 )
+
+# A crosswalk written before checklist_cornell_code was added would otherwise
+# fail inside the mutate() far below, as "object not found" with no hint of
+# which file is stale.
+if (!"checklist_cornell_code" %in% names(crosswalk)) {
+  stop(
+    "5_generate_avilist_regions.R: the crosswalk has no ",
+    "checklist_cornell_code column. It predates that column being added -- ",
+    "re-run 4_harmonize_names_to_checklist.R and ",
+    "4b_reconcile_avilist_versions.R to republish it.",
+    call. = FALSE
+  )
+}
 
 # Region registry. Adding a region means adding one row here.
 #   region_code - region label as Avibase presents it
@@ -436,6 +459,7 @@ regional_crosswalk <- avilist_with_regions |>
       checklist_common_name,
       str_squish(English_name_AviList)
     ),
+    checklist_cornell_code = as.character(checklist_cornell_code),
     checklist_rank = coalesce(checklist_rank, tolower(trimws(Taxon_rank))),
     checklist_order = coalesce(checklist_order, str_squish(Order)),
     checklist_family = coalesce(checklist_family, str_squish(Family)),
@@ -481,7 +505,8 @@ cac_crosswalk <- regional_crosswalk |>
       setdiff(region_cols, extract_region),
       setdiff(established_cols, paste0("established_", extract_region))
     ))
-  )
+  ) |>
+  filter(established_canada_ak_conus == TRUE)
 
 write.csv(
   cac_crosswalk,

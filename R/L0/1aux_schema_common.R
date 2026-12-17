@@ -60,35 +60,42 @@ get_cols <- function(f) {
   x
 }
 
-# Whether a CSV has at least one row with at least one non-blank, non-NA
-# value in any column. FALSE covers both a header-only file (zero data rows)
-# and a file where every cell is NA, "", or the literal string "NA" once
-# trimmed.
+# Row count and content presence for one CSV, from a single read.
 #
-# Returns NA (not TRUE/FALSE) if the file can't be read at all -- the same
-# kind of corrupted/mis-saved file get_cols() above already flags with a
-# schema of NA (e.g. an Apple Numbers file saved with a .csv extension) --
-# so an unreadable file is marked "unknown" here, not silently treated as
-# blank. The harmonization script keeps NA rows rather than dropping them,
-# so a file like that still fails loudly instead of disappearing.
+# Returns a list with two elements:
+#   nrows       number of data rows, not counting the header. 0 for a
+#               header-only file. NA if the file can't be read at all.
+#   has_content TRUE if at least one row has at least one non-blank,
+#               non-NA value in any column. FALSE covers both a header-only
+#               file (zero data rows) and a file where every cell is NA, "",
+#               or the literal string "NA" once trimmed. NA if the file
+#               can't be read at all.
+#
+# An unreadable file is the same kind of corrupted/mis-saved file that
+# get_cols() above already flags with a schema of NA (e.g. an Apple Numbers
+# file saved with a .csv extension), so it is marked "unknown" here rather
+# than silently treated as blank or as having zero rows. The harmonization
+# script keeps NA rows rather than dropping them, so a file like that still
+# fails loudly instead of disappearing.
 #
 # Reads the whole file (unlike get_cols()'s nrows = 0 schema-only read),
-# since content presence can only be checked against the actual data rows --
-# this means every file gets read twice across get_cols() and this function.
-# Fine for an occasional audit run; worth merging into one read if this
-# script's runtime over the full file set becomes a problem.
-file_has_content <- function(f) {
+# since row count and content presence can only be checked against the
+# actual data rows -- this means every file gets read twice across
+# get_cols() and this function. Fine for an occasional audit run; worth
+# merging into one read if this script's runtime over the full file set
+# becomes a problem.
+file_stats <- function(f) {
   d <- tryCatch(
     read.csv(f, colClasses = "character", check.names = FALSE),
     error = function(e) NULL
   )
   if (is.null(d)) {
-    return(NA)
+    return(list(nrows = NA_integer_, has_content = NA))
   }
   if (nrow(d) == 0) {
-    return(FALSE)
+    return(list(nrows = 0L, has_content = FALSE))
   }
-  any(vapply(
+  has_content <- any(vapply(
     d,
     function(col) {
       col <- trimws(col)
@@ -96,6 +103,7 @@ file_has_content <- function(f) {
     },
     logical(1)
   ))
+  list(nrows = nrow(d), has_content = has_content)
 }
 
 ## ---- git: latest commit date per file (both dirs, assumed one repo) --------
@@ -167,16 +175,18 @@ latest_commit_map <- setNames(
   vapply(csv_files, to_rel, character(1))
 )
 
-## ---- per-file schema + commit info -----------------------------------------
+## ---- per-file schema + row count + commit info -----------------------------
 file_info <- do.call(
   rbind,
   lapply(seq_along(csv_files), function(i) {
     cols <- get_cols(csv_files[i])
+    stats <- file_stats(csv_files[i]) # one read, gives nrows + has_content
     data.frame(
       file = csv_files[i],
       schema = if (all(is.na(cols))) NA else paste(cols, collapse = schema_sep),
       ncols = if (all(is.na(cols))) NA else length(cols),
-      has_content = file_has_content(csv_files[i]),
+      nrows = stats$nrows,
+      has_content = stats$has_content,
       latest_commit = latest_commit_map[[to_rel(csv_files[i])]] %||%
         NA_character_,
       stringsAsFactors = FALSE

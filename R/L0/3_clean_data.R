@@ -67,6 +67,7 @@ source("./R/L0/3aux_clean_data_life_history.R")
 source("./R/L0/3aux_clean_data_interaction.R")
 source("./R/L0/3aux_clean_data_taxonomy.R") # needs the line above first
 source("./R/L0/1aux_flagged_files.R") # flag_files(), flagged_dir, taxa_source_dirs
+source("./R/L0/_chunk_it.R") # For saving output files in chunks
 
 # ---- 2. Master cleaning function --------------------------------------------
 
@@ -89,6 +90,14 @@ source("./R/L0/1aux_flagged_files.R") # flag_files(), flagged_dir, taxa_source_d
 #'   crosswalk's raw_name -- unlike 2_harmonized_df.rds, which is saved before
 #'   this script runs.
 #' @param new_crosswalk TRUE = re-query every name against GBIF
+#' @param extra_interactions interaction values to accept for this run on top
+#'   of interactions.csv, for a subset that needs a value the project's
+#'   vocabulary deliberately leaves out (co-occurrence). Anything listed here
+#'   must also survive harmonization: 2_harmonize_datasheet_versions.R drops
+#'   co-occurrence rows unless its keep_cooccurrence is TRUE. Getting the two
+#'   out of step in the other direction is the expensive mistake -- a row that
+#'   reaches here and is not permitted is an error, and an error takes its
+#'   whole source file out of df_final.
 #' @returns df with `errors`, `warnings` and the six tx1_/tx2_ GBIF columns
 clean_data <- function(
   df,
@@ -98,7 +107,8 @@ clean_data <- function(
   gbif_crosswalk_path,
   gbif_manual_matches_path,
   taxa_sources_path = NULL,
-  new_crosswalk = FALSE
+  new_crosswalk = FALSE,
+  extra_interactions = character(0)
 ) {
   stopifnot("source_file" %in% names(df))
   numeric_cols <- schema$column_name[
@@ -126,7 +136,8 @@ clean_data <- function(
   df <- standardize_interactions(
     df,
     on_invalid = on_invalid_for("interaction", mandatory_cols),
-    corrections = corrections
+    corrections = corrections,
+    permitted = c(permitted_interactions$interaction, extra_interactions)
   )
   df <- check_effect_values(df)
 
@@ -227,12 +238,14 @@ move_flagged_files <- function(
 
 # ---- 4. Run -----------------------------------------------------------------
 
-df <- readRDS("../MetaNetworksProject-Working/L0/2_harmonized_df.rds")
+df <- load_chunk(
+  "../MetaNetworksProject-Working/L0/2_harmonized_df_with_cooccur.rds"
+)
 
 # paths -- adjust to your folder layout
 schema_path <- "./docs/interaction_metadata_schemas/column_names.csv"
 corrections_path <- "./R/L0/3aux_interaction_corrections.csv"
-output_path <- "../MetaNetworksProject-Working/L0/complete_harmonized_metanetwork.csv"
+output_path <- "../MetaNetworksProject-Working/L0/complete_harmonized_metanetwork_with_cooccur.csv"
 
 # the published crosswalk (kingdom to subspecies). The GBIF script also writes
 # master_metanetworks_gbif_crosswalk_full.csv beside it, carrying every rank,
@@ -252,6 +265,24 @@ schema <- read.csv(schema_path, stringsAsFactors = FALSE)
 schema <- schema[!is.na(schema$column_name), ]
 corrections <- read.csv(corrections_path, stringsAsFactors = FALSE)
 
+# Interaction values accepted for this run only, on top of interactions.csv.
+#
+# co-occurrence is deliberately NOT in the project's interaction vocabulary --
+# it records that two taxa were seen in the same place, not that either
+# affected the other -- but some subsets want it, so it is turned on here per
+# run rather than added to the schema sheet.
+#
+# This must agree with keep_cooccurrence in 2_harmonize_datasheet_versions.R.
+# That script drops co-occurrence rows during harmonization unless its switch
+# is TRUE, so listing a value here that never arrives does nothing. The
+# dangerous direction is the opposite one: if harmonization keeps the rows and
+# this list does not cover them, every one is an error, and an error removes
+# its ENTIRE source file from df_final -- every other interaction in that
+# datasheet with it.
+#
+# Set to character(0) for a run that should behave as it always has.
+extra_interactions <- c("co-occur")
+
 mandatory_cols <- schema$column_name[
   !is.na(schema$mandatory_col) & schema$mandatory_col == "x"
 ]
@@ -264,16 +295,19 @@ df_clean <- clean_data(
   gbif_crosswalk_path = gbif_crosswalk_path,
   gbif_manual_matches_path = gbif_manual_matches_path,
   taxa_sources_path = taxa_sources_path,
-  new_crosswalk = FALSE # TRUE = re-query every name against GBIF
+  new_crosswalk = FALSE, # TRUE = re-query every name against GBIF
+  extra_interactions = extra_interactions
 )
 
 result <- move_flagged_files(
   df_clean,
   source_dirs = source_dirs,
   flagged_dir = flagged_dir,
-  move = FALSE # FALSE = dry run; list the files but move nothing
+  move = TRUE # FALSE = dry run; list the files but move nothing
 )
 df_final <- result$data
 df_flagged <- result$flagged
 
-write.csv(df_final, output_path, row.names = FALSE)
+# Save output in chunks
+chunk_it(df_final, output_path)
+# write.csv(df_final, output_path, row.names = FALSE)

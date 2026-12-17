@@ -1,477 +1,479 @@
-raw_name,clean_name,name_category,match_status,manual_gbif_usageKey,manual_gbif_canonicalName,notes,Original.sheet,date_added,taxa_group,n_distinct_groups,source_files
-A. americana,A. americana,full_name,needs_review_rank_mismatch,VJFB9,Mareca americana,Abbreviation,Amaurospiza_concolor_VS.csv,9/17/2026,bird,1,Amaurospiza_concolor_VS.csv
-A. discors,A. discors,full_name,needs_review_rank_mismatch,9HKHF,Spatula discors,Abbreviation,Amaurospiza_concolor_VS.csv,9/17/2026,bird,1,Amaurospiza_concolor_VS.csv
-A. oratrix,A. oratrix,full_name,needs_review_rank_mismatch,CKF3,Amazona oratrix,Abbreviation,Eupsittula_canicularis_AJ.csv,9/17/2026,,,
-A. rubripes,A. rubripes,full_name,needs_review_rank_mismatch,DGPC,Anas rubripes,Abbreviation,Geothlypis_speciosa_LB.csv,9/17/2026,bird,1,Geothlypis_speciosa_LB.csv
-A. superciliosa,A. superciliosa,full_name,needs_review_rank_mismatch,DGPM,Anas superciliosa,Abbreviation,Geothlypis_speciosa_LB.csv,9/17/2026,bird,1,Geothlypis_speciosa_LB.csv
-A. wyvilliana,A. wyvilliana,full_name,needs_review_rank_mismatch,DGPR,Anas wyvilliana,Abbreviation,Geothlypis_speciosa_LB.csv,9/17/2026,bird,1,Geothlypis_speciosa_LB.csv
-Accipiter chionogaster chionogaster,Accipiter chionogaster chionogaster,full_name,needs_review_rank_mismatch,64G77,Accipiter chionogaster,Trinomial,Cassiculus_melanicterus_SEP.csv,9/17/2026,bird,1,Cassiculus_melanicterus_SEP.csv
-Accipiter getilis,Accipiter getilis,full_name,needs_review_rank_mismatch,CVW3C,Astur gentilis,Old name,dryocopus_pileatus.csv,9/17/2026,,,
-Acridotheres cristellatus,Acridotheres cristellatus,full_name,needs_review_rank_mismatch,9KHM,Acridotheres cristatellus,Typo,Acridotheres_tristis_AH_EP.csv,9/17/2026,bird,1,Acridotheres_tristis_AH_EP.csv
-Agelaius phoeniceus utahensis,Agelaius phoeniceus utahensis,full_name,needs_review_rank_mismatch,5FFYQ,Agelaius phoeniceus phoeniceus,Old name,Aimophila_rufescens_LB_LM.csv,9/17/2026,bird,1,Aimophila_rufescens_LB_LM.csv
-Anas affinis,Anas affinis,full_name,needs_review_rank_mismatch,K56N,Aythya affinis,Typo,mergus_serrator.csv,9/17/2026,bird,1,mergus_serrator.csv
-Anas crecca carolinensis,Anas crecca carolinensis,full_name,needs_review_rank_mismatch,BMZGG,Anas crecca carolinensis,?,Anas_fulvigula_IH_EP.csv,9/17/2026,,,
-Anas cyanoptera,Anas cyanoptera,full_name,needs_review_rank_mismatch,9HKY4,Spatula cyanoptera,Old name,Spatula_discors_EP.csv;Amaurospiza_concolor_VS.csv,9/17/2026,bird,1,Amaurospiza_concolor_VS.csv; anas_platyrhynchos.csv; aquila_chrysaetos.csv; Oxyura_jamaicensis_IH_EP.csv; Spatula_discors_EP.csv
-Anisognathus jlavinucha,Anisognathus jlavinucha,full_name,needs_review_rank_mismatch,5V3HB,Anisognathus somptuosus,Typo,Piranga_leucoptera_JNS.csv,9/17/2026,bird,1,Piranga_leucoptera_JNS.csv
-Anus cyanoptera,Anus cyanoptera,full_name,needs_review_rank_mismatch,9HKY4,Spatula cyanoptera,Typo,Cardellina_versicolor_OG.csv,9/17/2026,bird,1,Cardellina_versicolor_OG.csv
-Argya affinis somervillei,Argya affinis somervillei,full_name,needs_review_rank_mismatch,7L6YC,Turdoides striata somervillei,Old name,Hierococcyx_varius_CR_EP.csv,9/17/2026,bird,1,Hierococcyx_varius_CR_EP.csv
-Artinga asteca,Artinga asteca,full_name,needs_review_rank_mismatch,C4C9X,Eupsittula nana astec,Typo,Psarocolius_montezuma_VS.csv,9/17/2026,bird,1,Psarocolius_montezuma_VS.csv
-Basileuterus ruﬁfrons,Basileuterus ruﬁfrons,full_name,needs_review_rank_mismatch,5WD8R,Basileuterus rufifrons,Non-English charcter,?,9/17/2026,,,
-Basoleuterus culicivours,Basoleuterus culicivours,full_name,needs_review_rank_mismatch,5WD95,Basileuterus culicivorus,Typo,Henicorhina_leucosticta_LB.csv,9/17/2026,bird,1,Henicorhina_leucosticta_LB_CR.csv
-Black skimmer,Black skimmer,full_name,needs_review_rank_mismatch,78Z8K,Rynchops niger,Common name,Buteogallus_urubitinga_GD.csv,9/17/2026,bird,1,Buteogallus_urubitinga_GD.csv
-Black-and-white seedeater,Black-and-white seedeater,full_name,needs_review_rank_mismatch,4ZD3V,Sporophila luctuosa,Common name,Arremon_brunneinucha_SEP.csv,9/17/2026,bird,1,Arremon_brunneinucha_SEP.csv
-Black-and-white tanager,Black-and-white tanager,full_name,needs_review_rank_mismatch,5ZVNK,Conothraupis speculigera,Common name,Arremon_brunneinucha_SEP.csv,9/17/2026,bird,1,Arremon_brunneinucha_SEP.csv
-Blue-black grassquit,Blue-black grassquit,full_name,needs_review_rank_mismatch,5BP6K,Volatinia jacarina,Common name,Tiaris_ olivaceus_AJ.csv,9/17/2026,bird,1,Tiaris_ olivaceus_AJ.csv
-Buteogallus epc.,Buteogallus epc.,full_name,needs_review_rank_mismatch,62HVD,Buteogallus,Typo,Tigrisoma_mexicanum_AF.csv,9/17/2026,bird,1,Tigrisoma_mexicanum_AF.csv
-C. boucardi,C. boucardi,full_name,needs_review_rank_mismatch,323MF,Crypturellus boucardi,Abbreviation,Penelopina_nigra_AJ.csv,9/17/2026,,,
-C. excellens,C. excellens,full_name,needs_review_rank_mismatch,8KQB4,Pampa excellens,Abbreviation,Campylopterus_ hemileucurus_AJ.csv,9/17/2026,bird,1,Campylopterus_ hemileucurus_AJ.csv
-C. fuscater,C. fuscater,full_name,needs_review_rank_mismatch,69G37,Catharus fuscater,Abbreviation,Henicorhina_leucosticta_LB.csv,9/17/2026,bird,1,Henicorhina_leucosticta_LB_CR.csv
-C. mexicanus,C. mexicanus,full_name,needs_review_rank_mismatch,69G2Z,Catharus mexicanus,Abbreviation,Henicorhina_leucosticta_LB.csv,9/17/2026,bird,1,Henicorhina_leucosticta_LB_CR.csv
-C. morio,C. morio,full_name,needs_review_rank_mismatch,32NLQ,Cyanocorax morio,Abbreviation,Habia_fuscicauda_LB.csv,9/17/2026,bird,1,Habia_fuscicauda_LB.csv
-Cacicus leucoramphus,Cacicus leucoramphus,full_name,needs_review_rank_mismatch,5G3T4,Cacicus chrysonotus leucoramphus,Missing species,Henicorhina_leucophrys_SEP_CR.csv,9/17/2026,bird,1,Henicorhina_leucophrys_SEP_CR.csv
-Cairina moschata domesticus,Cairina moschata domesticus,full_name,needs_review_rank_mismatch,PBGT,Cairina moschata,Extra subspecies,Alopochen_aegyptiaca_AH_EP.csv,9/17/2026,bird,1,Alopochen_aegyptiaca_AH_EP.csv
-Campylorhynchus minor albicilius,Campylorhynchus minor albicilius,full_name,needs_review_rank_mismatch,QHS7,Campylorhynchus griseus,Old name,Aimophila_rufescens_LB_LM.csv,9/17/2026,bird,1,Aimophila_rufescens_LB_LM.csv
-Cardinalis carneus,Cardinalis carneus,full_name,needs_review_rank_mismatch,5G7QB,Cardinalis cardinalis carneus,Missing species,Eupherusa_ridgwayi_AJ.csv,9/17/2026,bird,1,Eupherusa_ridgwayi_AJ.csv
-Chestnut-capped brush finch,Chestnut-capped brush finch,full_name,needs_review_rank_mismatch,67T7V,Arremon brunneinucha,Common name,Pipilo_ocai_SEP.csv.csv,9/17/2026,bird,1,Pipilo_ocai_SEP.csv.csv
-Chrysotrogon caligatus,Chrysotrogon caligatus,full_name,needs_review_rank_mismatch,8VDTQ,Trogon caligatus,Old name,Cardellina_versicolor_OG.csv,9/17/2026,bird,1,Cardellina_versicolor_OG.csv
-Cissia pseudoconfusa,Cissia pseudoconfusa,full_name,needs_review_rank_mismatch,3Q54,Circus,EXTINCT: NOT IN GBIF; defaulted to genus level,Branta_sandvicensis_CR_EP.csv,9/17/2026,invertebrate,1,Reithrodontomys_rodriguezi_LHP.csv
-Coereba mexicana mexicana,Coereba mexicana mexicana,full_name,needs_review_rank_mismatch,5GJQX,Coereba flaveola mexicana,Old name,Arremonops_chloronotus_VS.csv,9/17/2026,bird,1,Arremonops_chloronotus_VS.csv
-Coragyps atriceps,Coragyps atriceps,full_name,needs_review_rank_mismatch,Y9SZ,Coragyps atratus,Typo,Icterus_auratus_OG.csv,9/17/2026,bird,1,Icterus_auratus_OG.csv
-Corvus cora,Corvus cora,full_name,needs_review_rank_mismatch,YNHG,Corvus corax,Typo,Hydrobates_ homochroa_AJ.csv,9/17/2026,bird,1,Hydrobates_ homochroa_AJ.csv
-Cuculus canorus telephonus,Cuculus canorus telephonus,full_name,needs_review_rank_mismatch,5GQM4,Cuculus canorus subtelephonus,Synonym,Cuculus_canorus_GD_EP.csv,9/17/2026,bird,1,Cuculus_canorus_GD_EP.csv
-Cyanocitta nana,Cyanocitta nana,full_name,needs_review_rank_mismatch,32NNC,Cyanolyca nanus,Old name,Pipilo_ocai_SEP_JB.csv; Campylorhynchus_megalopterus_JB.csv; Cyanolyca_nanus_VS.csv,9/17/2026,bird,1,Campylorhynchus_megalopterus_JB.csv; Pipilo_ocai_SEP.csv.csv; Pipilo_ocai_SEP_JB.csv
-Dendroica auduboni,Dendroica auduboni,full_name,needs_review_rank_mismatch,4X3BF,Setophaga auduboni,Old name,Cardellina_versicolor_OG.csv,9/17/2026,bird,1,Cardellina_versicolor_OG.csv
-Eastern towhee,Eastern towhee,full_name,needs_review_rank_mismatch,4J6J5,Pipilo erythrophthalmus,Common name,Pipilo_ocai_SEP.csv.csv,9/17/2026,bird,1,Pipilo_ocai_SEP.csv.csv
-Fratercula cirrha,Fratercula cirrha,full_name,needs_review_rank_mismatch,6JN2R,Fratercula cirrhata,Typo,Cepphus_columba_IH_EP.csv,9/17/2026,bird,1,Cepphus_columba_IH_EP.csv
-Gaucidium palmarum,Gaucidium palmarum,full_name,needs_review_rank_mismatch,3G648,Glaucidium palmarum,Typo,Glaucidium_palmarum_AJ.csv,9/17/2026,,,
-Ghymnorhinus cyanocephalus,Ghymnorhinus cyanocephalus,full_name,needs_review_rank_mismatch,6L83T,Gymnorhinus cyanocephalus,Typo,aphelocoma_wollweberi.csv,9/17/2026,bird,1,aphelocoma_wollweberi.csv
-Golden-chested Tanager,Golden-chested Tanager,full_name,needs_review_rank_mismatch,KKD9,Bangsia rothschildi,Common name,Amaurolimnas_concolor_AJ.csv,9/17/2026,,,
-H. leucophrys,H. leucophrys,full_name,needs_review_rank_mismatch,6LQ8Y,Henicorhina leucophrys,Abbreviation,Henicorhina_leucosticta_LB.csv,9/17/2026,bird,1,Henicorhina_leucosticta_LB_CR.csv
-Himantopus alexandrus,Himantopus alexandrus,full_name,needs_review_rank_mismatch,6LWTY,Himantopus mexicanus,Synonym?,Hydroprogne_caspia_EP_IH.csv,9/17/2026,bird,1,Hydroprogne_caspia_EP_IH.csv
-Hirundo mexicanus,Hirundo mexicanus,full_name,needs_review_rank_mismatch,6L8DR,Haemorhous mexicanus,Typo,petrochelidon_pyrrhonota.csv,9/17/2026,bird,1,petrochelidon_pyrrhonota.csv
-Hydropsalis albicollis,Hydropsalis albicollis,full_name,needs_review_rank_mismatch,485KV,Nyctidromus albicollis,Synonym,Psarocolius_montezuma_VS.csv,9/17/2026,bird,1,Patagioenas_speciosa_AF_LB.csv; Psarocolius_montezuma_VS.csv
-Hylophylax poecilinotus nigrigula,Hylophylax poecilinotus nigrigula,full_name,needs_review_rank_mismatch,5LSKY,Willisornis vidua nigrigula,Old name,Euphonia_minuta_VS.csv,9/17/2026,bird,1,Euphonia_minuta_VS.csv
-Icterus bullockii x galbula,Icterus bullockii x galbula,full_name,needs_review_rank_mismatch,53FQ,Icterus�,HYBRID DROPPED TO GENUS,molothrus_aeneus_EP_IH.csv,9/17/2026,bird,1,molothrus_aeneus_EP_IH.csv
-Iridoprocene albilinea,Iridoprocene albilinea,full_name,needs_review_rank_mismatch,54CB9,Tachycineta albilinea,Old name,Henicorhina_leucosticta_LB.csv,9/17/2026,,,
-Iridoprocne albinea,Iridoprocne albinea,full_name,needs_review_rank_mismatch,54CB9,Tachycineta albilinea,Typo,Peucaea_sumichrasti_LB.csv,9/17/2026,,,
-Jancana spinosa,Jancana spinosa,full_name,needs_review_rank_mismatch,3QHZT,Jacana spinosa,Typo,Tyrannus_melancholicus_IH_EP.csv,9/17/2026,bird,1,Tyrannus_melancholicus_IH_EP.csv
-Junco aikeni,Junco aikeni,full_name,needs_review_rank_mismatch,5J6CX,Junco hyemalis aikeni,Missing species,Aimophila_rufescens_LB_LM.csv,9/17/2026,bird,1,Aimophila_rufescens_LB_LM.csv
-Lanio aurantius aurantius,Lanio aurantius aurantius,full_name,needs_review_rank_mismatch,3S78K,Lanio aurantius,Extra name,Henicorhina_leucosticta_LB.csv,9/17/2026,,,
-Larus occidentalis x glaucescens,Larus occidentalis x glaucescens,full_name,needs_review_rank_mismatch,62XFH,Larus,HYBRID DROPPED TO GENUS,Gavia_pacifica_CR_EP.csv; Hydroprogne_caspia_EP_IH.csv,9/17/2026,bird,1,Gavia_pacifica_CR_EP.csv; Hydroprogne_caspia_EP_IH.csv
-Larus shistisagus,Larus shistisagus,full_name,needs_review_rank_mismatch,3SBR4,Larus schistisagus,Typo,Aethia_psittacula_IH_EP.csv,9/17/2026,,,
-Leucophaeus villosus,Leucophaeus villosus,full_name,needs_review_rank_mismatch,7VPRT,Leuconotopicus villosus,Typo,dryobates_borealis.csv,9/17/2026,bird,1,dryobates_borealis.csv
-M. axillaris,M. axillaris,full_name,needs_review_rank_mismatch,45CZ2,Myrmotherula axillaris,Abbreviation,Psarocolius_wagleri_LB.csv,9/17/2026,bird,1,Psarocolius_wagleri_LB.csv
-M. chalybatus,M. chalybatus,full_name,needs_review_rank_mismatch,3XX3V,Manucodia chalybatus,Abbreviation,Psarocolius_wagleri_LB.csv,9/17/2026,bird,1,Psarocolius_wagleri_LB.csv
-M. exsul,M. exsul,full_name,needs_review_rank_mismatch,S28KK,Poliocrania exsul,Abbreviation,Psarocolius_wagleri_LB.csv,9/17/2026,bird,1,Psarocolius_wagleri_LB.csv
-M. ignota,M. ignota,full_name,needs_review_rank_mismatch,45CZF,Myrmotherula ignota,Abbreviation,Psarocolius_wagleri_LB.csv,9/17/2026,bird,1,Psarocolius_wagleri_LB.csv
-M. menetriesii,M. menetriesii,full_name,needs_review_rank_mismatch,45CZN,Myrmotherula menetriesii,Abbreviation,Habia_fuscicauda_LB.csv,9/17/2026,bird,1,Habia_fuscicauda_LB.csv
-Mareca stepera,Mareca stepera,full_name,needs_review_rank_mismatch,9HJGV,Mareca strepera,Old name,Oxyura_jamaicensis_IH_EP.csv,9/17/2026,,,
-Megus merganser,Megus merganser,full_name,needs_review_rank_mismatch,3ZTRN,Mergus merganser,Typo,Larus_californicus_IH_EP.csv,9/17/2026,bird,1,Larus_californicus_IH_EP.csv
-Melopelia asiatica mearnsi,Melopelia asiatica mearnsi,full_name,needs_review_rank_mismatch,7KW86,Zenaida asiatica mearnsi,Old name,Aimophila_rufescens_LB_LM.csv,9/17/2026,bird,1,Aimophila_rufescens_LB_LM.csv
-Molothrus aenus,Molothrus aenus,full_name,needs_review_rank_mismatch,43YJF,Molothrus aeneus,Typo,Eumomota_superciliosa_AF.csv,9/17/2026,bird,1,Eumomota_superciliosa_AF.csv
-Morococcyx erthropygus,Morococcyx erthropygus,full_name,needs_review_rank_mismatch,6S3CT,Morococcyx erythropygus,Typo,Attila_spadiceus_AF.csv,9/17/2026,,,
-Motacilla tschutschensis tschutschensis,Motacilla tschutschensis tschutschensis,full_name,needs_review_rank_mismatch,7KD6X,Motacilla tschutschensis tschutschensis,?,Motacilla_tschutschensis_IH_EP.csv,9/17/2026,,,
-Motmotus momota,Motmotus momota,full_name,needs_review_rank_mismatch,43Z6Q,Momotus momota,Typo,Euphonia_hirundinacea_AH.csv,9/17/2026,bird,1,Euphonia_hirundinacea_AH.csv
-Myarichus cinerascens,Myarichus cinerascens,full_name,needs_review_rank_mismatch,452NK,Myiarchus cinerascens,Typo,myiarchus_tyrannulus.csv,9/17/2026,bird,1,myiarchus_tyrannulus.csv
-Otus asio,Otus asio,full_name,needs_review_rank_mismatch,3YXDW,Megascops asio,Old name,Ortalis_vetula.csv,9/17/2026,bird,1,mimus_polyglottos.csv; myiarchus_cinerascens.csv; Ortalis_vetula.csv; Ortalis_vetula_EP_LB.csv; passer_domesticus.csv
-P. cyanea,P. cyanea,full_name,needs_review_rank_mismatch,4DXZR,Passerina cyanea,Abbreviation,Aimophila_rufescens_LB_LM.csv,9/17/2026,bird,1,Aimophila_rufescens_LB_LM.csv
-P. mentalis,P. mentalis,full_name,needs_review_rank_mismatch,DD9JH,Ceratopipra mentalis,Abbreviation,Habia_fuscicauda_LB.csv,9/17/2026,bird,1,Habia_fuscicauda_LB.csv
-Pachysylvia darienensis,Pachysylvia darienensis,full_name,needs_review_rank_mismatch,7JVHJ,Hylophilus decurtatus darienensis,Old name,Pachysylvia_decurtata_AJ.csv,9/17/2026,bird,1,Pachysylvia_decurtata_AJ.csv
-Panyptila saxatilis,Panyptila saxatilis,full_name,needs_review_rank_mismatch,64ZXP,Aeronautes saxatalis,Old name,tachycineta_thalassina.csv,9/17/2026,bird,1,tachycineta_thalassina.csv
-Parula americana americana,Parula americana americana,full_name,needs_review_rank_mismatch,4X3BD,Setophaga americana,Old name,Aimophila_rufescens_LB_LM.csv,9/17/2026,bird,1,Aimophila_rufescens_LB_LM.csv
-Pica hundonia,Pica hundonia,full_name,needs_review_rank_mismatch,4HPXK,Pica hudsonia,Typo,Spatula_discors_EP.csv,9/17/2026,bird,1,Spatula_discors_EP.csv
-Pipilo erythrophthalmus repetens,Pipilo erythrophthalmus repetens,full_name,needs_review_rank_mismatch,5KGFR,Pipilo maculatus repetens,Old name,Dendrortyx_leucophrys_AF_LB.csv; Cardellina_versicolor_OG.csv,9/17/2026,bird,1,Cardellina_versicolor_OG.csv; Dendrortyx_leucophrys_AF_LB.csv
-Pipilo rutilus,Pipilo rutilus,full_name,needs_review_rank_mismatch,6R9XM,Melozone albicollis,Old name (took some digging to figure out),Aimophila_rufescens_LB_LM.csv,9/17/2026,bird,1,Aimophila_rufescens_LB_LM.csv
-Platypsaris aglaiae albiventris,Platypsaris aglaiae albiventris,full_name,needs_review_rank_mismatch,5K4YS,Pachyramphus aglaiae albiventris,Old name,Aimophila_rufescens_LB_LM.csv,9/17/2026,bird,1,Aimophila_rufescens_LB_LM.csv
-Polyborus cheriway,Polyborus cheriway,full_name,needs_review_rank_mismatch,9F2RJ,Caracara plancus cheriway,Old name,Peucaea_sumichrasti_LB.csv,9/17/2026,,,
-Psaltriparus melanotis,Psaltriparus melanotis,full_name,needs_review_rank_mismatch,5KPR6,Psaltriparus minimus melanotis,Missing species,Peucaea_sumichrasti_LB.csv,9/17/2026,,,
-Psaltriparus mimus,Psaltriparus mimus,full_name,needs_review_rank_mismatch,4NB5F,Psaltriparus minimus,Typo,micrathene_whitneyi.csv,9/17/2026,bird,1,micrathene_whitneyi.csv
-Psilorhinus mexicanus,Psilorhinus mexicanus,full_name,needs_review_rank_mismatch,32NLQ,Cyanocorax morio,Old name,Calocitta_colliei_LB_CR.csv; Peucaea_sumichrasti_LB.csv,9/17/2026,bird,1,Calocitta_colliei_LB_CR.csv; Peucaea_sumichrasti_LB.csv
-Psomocolax oryzivorus,Psomocolax oryzivorus,full_name,needs_review_rank_mismatch,43YJK,Molothrus oryzivorus,Old name,Molothrus_oryzivorus_AH.csv,9/17/2026,bird,1,Molothrus_oryzivorus_AH.csv
-Puffinus iherminieri,Puffinus iherminieri,full_name,needs_review_rank_mismatch,4QFXV,Puffinus lherminieri,Typo,Onychoprion_anaethetus_MA.csv,9/17/2026,bird,1,Onychoprion_anaethetus_MA.csv
-Pyrrhula phyrrhula,Pyrrhula phyrrhula,full_name,needs_review_rank_mismatch,4QW2H,Pyrrhula pyrrhula,Typo,Asio_otus_EP_IH.csv,9/17/2026,,,
-Ramphastos sufuratus,Ramphastos sufuratus,full_name,needs_review_rank_mismatch,6WR6G,Ramphastos sulfuratus,Typo,Pteroglossus_torquatus_MA.csv,9/17/2026,,,
-Richmondena cardinalis canicaudus,Richmondena cardinalis canicaudus,full_name,needs_review_rank_mismatch,5G7Q9,Cardinalis cardinalis canicaudus,Old name,Aimophila_rufescens_LB_LM.csv,9/17/2026,bird,1,Aimophila_rufescens_LB_LM.csv
-Roseate spoonbill,Roseate spoonbill,full_name,needs_review_rank_mismatch,77NWD,Platalea ajaja,Common name,Egretta_thula_EP_IH.csv ,9/17/2026,bird,1,Egretta_thula_EP_IH.csv
-S. americana,S. americana,full_name,needs_review_rank_mismatch,4X3BD,Setophaga americana,Abbreviation,Piranga_roseogularis_LB.csv,9/17/2026,bird,1,Piranga_roseogularis_LB.csv
-S. ruticilla,S. ruticilla,full_name,needs_review_rank_mismatch,4X3CB,Setophaga ruticilla,Abbreviation,Piranga_roseogularis_LB.csv,9/17/2026,bird,1,Piranga_roseogularis_LB.csv
-S. striolatus,S. striolatus,full_name,needs_review_rank_mismatch,ZJF6,Crithagra striolata,Abbreviation,Spinus_notatus_SEP.csv,9/17/2026,bird,1,Spinus_notatus_SEP.csv
-S. torqueola,S. torqueola,full_name,needs_review_rank_mismatch,4ZD4D,Sporophila torqueola,Abbreviation,Tiaris_ olivaceus_AJ.csv,9/17/2026,bird,1,Tiaris_ olivaceus_AJ.csv
-Saltator straitipectus / albicollis,Saltator straitipectus / albicollis,full_name,needs_review_rank_mismatch,7BYV,Saltator,"Slash taxa, revert to genus",Molothrus_bonariensis_EP_IH.csv,9/17/2026,,,
-Setophaga petechia (aestiva group),Setophaga petechia (aestiva group),full_name,needs_review_rank_mismatch,4X3BC,Setophaga aestiva,Old name,molothrus_aeneus_EP_IH.csv; molothrus_ater_EP_IH.csv,9/17/2026,,,
-Setophaga petechia (erithachorides group),Setophaga petechia (erithachorides group),full_name,needs_review_rank_mismatch,5L66B,Setophaga petechia erithachorides,Parentheses,molothrus_aeneus_EP_IH.csv,9/17/2026,,,
-Setophaga striata / tigrina,Setophaga striata / tigrina,full_name,needs_review_rank_mismatch,7G5R,Setophaga,"Slash taxa, revert to genus",Parkesia_noveboracensis_AH_EP.csv,9/17/2026,,,
-Sporophila aurita aurita,Sporophila aurita aurita,full_name,needs_review_rank_mismatch,4ZD3L,Sporophila corvina,Old name,Arremonops_chloronotus_VS.csv,9/17/2026,bird,1,Arremonops_chloronotus_VS.csv
-Stercorarius stercorarius,Stercorarius stercorarius,full_name,needs_review_rank_mismatch,52D8P,Stercorarius pomarinus,Old name,Gavia_adamsii_IH_EP.csv,9/17/2026,bird,1,Gavia_adamsii_IH_EP.csv
-Sterna fosteri,Sterna fosteri,full_name,needs_review_rank_mismatch,6ZSCV,Sterna forsteri,Typo,Thalasseus_maximus_IH_EP.csv,9/17/2026,,,
-T. ardesiacus,T. ardesiacus,full_name,needs_review_rank_mismatch,563FQ,Thamnomanes ardesiacus,Abbreviation,Habia_fuscicauda_LB.csv,9/17/2026,bird,1,Habia_fuscicauda_LB.csv
-T. longirostre,T. longirostre,full_name,needs_review_rank_mismatch,57MNX,Toxostoma longirostre,Abbreviation,Geothlypis_speciosa_LB.csv,9/17/2026,bird,1,Geothlypis_speciosa_LB.csv
-Tanagra gouldi,Tanagra gouldi,full_name,needs_review_rank_mismatch,3CMPD,Euphonia gouldi,Old name,Caryothraustes_poliogaster_OG.csv; Arremonops_chloronotus_VS.csv; ,9/17/2026,bird,1,Arremonops_chloronotus_VS.csv; Caryothraustes_poliogaster_OG.csv
-Tanagra gouldi praetermissa,Tanagra gouldi praetermissa,full_name,needs_review_rank_mismatch,5H92P,Euphonia gouldi praetermissa,Old name,Euphonia_gouldi_OG.csv,9/17/2026,bird,1,Euphonia_gouldi_OG.csv
-Tanagra lauta,Tanagra lauta,full_name,needs_review_rank_mismatch,6GZCP,Euphonia hirundinacea,Synonym,Arremonops_chloronotus_VS.csv; Caryothraustes_poliogaster_OG.csv,9/17/2026,bird,1,Arremonops_chloronotus_VS.csv; Caryothraustes_poliogaster_OG.csv
-Tanagra nigrocincta larvata,Tanagra nigrocincta larvata,full_name,needs_review_rank_mismatch,9GCR4,Stilpnia larvata,Old name,Arremonops_chloronotus_VS.csv; Caryothraustes_poliogaster_OG.csv,9/17/2026,bird,1,Arremonops_chloronotus_VS.csv; Caryothraustes_poliogaster_OG.csv
-Tangara nigro-cincta larvata,Tangara nigro-cincta larvata,full_name,needs_review_rank_mismatch,9GCR4,Stilpnia larvata,Old name,Euphonia_gouldi_OG.csv,9/17/2026,bird,1,Euphonia_gouldi_OG.csv
-Trichothraupis penicillata,Trichothraupis penicillata,full_name,needs_review_rank_mismatch,6H5K9,Eucometis penicillata,Old name,Habia_fuscicauda_LB.csv,9/17/2026,bird,1,Habia_fuscicauda_LB.csv
-undi. Cacicus,undi. Cacicus,full_name,needs_review_rank_mismatch,62JRZ,Cacicus,Typo,Psarocolius_wagleri_LB.csv,9/17/2026,,,
-undi. Dendrocolaptes,undi. Dendrocolaptes,full_name,needs_review_rank_mismatch,42YR,Dendrocolaptes,Typo,Habia_fuscicauda_LB.csv,9/17/2026,,,
-undi. Denrocincla,undi. Denrocincla,full_name,needs_review_rank_mismatch,42YJ,Dendrocincla,Typo,Habia_fuscicauda_LB.csv,9/17/2026,,,
-undi. Icteridae,undi. Icteridae,full_name,needs_review_rank_mismatch,BCZ,Icteridae,Typo,Psarocolius_wagleri_LB.csv,9/17/2026,,,
-undi. Parulidae,undi. Parulidae,full_name,needs_review_rank_mismatch,626BR,Parulidae,Typo,Henicorhina_leucosticta_LB.csv,9/17/2026,,,
-undi. Psarocolius,undi. Psarocolius,full_name,needs_review_rank_mismatch,6YDP,Psarocolius,Typo,Psarocolius_wagleri_LB.csv,9/17/2026,,,
-undi. Tyrannidae,undi. Tyrannidae,full_name,needs_review_rank_mismatch,HMW,Tyrannidae,Typo,Psarocolius_wagleri_LB.csv,9/17/2026,,,
-unid. Accipiter hawl,unid. Accipiter hawl,full_name,needs_review_rank_mismatch,627QR,Accipiter,Typo,zenaida_macroura.csv,9/17/2026,,,
-unid. small flycatcher,unid. small flycatcher,higher_rank_expected,needs_review_coarsest_group_only,HMW,Tyrannidae,Common name,Henicorhina_leucophrys_SEP_CR.csv,9/17/2026,bird,1,Henicorhina_leucophrys_SEP_CR.csv
-Urile aalge,Urile aalge,full_name,needs_review_rank_mismatch,7DS6Y,Uria aalge,Typo,Urile_urile_MA_CR.csv,9/17/2026,bird,1,Urile_urile_MA_CR.csv
-V. flavifrons,V. flavifrons,full_name,needs_review_rank_mismatch,5BJKM,Vireo flavifrons,Abbreviation,Piranga_roseogularis_LB.csv,9/17/2026,bird,1,Piranga_roseogularis_LB.csv
-Veniliornis afnis,Veniliornis afnis,full_name,needs_review_rank_mismatch,7FLPQ,Veniliornis affinis,Typo,Tolmomyias_sulphurescens_AJ.csv,9/17/2026,bird,1,Tolmomyias_sulphurescens_AJ.csv
-Vidua wilsoni incognita,Vidua wilsoni incognita,full_name,needs_review_rank_mismatch,5BDBB,Vidua wilsoni,Extra name,Vidua_wilsoni_GD_EP.csv,9/17/2026,bird,1,Vidua_wilsoni_GD_EP.csv
-Vireo flavirordis,Vireo flavirordis,full_name,needs_review_rank_mismatch,5BJKN,Vireo flavoviridis,Typo,Pteroglossus_torquatus_MA.csv,9/17/2026,bird,1,Pteroglossus_torquatus_MA.csv
-Vireo virescens flavoviridis,Vireo virescens flavoviridis,full_name,needs_review_rank_mismatch,5BJKN,Vireo flavoviridis,Old name,Aimophila_rufescens_LB_LM.csv,9/17/2026,bird,1,Aimophila_rufescens_LB_LM.csv
-Wilsonia pusilla,Wilsonia pusilla,full_name,needs_review_rank_mismatch,R4VB,Cardellina pusilla,Old name,Peucaea_sumichrasti_LB.csv; Cardellina_versicolor_OG.csv; Turdus_plebejus_AH_CR.csv�.,9/17/2026,,,
-Xenops rutilans,Xenops rutilans,full_name,needs_review_rank_mismatch,DTGN7,Xenops rutilus,Synonym,Cyclarhis_gujanensis_CR.csv; Ramphocaenus_melanurus_VS_CR.csv,9/17/2026,,,
-Zosterops lateralis gouldi,Zosterops lateralis gouldi,full_name,needs_review_rank_mismatch,7L7MK,Zosterops lateralis chloronotus,Old name,Chrysococcyx_lucidus_CR_EP.csv,9/17/2026,bird,1,Chrysococcyx_lucidus_CR_EP.csv
-Accipitiridae sp.,Accipitiridae sp.,higher_rank_expected,needs_review_coarsest_group_only,5W6,Accipitridae,Typo,,9/21/2026,,,
-Accipitreidae sp.,Accipitreidae sp.,higher_rank_expected,needs_review_coarsest_group_only,5W6,Accipitridae,Typo,,9/21/2026,,,
-Accipitrid sp.,Accipitrid sp.,higher_rank_expected,needs_review_coarsest_group_only,5W6,Accipitridae,Typo,,9/21/2026,bird,1,Larus_occidentalis_JZ_EP.csv
-Alcid sp.,Alcid sp.,higher_rank_expected,needs_review_coarsest_group_only,66H,Alcidae,Short name,,9/21/2026,bird,1,Larus_marinus_EP_IH.csv; Larus_occidentalis_JZ_EP.csv; Sterna_dougallii_EP_IH.csv
-alcidae sp.,alcidae sp.,higher_rank_expected,needs_review_coarsest_group_only,66H,Alcidae,?,,9/21/2026,,,
-anatidae sp.,anatidae sp.,higher_rank_expected,needs_review_coarsest_group_only,9H6K5,Anatidae,?,,9/21/2026,,,
-Antidae sp.,Antidae sp.,higher_rank_expected,needs_review_coarsest_group_only,9H6K5,Anatidae,Typo,,9/21/2026,bird,1,Bubo_scandiacus_IH_EP.csv; Falco_rusticolus_IH_EP.csv; Hydrobates_leucorhous_IH_EP.csv
-Apcodidae sp.,Apcodidae sp.,higher_rank_expected,needs_review_coarsest_group_only,6L5,Apodidae,Typo,,9/21/2026,bird,1,Falco_deiroleucus_AF.csv
-Areid sp.,Areid sp.,higher_rank_expected,needs_review_coarsest_group_only,6PB,Ardeidae,Typo,,9/21/2026,bird,1,Rostrhamus_sociabilis_JZ_EP.csv
-Aves,Aves,higher_rank_expected,needs_review_coarsest_group_only,V2,Aves,Correct,,9/21/2026,bird,1,Marmosa_alstoni_JNS.csv
-Aves spp.,Aves spp.,higher_rank_expected,needs_review_coarsest_group_only,V2,Aves,Correct,,9/21/2026,,,
-Avian sp.,Avian sp.,higher_rank_expected,needs_review_coarsest_group_only,V2,Aves,Correct,,9/21/2026,bird,1,Onychoprion_anaethetus_MA.csv
-Aythyinae sp.,Aythyinae sp.,higher_rank_expected,needs_review_coarsest_group_only,9H6K5,Anatidae,Not recognized,,9/21/2026,bird,1,Larus_marinus_EP_IH.csv
-Aythyini sp.,Aythyini sp.,higher_rank_expected,needs_review_coarsest_group_only,9H6K5,Anatidae,Not recognized,,9/21/2026,bird,1,Branta_bernicla_EP.csv
-Babbler sp.,Babbler sp.,higher_rank_expected,needs_review_coarsest_group_only,H9M,Timaliidae,Common name,,9/21/2026,bird,1,Cacomantis_passerinus_GD_EP.csv
-Blackbird sp.,Blackbird sp.,higher_rank_expected,needs_review_coarsest_group_only,BCZ,Icteridae,Common name,,9/21/2026,bird,1,Columbina_passerina_EP_IH.csv; Rallus_limicola_EP_IH.csv
-Bunting sp.,Bunting sp.,higher_rank_expected,needs_review_coarsest_group_only,4B69,Emberiza,Common name (old world),,9/21/2026,bird,1,Buteo_buteo_IH_EP.csv
-Cardinal sp.,Cardinal sp.,higher_rank_expected,needs_review_coarsest_group_only,7QR,Cardinalidae,Common name,,9/21/2026,bird,1,mimus_polyglottos.csv; pandion_haliaetus.csv
-Certhiid sp.,Certhiid sp.,higher_rank_expected,needs_review_coarsest_group_only,7XP,Certhiidae,Short name,,9/21/2026,bird,1,Setophaga_townsendi_JZ_EP.csv
-Ciconiiform sp.,Ciconiiform sp.,higher_rank_expected,needs_review_coarsest_group_only,Y9,Ciconiiformes,Short name,,9/21/2026,bird,1,ardea_herodias.csv
-Cortunix sp.,Cortunix sp.,higher_rank_expected,needs_review_coarsest_group_only,9JJCS,Coturnix,Typo,,9/21/2026,bird,1,troglodytes_aedon.csv
-Corvid sp.,Corvid sp.,higher_rank_expected,needs_review_coarsest_group_only,8L6,Corvidae,Short name,,9/21/2026,bird,1,acanthis_flammea.csv; Anarhynchus_nivosus_EP_IH.csv; Calidris_ptilocnemis_EP_IH.csv; Canachites_canadensis_EP.csv; Chlidonias_niger_EP_IH.csv; corvid_sp.csv; Cypseloides_niger_EP_IH.csv; Larus_delawarensis_EP_IH.csv; Larus_occidentalis_JZ_EP.csv; Limosa_lapponica_EP_IH.csv; Melanitta_nigra_CR_EP.csv; Nannopterum_auritum_EP_IH.csv; Podiceps_nigricollis_EP_IH.csv; Rynchops_niger_EP_IH.csv; Scythrops_novaehollandiae_CR_EP.csv; Sterna_paradisaea_JZ_EP.csv; Streptopelia_decaocto_EP_IH.csv
-Crow sp.,Crow sp.,higher_rank_expected,needs_review_coarsest_group_only,62LZ4,Corvus,Common name,,9/21/2026,bird,1,buteo_swainsoni.csv; Columbina_passerina_EP_IH.csv; pinicola_enucleator.csv
-Dabbling duck sp.,Dabbling duck sp.,higher_rank_expected,needs_review_coarsest_group_only,9H6K5,Anatidae,Not recognized,,9/21/2026,bird,1,Mareca_americana_EP.csv; Spatula_cyanoptera_EP.csv; Spatula_discors_EP.csv
-Diving duck sp.,Diving duck sp.,higher_rank_expected,needs_review_coarsest_group_only,9H6K5,Anatidae,Not recognized,,9/21/2026,bird,1,Mareca_americana_EP.csv
-Dove sp.,Dove sp.,higher_rank_expected,needs_review_coarsest_group_only,8GD,Columbidae,Common name,,9/21/2026,bird,1,coccyzus_americanus.csv; mimus_polyglottos.csv; Streptopelia_decaocto_EP_IH.csv; surnia_ulula.csv
-Duck sp,Duck sp,higher_rank_expected,needs_review_coarsest_group_only,9H6K5,Anatidae,Common name,,9/21/2026,bird,1,Stercorarius_parasiticus_EP_IH.csv
-Duck sp.,Duck sp.,higher_rank_expected,needs_review_coarsest_group_only,9H6K5,Anatidae,Common name,,9/21/2026,bird,1,anas_crecca.csv; Anser_albifrons_EP_GD.csv; Antigone_canadensis_EP_IH.csv; aquila_chrysaetos.csv; athene_cunicularia.csv; buteo_swainsoni.csv; Fulica_americana_EP_IH.csv; Gavia_immer_EP_IH.csv; Mareca_americana_EP.csv; pandion_haliaetus.csv; Podiceps_grisegena.csv; Podiceps_nigricollis_EP_IH.csv; Spatula_clypeata_GD_EP.csv; Sterna_hirundo_EP_IH.csv
-Finch sp.,Finch sp.,higher_rank_expected,needs_review_coarsest_group_only,6244D,Fringillidae,Common name,,9/21/2026,bird,1,icterus_galbula.csv; Peucaea_carpalis_AH_EP.csv; surnia_ulula.csv; Zonotrichia_albicollis_EP.csv; Zonotrichia_albicollis_EP_PLZ.csv
-Flycatcher sp.,Flycatcher sp.,higher_rank_expected,needs_review_coarsest_group_only,CZN,Muscicapidae,Common name (old world),,9/21/2026,bird,1,Cacomantis_castaneiventris_GD_EP.csv
-Forest grouse sp.,Forest grouse sp.,higher_rank_expected,needs_review_coarsest_group_only,625WG,Phasianidae,Common name,,9/21/2026,bird,1,aquila_chrysaetos.csv
-Fringillid sp.,Fringillid sp.,higher_rank_expected,needs_review_coarsest_group_only,6244D,Fringillidae,Short name,,9/21/2026,bird,1,Melanerpes_uropygialis_JZ_EP.csv
-Fulmar sp.,Fulmar sp.,higher_rank_expected,needs_review_coarsest_group_only,4LCC,Fulmarus,Common name,,9/21/2026,bird,1,Fulmarus_glacialis_GD_EP.csv
-Galliform sp.,Galliform sp.,higher_rank_expected,needs_review_coarsest_group_only,38Z,Galliformes,Short name,,9/21/2026,bird,1,accipiter_nisus.csv
-Gnatcatcher sp.,Gnatcatcher sp.,higher_rank_expected,needs_review_coarsest_group_only,627GW,Polioptilidae�,Common name,,9/21/2026,bird,1,molothrus_ater_EP_IH.csv
-Goose sp.,Goose sp.,higher_rank_expected,needs_review_coarsest_group_only,9H6K5,Anatidae,Common name,,9/21/2026,bird,1,Antigone_canadensis_EP_IH.csv; Larus_hyperboreus_EP_IH.csv; Mareca_americana_EP.csv; Stercorarius_parasiticus_EP_IH.csv; Xema_sabini_EP_IH.csv
-Grallistrix sp.,Grallistrix sp.,higher_rank_expected,needs_review_coarsest_group_only,GQX,Strigidae,EXTINCT (revert to family),,9/21/2026,,,
-Grebe sp.,Grebe sp.,higher_rank_expected,needs_review_coarsest_group_only,3V6,Podicipediformes,Common name,,9/21/2026,bird,1,Fulica_americana_EP_IH.csv; pandion_haliaetus.csv
-Grouse sp.,Grouse sp.,higher_rank_expected,needs_review_coarsest_group_only,625WG,Phasianidae,Common name,,9/21/2026,bird,1,aquila_chrysaetos.csv; surnia_ulula.csv
-Gull sp.,Gull sp.,higher_rank_expected,needs_review_coarsest_group_only,BSK,Laridae,Common name,,9/21/2026,bird,1,asio_flammeus_JZ_PLZ.csv; gull_sp.csv; Podiceps_nigricollis_EP_IH.csv; Stercorarius_parasiticus_EP_IH.csv
-Harrier sp.,Harrier sp.,higher_rank_expected,needs_review_coarsest_group_only,3Q54,Circus,Common name,,9/21/2026,bird,1,Calidris_canutus_EP_IH.csv
-Hawk sp.,Hawk sp.,higher_rank_expected,needs_review_coarsest_group_only,5W6,Accipitridae,Common name,,9/21/2026,bird,1,Ammodramus_savannarum_CR_EP.csv; aquila_chrysaetos.csv; Callipepla_squamata.csv; cathartes_aura.csv; Chroicocephalus_philadelphia_EP_IH.csv; Columba_livia_EP_IH.csv; Contopus_pertinax_EP_IH.csv; Cyanocorax_yncas_EP_IH.csv; Empidonax_minimus_EP_IH.csv; haliaeetus_leucocephalus.csv; Icterus_gularis_EP_IH.csv; Junco_hyemalis_EP_IH.csv; Melospiza_georgiana_EP_IH.csv; Melozone_aberti_EP_IH.csv; Pluvialis_squatarola_EP_IH.csv; Rallus_limicola_EP_IH.csv; Setophaga_americana_EP_IH.csv; sialia_mexicana.csv; sturnella_magna.csv; sturnella_neglecta.csv; troglodytes_aedon.csv
-Heron sp.,Heron sp.,higher_rank_expected,needs_review_coarsest_group_only,6PB,Ardeidae,Typo,,9/21/2026,bird,1,cathartes_aura.csv; haliaeetus_leucocephalus.csv; Tringa_flavipes_EP_IH.csv
-Ibis sp.,Ibis sp.,higher_rank_expected,needs_review_coarsest_group_only,H89,Threskiornithidae,Common name,,9/21/2026,bird,1,cathartes_aura.csv
-Jaeger sp.,Jaeger sp.,higher_rank_expected,needs_review_coarsest_group_only,7N5S,Stercorarius,Common name,,9/21/2026,bird,1,jaeger_sp.csv
-Jay sp.,Jay sp.,higher_rank_expected,needs_review_coarsest_group_only,8L6,Corvidae,Common name,,9/21/2026,bird,1,Columbina_passerina_EP_IH.csv; Empidonax_fulvifrons_CR_EP.csv; surnia_ulula.csv; Vireo_cassinii_CR_EP.csv
-Lapogus sp.,Lapogus sp.,higher_rank_expected,needs_review_coarsest_group_only,63836,Lagopus,Typo,,9/21/2026,bird,1,Falco_rusticolus_IH_EP.csv
-Lapwing sp.,Lapwing sp.,higher_rank_expected,needs_review_coarsest_group_only,824,Charadriidae,Common name,,9/21/2026,bird,1,pandion_haliaetus.csv
-Mountain-gem,Mountain-gem,higher_rank_expected,needs_review_coarsest_group_only,KGD,Trochilinae,Not recognized,,9/21/2026,bird,1,Colibri_thalassinus_CR.csv
-Muscicapid sp.,Muscicapid sp.,higher_rank_expected,needs_review_coarsest_group_only,CZN,Muscicapidae,Short name,,9/21/2026,bird,1,Setophaga_townsendi_JZ_EP.csv
-Myiarchus tberculife,Myiarchus tberculife,full_name,needs_review_rank_mismatch,452NY,Myiarchus tuberculifer,Typo,,9/21/2026,bird,1,Henicorhina_leucosticta_LB_CR.csv
-Myiarchus tberculifer,Myiarchus tberculifer,full_name,needs_review_rank_mismatch,452NY,Myiarchus tuberculifer,Typo,,9/21/2026,,,
-Owl sp.,Owl sp.,higher_rank_expected,needs_review_coarsest_group_only,466,Strigiformes,Common name,,9/21/2026,bird,1,Arenaria_interpres_EP_IH.csv; chamaea_fasciata.csv; Chordeiles_minor_EP_IH.csv; Colinus_virginianus.csv; Columba_livia_EP_IH.csv; Cyrtonyx_montezumae.csv; Empidonax_virescens_EP_PLZ_IH.csv; haliaeetus_leucocephalus.csv; Junco_hyemalis_EP_IH.csv; Melospiza_georgiana_EP_IH.csv; Pluvialis_squatarola_EP_IH.csv; Rallus_limicola_EP_IH.csv; Setophaga_americana_EP_IH.csv; Setophaga_townsendi_JZ_EP.csv; sturnus_vulgaris.csv
-Parid sp.,Parid sp.,higher_rank_expected,needs_review_coarsest_group_only,626B2,Paridae,Short name,,9/21/2026,bird,1,Setophaga_townsendi_JZ_EP.csv
-Parrot sp.,Parrot sp.,higher_rank_expected,needs_review_coarsest_group_only,3X7,Psittaciformes,Common name,,9/21/2026,bird,1,Calocitta_colliei_LB_CR.csv
-Partridge sp.,Partridge sp.,higher_rank_expected,needs_review_coarsest_group_only,625WG,Phasianidae,Common name,,9/21/2026,bird,1,aquila_chrysaetos.csv; surnia_ulula.csv
-Parulid sp.,Parulid sp.,higher_rank_expected,needs_review_coarsest_group_only,626BR,Parulidae,Short name,,9/21/2026,bird,1,Melanerpes_uropygialis_JZ_EP.csv
-Petrel sp.,Petrel sp.,higher_rank_expected,needs_review_coarsest_group_only,622V8,Procellariiformes,Common name,,9/21/2026,bird,1,Hydrobates_leucorhous_IH_EP.csv
-Phalacrocoracid sp.,Phalacrocoracid sp.,higher_rank_expected,needs_review_coarsest_group_only,62694,Phalacrocoracidae,Short name,,9/21/2026,bird,1,Larus_occidentalis_JZ_EP.csv; Sterna_paradisaea_JZ_EP.csv
-Pheasant sp.,Pheasant sp.,higher_rank_expected,needs_review_coarsest_group_only,625WG,Phasianidae,Common name,,9/21/2026,bird,1,aquila_chrysaetos.csv
-Plover sp.,Plover sp.,higher_rank_expected,needs_review_coarsest_group_only,824,Charadriidae,Common name,,9/21/2026,bird,1,Pluvialis_squatarola_EP_IH.csv
-Pogionulus sp.,Pogionulus sp.,higher_rank_expected,needs_review_coarsest_group_only,63NN7,Pogoniulus,Typo,,9/21/2026,bird,1,Indicator_exilis_CR_EP.csv
-Procellariiform sp.,Procellariiform sp.,higher_rank_expected,needs_review_coarsest_group_only,622V8,Procellariiformes,Short name,,9/21/2026,bird,1,pandion_haliaetus.csv
-Psittacid sp.,Psittacid sp.,higher_rank_expected,needs_review_coarsest_group_only,FBD,Psittacidae,Short name,,9/21/2026,bird,1,coragyps_atratus.csv
-Psittacines sp.,Psittacines sp.,higher_rank_expected,needs_review_coarsest_group_only,3X7,Psittaciformes,Short name,,9/21/2026,bird,1,Icterus_auratus_OG.csv
-Rallid sp.,Rallid sp.,higher_rank_expected,needs_review_coarsest_group_only,FJ9,Rallidae,Short name,,9/21/2026,bird,1,Rostrhamus_sociabilis_JZ_EP.csv
-rallidae sp.,rallidae sp.,higher_rank_expected,needs_review_coarsest_group_only,FJ9,Rallidae,?,,9/21/2026,,,
-raptor sp.,raptor sp.,higher_rank_expected,needs_review_coarsest_group_only,V2,Aves,Non-specific,,9/21/2026,,,
-Sandpiper sp.,Sandpiper sp.,higher_rank_expected,needs_review_coarsest_group_only,G4X,Scolopacidae,Common name,,9/21/2026,bird,1,Calidris_canutus_EP_IH.csv; Pluvialis_squatarola_EP_IH.csv; Stercorarius_longicaudus_EP_IH.csv; Stercorarius_parasiticus_EP_IH.csv
-Scoter sp.,Scoter sp.,higher_rank_expected,needs_review_coarsest_group_only,62YSK,Melanitta,Common name,,9/21/2026,bird,1,aythya_marila.csv; Somateria_mollissima_JZ_EP.csv
-Seabird sp.,Seabird sp.,higher_rank_expected,needs_review_coarsest_group_only,V2,Aves,Non-specific,,9/21/2026,bird,1,asio_flammeus_JZ_PLZ.csv; Falco_rusticolus_IH_EP.csv; Numenius_tahitiensis_EP_IH.csv
-Shearwater sp.,Shearwater sp.,higher_rank_expected,needs_review_coarsest_group_only,627CQ,Procellariidae,Common name,,9/21/2026,bird,1,Stercorarius_parasiticus_EP_IH.csv; Uria_aalge_EP_IH.csv; Xema_sabini_EP_IH.csv
-Shorebird sp.,Shorebird sp.,higher_rank_expected,needs_review_coarsest_group_only,X3,Charadriiformes,Common name,,9/21/2026,bird,1,asio_flammeus_JZ_PLZ.csv; Butorides_virescens_EP_IH.csv; Falco_mexicanus_JZ_GD_EP.csv; Haematopus_palliatus_EP.csv; Pluvialis_dominica_EP_IH.csv; Sterna_hirundo_EP_IH.csv; Sternula_antillarum_EP_IH.csv
-Sittid sp.,Sittid sp.,higher_rank_expected,needs_review_coarsest_group_only,626XK,Sittidae,Short name,,9/21/2026,bird,1,Setophaga_townsendi_JZ_EP.csv
-Skua sp.,Skua sp.,higher_rank_expected,needs_review_coarsest_group_only,7N5S,Stercorarius,Common name,,9/21/2026,bird,1,Branta_bernicla_EP.csv
-Songbird sp.,Songbird sp.,higher_rank_expected,needs_review_coarsest_group_only,3RL,Passeriformes,Common name,,9/21/2026,bird,1,athene_cunicularia.csv; melanerpes_carolinus_PLZ_JZ_EP.csv
-Sparrow sp.,Sparrow sp.,higher_rank_expected,needs_review_coarsest_group_only,9G6YK,Passerellidae,Common name (new world),,9/21/2026,bird,1,buteo_swainsoni.csv; Calamospiza_melanocorys_EP_IH.csv; Cardinalis_sinuatus_EP_IH.csv; Leucophaeus_atricilla_EP_IH.csv; Pipilo_maculatus_EP_IH.csv; Spizella_breweri_EP_IH.csv; surnia_ulula.csv
-Stint sp.,Stint sp.,higher_rank_expected,needs_review_coarsest_group_only,3F8J,Calidris,Common name,,9/21/2026,bird,1,Pluvialis_squatarola_EP_IH.csv
-Storm-petrel sp.,Storm-petrel sp.,higher_rank_expected,needs_review_coarsest_group_only,622V8,Procellariiformes,Common name,,9/21/2026,bird,1,Ptychoramphus_aleuticus_IH_EP.csv
-Swallow sp.,Swallow sp.,higher_rank_expected,needs_review_coarsest_group_only,B3Y,Hirundinidae,Common name,,9/21/2026,bird,1,Aeronautes_saxatalis_EP_IH.csv; Prodotiscus_regulus_CR_EP.csv; Stelgidopteryx_serripennis_EP_IH.csv
-Tanager sp.,Tanager sp.,higher_rank_expected,needs_review_coarsest_group_only,H87,Thraupidae,Common name,,9/21/2026,bird,1,Empidonax_virescens_EP_PLZ_IH.csv; setophaga_cerulea.csv
-Thrasher sp.,Thrasher sp.,higher_rank_expected,needs_review_coarsest_group_only,CTD,Mimidae,Common name,,9/21/2026,bird,1,mimus_polyglottos.csv
-Threskiornithid sp.,Threskiornithid sp.,higher_rank_expected,needs_review_coarsest_group_only,H89,Threskiornithidae,Short name,,9/21/2026,bird,1,Rostrhamus_sociabilis_JZ_EP.csv
-Tringinae sp.,Tringinae sp.,higher_rank_expected,needs_review_coarsest_group_only,G4X,Scolopacidae,Not recognized,,9/21/2026,bird,1,Tringa_totanus_GD_EP.csv
-trogonidae sp.,trogonidae sp.,higher_rank_expected,needs_review_coarsest_group_only,HJJ,Trogonidae,?,,9/21/2026,,,
-unid. Bunting sp.,unid. Bunting sp.,higher_rank_expected,needs_review_coarsest_group_only,6JG5,Passerina,Common name (new world),,9/21/2026,bird,1,Calcarius_lapponicus_EP_IH.csv
-unid. Cormorant sp.,unid. Cormorant sp.,higher_rank_expected,needs_review_coarsest_group_only,62694,Phalacrocoracidae,Common name,,9/21/2026,bird,1,Bubulcus_coromandus_EP_IH.csv
-unid. Crane sp.,unid. Crane sp.,higher_rank_expected,needs_review_coarsest_group_only,625DG,Gruidae,Common name,,9/21/2026,bird,1,Bubulcus_coromandus_EP_IH.csv; Bubulcus_ibis_EP_IH.csv
-unid. falcon sp.,unid. falcon sp.,higher_rank_expected,needs_review_coarsest_group_only,62SZ6,Falco,Common name,,9/21/2026,,,
-unid. furnariid,unid. furnariid,higher_rank_expected,needs_review_coarsest_group_only,6245S,Furnariidae,Short name,,9/21/2026,bird,1,Henicorhina_leucophrys_SEP_CR.csv
-unid. Ibis sp.,unid. Ibis sp.,higher_rank_expected,needs_review_coarsest_group_only,H89,Threskiornithidae,Common name,,9/21/2026,bird,1,Bubulcus_coromandus_EP_IH.csv
-Unid. Lark sp.,Unid. Lark sp.,higher_rank_expected,needs_review_coarsest_group_only,667,Alaudidae,Common name,,9/21/2026,,,
-unid. Owl sp.,unid. Owl sp.,higher_rank_expected,needs_review_coarsest_group_only,466,Strigiformes,Common name,,9/21/2026,bird,1,Eremophila_alpestris_EP_IH.csv
-Unid. Raptor sp.,Unid. Raptor sp.,higher_rank_expected,needs_review_coarsest_group_only,V2,Aves,Non-specific,,9/21/2026,,,
-unid. screech-owl sp.,unid. screech-owl sp.,higher_rank_expected,needs_review_coarsest_group_only,5N2J,Megascops�,Common name,,9/21/2026,bird,1,Geococcyx_californianus_EP_IH.csv
-unid. Tanager sp.,unid. Tanager sp.,higher_rank_expected,needs_review_coarsest_group_only,H87,Thraupidae,Common name,,9/21/2026,bird,1,Setophaga_striata_EP_IH.csv
-uria sp.,uria sp.,higher_rank_expected,needs_review_coarsest_group_only,855Y,Uria,?,,9/21/2026,,,
-Vireonid sp.,Vireonid sp.,higher_rank_expected,needs_review_coarsest_group_only,626RC,Vireonidae,Short name,,9/21/2026,bird,1,Melanerpes_uropygialis_JZ_EP.csv; Setophaga_townsendi_JZ_EP.csv
-Wading bird sp.,Wading bird sp.,higher_rank_expected,needs_review_coarsest_group_only,V2,Aves,Non-specific,,9/21/2026,bird,1,Dendrocygna_bicolor_EP.csv
-Warbler sp.,Warbler sp.,higher_rank_expected,needs_review_coarsest_group_only,3RL,Passeriformes,Not specific (old world),,9/21/2026,bird,1,Chrysococcyx_cupreus_GD_EP.csv
-Waterbird sp.,Waterbird sp.,higher_rank_expected,needs_review_coarsest_group_only,V2,Aves,Non-specific,,9/21/2026,bird,1,athene_cunicularia.csv
-Waterfowl sp.,Waterfowl sp.,higher_rank_expected,needs_review_coarsest_group_only,PQ,Anseriformes,Common name,,9/21/2026,bird,1,Antigone_canadensis_EP_IH.csv; aquila_chrysaetos.csv; Fulica_americana_EP_IH.csv; Gavia_immer_EP_IH.csv; Phasianus_colchicus.csv
-Woodpecker sp.,Woodpecker sp.,higher_rank_expected,needs_review_coarsest_group_only,625L8,Picidae,Common name,,9/21/2026,bird,1,baeolophus_atricristatus.csv; baeolophus_ridgwayi.csv; Cardinalis_sinuatus_EP_IH.csv; certhia_americana.csv; Chondestes_grammacus_EP_IH.csv; Cinclus_mexicanus_JZ_EP.csv; Contopus_pertinax_EP_IH.csv; Myiarchus_tuberculifer_EP_IH.csv; Myiodynastes_luteiventris_EP_IH.csv; Pitangus_sulphuratus_EP_IH.csv; Poecile_cinctus_EP_CR.csv; Quiscalus_quiscula_JZ_EP.csv; sialia_currucoides.csv; sialia_sialis.csv; sitta_carolinensis.csv; sitta_pusilla.csv; sitta_pygmaea.csv; sturnus_vulgaris.csv; surnia_ulula.csv; Troglodytes_hiemalis_EP_IH.csv; Troglodytes_pacificus_EP_IH.csv; tyto_alba.csv
-Wood-warbler sp.,Wood-warbler sp.,higher_rank_expected,needs_review_coarsest_group_only,626BR,Parulidae,Common name,,9/21/2026,bird,1,mniotilta_varia.csv
-Wren sp.,Wren sp.,higher_rank_expected,needs_review_coarsest_group_only,626S2,Troglodytidae,Common name,,9/21/2026,bird,1,Rallus_limicola_EP_IH.csv
-Acanthoscelides derifieldi,Acanthoscelides derifieldi,full_name,needs_review_rank_mismatch,,,,,12/9/2026,invertebrate,1,Desmanthus_obtusus_MRS - entry.csv
-Acari,Acari,higher_rank_expected,needs_manual_id,,,,,12/9/2026,invertebrate,1,Marmosa_zeledoni_JNS.csv
-Acarina trombiculidae,Acarina trombiculidae,full_name,needs_review_rank_mismatch,,,,,12/9/2026,invertebrate,1,Peromyscus_nicaraguae_LHP.csv
-Aenicteques chapmani,Aenicteques chapmani,full_name,needs_manual_id,,,,,12/9/2026,invertebrate,1,Badister_notatus_TN.csv
-African eleusine indica (l.) gaertn.,African eleusine indica (l.) gaertn.,full_name,needs_review_rank_mismatch,,,,,12/9/2026,plant,1,Reithrodontomys_rodriguezi_LHP.csv
-Ageratum conyzoides l.,Ageratum conyzoides l.,full_name,needs_review_rank_mismatch,,,,,12/9/2026,plant,1,Reithrodontomys_rodriguezi_LHP.csv
-Amblyomma göldii,Amblyomma göldii,full_name,needs_review_rank_mismatch,,,,,12/9/2026,invertebrate,1,Tamandua _mexicana_JMS.csv
-Amblyomma geagy,Amblyomma geagy,full_name,needs_review_rank_mismatch,,,,,12/9/2026,invertebrate,1,Tamandua _mexicana_JMS.csv
-Amphibia sp.,Amphibia sp.,higher_rank_expected,needs_review_coarsest_group_only,,,,,12/9/2026,amphibian,1,Tamandua _mexicana_JMS.csv
-Anaplasma brasiliensis,Anaplasma brasiliensis,full_name,needs_review_rank_mismatch,,,,,12/9/2026,bacteria,1,Tamandua _mexicana_JMS.csv
-Androlaelaps circularis,Androlaelaps circularis,full_name,needs_review_rank_mismatch,,,,,12/9/2026,invertebrate,1,Peromyscus_nicaraguae_LHP.csv
-Antennophorus foreli,Antennophorus foreli,full_name,needs_review_rank_mismatch,,,,,12/9/2026,invertebrate,1,Badister_notatus_TN.csv
-Antennophorus grandis,Antennophorus grandis,full_name,needs_review_rank_mismatch,,,,,12/9/2026,invertebrate,1,Badister_notatus_TN.csv
-Antennophorus uhlmanni,Antennophorus uhlmanni,full_name,needs_review_rank_mismatch,,,,,12/9/2026,invertebrate,1,Badister_notatus_TN.csv
-Asclepias curassavica l,Asclepias curassavica l,full_name,needs_review_rank_mismatch,,,,,12/9/2026,plant,1,Reithrodontomys_rodriguezi_LHP.csv
-Aspidodera lacombeae,Aspidodera lacombeae,full_name,needs_review_rank_mismatch,,,,,12/9/2026,invertebrate,1,Tamandua _mexicana_JMS.csv
-Aves sp.,Aves sp.,higher_rank_expected,needs_review_coarsest_group_only,V2,Aves,Correct,,12/9/2026,bird,1,Euphonia_minuta_VS.csv; Tamandua _mexicana_JMS.csv
-Aviccenia sp.,Aviccenia sp.,higher_rank_expected,needs_review_coarsest_group_only,,,,,12/9/2026,plant,1,Tamandua _mexicana_JMS.csv
-Bacteria sp.,Bacteria sp.,higher_rank_expected,needs_manual_id,,,,,12/9/2026,bacteria,1,Lampetra_Aepyptera_JAH.csv
-Blarinobia simplex,Blarinobia simplex,full_name,needs_review_rank_mismatch,,,,,12/9/2026,invertebrate,1,Blarina_carolinensis_TN.csv
-Boas taurus,Boas taurus,full_name,needs_review_rank_mismatch,,,,,12/9/2026,mammal,1,Tamandua _mexicana_JMS.csv
-Bradypostrongylus panamensis,Bradypostrongylus panamensis,full_name,needs_review_rank_mismatch,,,,,12/9/2026,invertebrate,1,Tamandua _mexicana_JMS.csv
-Branta leucopsis x anser indicus,Branta leucopsis x anser indicus,full_name,needs_review_rank_mismatch,VQTKQ,Anser indicus x Branta leucopsis,?,,12/9/2026,bird,1,Branta_leucopsis_GD_EP.csv
-Caenostrongylus splendidus,Caenostrongylus splendidus,full_name,needs_review_rank_mismatch,,,,,12/9/2026,invertebrate,1,Tamandua _mexicana_JMS.csv
-Candidatus rickettsia amblyommii,Candidatus rickettsia amblyommii,full_name,needs_review_rank_mismatch,,,,,12/9/2026,bacteria,1,Tamandua _mexicana_JMS.csv
-Candidatus rickettsia colombianensi,Candidatus rickettsia colombianensi,full_name,needs_review_rank_mismatch,,,,,12/9/2026,bacteria,1,Tamandua _mexicana_JMS.csv
-Candidatus rickettsia lanei,Candidatus rickettsia lanei,full_name,needs_review_rank_mismatch,,,,,12/9/2026,bacteria,1,Tamandua _mexicana_JMS.csv
-Candidatus rickettsia tarasevichiae,Candidatus rickettsia tarasevichiae,full_name,needs_review_rank_mismatch,,,,,12/9/2026,bacteria,1,Tamandua _mexicana_JMS.csv
-Caponotus sp.,Caponotus sp.,higher_rank_expected,needs_manual_id,,,,,12/9/2026,invertebrate,1,Tamandua _mexicana_JMS.csv
-Ceboidea sp.,Ceboidea sp.,higher_rank_expected,needs_review_coarsest_group_only,,,,,12/9/2026,mammal,1,Tamandua _mexicana_JMS.csv
-Centrarchid,Centrarchid,higher_rank_expected,needs_manual_id,,,,,12/9/2026,fish,1,Pteronotropis_hypselopterus_SEH.csv
-Ceratina sp.,Ceratina sp.,higher_rank_expected,needs_manual_id,,,,,12/9/2026,invertebrate,1,Reithrodontomys_rodriguezi_LHP.csv
-Chaenius latticolis,Chaenius latticolis,full_name,needs_manual_id,,,,,12/9/2026,invertebrate,1,Amblygnathus_mexicanus_CR.csv
-Chlorella sp,Chlorella sp,higher_rank_expected,needs_manual_id,,,,,12/9/2026,algae,1,Lampetra_Aepyptera_JAH.csv
-Chrysomellidae sp.,Chrysomellidae sp.,higher_rank_expected,needs_manual_id,,,,,12/9/2026,invertebrate,1,Desmanthus_obtusus_MRS - entry.csv
-Chrysopsis pilosa,Chrysopsis pilosa,full_name,needs_review_rank_mismatch,,,,,12/9/2026,plant,1,Collinsonia_tuberosa_MRS - entry.csv
-Coccinellid sp.,Coccinellid sp.,higher_rank_expected,needs_manual_id,,,,,12/9/2026,invertebrate,1,Amblygnathus_mexicanus_CR.csv
-Coleopterans,Coleopterans,higher_rank_expected,needs_manual_id,,,,,12/9/2026,invertebrate,1,Peromyscus_nicaraguae_LHP.csv
-Cosmos bipinnatus cav.,Cosmos bipinnatus cav.,full_name,needs_review_rank_mismatch,,,,,12/9/2026,plant,1,Reithrodontomys_rodriguezi_LHP.csv
-Cosmos sulphureus cav.,Cosmos sulphureus cav.,full_name,needs_review_rank_mismatch,,,,,12/9/2026,plant,1,Reithrodontomys_rodriguezi_LHP.csv
-Coxiella sp.,Coxiella sp.,higher_rank_expected,needs_manual_id,,,,,12/9/2026,bacteria,1,Tamandua _mexicana_JMS.csv
-Cryptometasternum queenslandense,Cryptometasternum queenslandense,full_name,needs_review_rank_mismatch,,,,,12/9/2026,invertebrate,1,Badister_notatus_TN.csv
-Curculuonidae sp.,Curculuonidae sp.,higher_rank_expected,needs_manual_id,,,,,12/9/2026,invertebrate,1,Didiplis_diandra_MRS - entry.csv
-Cyprinid,Cyprinid,higher_rank_expected,needs_manual_id,,,,,12/9/2026,fish,1,Pteronotropis_hypselopterus_SEH.csv
-Dasyprocta paraguayensis,Dasyprocta paraguayensis,full_name,needs_review_rank_mismatch,,,,,12/9/2026,mammal,1,Sylvilagus_gabbi_JNS.csv
-Degeneria sp.,Degeneria sp.,higher_rank_expected,needs_manual_id,,,,,12/9/2026,invertebrate,2,Magnolia_pyramidata_JMS.csv
-Diatoma sp,Diatoma sp,higher_rank_expected,needs_manual_id,,,,,12/9/2026,algae,1,Lampetra_Aepyptera_JAH.csv
-Diptera,Diptera,higher_rank_expected,needs_manual_id,,,,,12/9/2026,invertebrate,1,Micropterus_henshalli_JAH - entry.csv
-Diptera sp.,Diptera sp.,higher_rank_expected,needs_manual_id,,,,,12/9/2026,invertebrate,1,Amblygnathus_mexicanus_CR.csv; Anisodactylus_merula_MRS - entry.csv; Blarina_carolinensis_TN.csv
-Echinonyssus blarinae,Echinonyssus blarinae,full_name,needs_review_rank_mismatch,,,,,12/9/2026,invertebrate,1,Blarina_carolinensis_TN.csv
-Eimeria corticulata,Eimeria corticulata,full_name,needs_review_rank_mismatch,,,,,12/9/2026,protist,1,Tamandua _mexicana_JMS.csv
-Eimeria marajoensis,Eimeria marajoensis,full_name,needs_review_rank_mismatch,,,,,12/9/2026,protist,1,Tamandua _mexicana_JMS.csv
-Eimeria tamanduae,Eimeria tamanduae,full_name,needs_review_rank_mismatch,,,,,12/9/2026,protist,1,Tamandua _mexicana_JMS.csv
-Ephemoptera,Ephemoptera,higher_rank_expected,needs_manual_id,,,,,12/9/2026,invertebrate,1,Micropterus_henshalli_JAH - entry.csv
-Eunotia sp a,Eunotia sp a,full_name,needs_review_rank_mismatch,,,,,12/9/2026,algae,1,Lampetra_Aepyptera_JAH.csv
-Eunotia sp b,Eunotia sp b,full_name,needs_review_rank_mismatch,,,,,12/9/2026,algae,1,Lampetra_Aepyptera_JAH.csv
-Euzercon balzani,Euzercon balzani,full_name,needs_review_rank_mismatch,,,,,12/9/2026,invertebrate,1,Badister_notatus_TN.csv
-Euzercon brachys,Euzercon brachys,full_name,needs_review_rank_mismatch,,,,,12/9/2026,invertebrate,1,Badister_notatus_TN.csv
-Euzercon dolichos,Euzercon dolichos,full_name,needs_review_rank_mismatch,,,,,12/9/2026,invertebrate,1,Badister_notatus_TN.csv
-Euzercon latus,Euzercon latus,full_name,needs_review_rank_mismatch,,,,,12/9/2026,invertebrate,1,Badister_notatus_TN.csv
-Filicapitis longicollis,Filicapitis longicollis,full_name,needs_review_rank_mismatch,,,,,12/9/2026,invertebrate,1,Tamandua _mexicana_JMS.csv
-Fontesia fontesi,Fontesia fontesi,full_name,needs_review_rank_mismatch,,,,,12/9/2026,invertebrate,1,Tamandua _mexicana_JMS.csv
-Fontesia secunda,Fontesia secunda,full_name,needs_review_rank_mismatch,,,,,12/9/2026,invertebrate,1,Tamandua _mexicana_JMS.csv
-Frangula alnus mill,Frangula alnus mill,full_name,needs_review_rank_mismatch,,,,,12/9/2026,plant,1,Collinsonia_tuberosa_MRS - entry.csv
-Frankia sp.,Frankia sp.,higher_rank_expected,needs_manual_id,,,,,12/9/2026,bacteria,1,Magnolia_pyramidata_JMS.csv
-G. laruei,G. laruei,full_name,needs_manual_id,,,,,12/9/2026,invertebrate,1,Moxostoma_carinatum_JAH - entry.csv
-Galerucella birmanica,Galerucella birmanica,full_name,needs_review_rank_mismatch,,,,,12/9/2026,invertebrate,1,Didiplis_diandra_MRS - entry.csv
-Geocordis punctis,Geocordis punctis,full_name,needs_manual_id,,,,,12/9/2026,invertebrate,1,Amblygnathus_mexicanus_CR.csv
-Geocoris punctipes,Geocoris punctipes,full_name,needs_review_rank_mismatch,,,,,12/9/2026,plant,1,Amblygnathus_mexicanus_CR.csv
-Graphidiops costalimai,Graphidiops costalimai,full_name,needs_review_rank_mismatch,,,,,12/9/2026,invertebrate,1,Tamandua _mexicana_JMS.csv
-Graphidiops inqequalis,Graphidiops inqequalis,full_name,needs_review_rank_mismatch,,,,,12/9/2026,invertebrate,1,Tamandua _mexicana_JMS.csv
-Graphidiops major,Graphidiops major,full_name,needs_review_rank_mismatch,,,,,12/9/2026,invertebrate,1,Tamandua _mexicana_JMS.csv
-Graphidiops ruschii,Graphidiops ruschii,full_name,needs_review_rank_mismatch,,,,,12/9/2026,invertebrate,1,Tamandua _mexicana_JMS.csv
-Haemaphysalis leporispalus,Haemaphysalis leporispalus,full_name,needs_review_rank_mismatch,,,,,12/9/2026,invertebrate,1,Sylvilagus_gabbi_JNS.csv
-Hansen's disease,Hansen's disease,full_name,needs_review_rank_mismatch,,,,,12/9/2026,mammal,1,Tamandua _mexicana_JMS.csv
-Hirstionyssus alvarezi,Hirstionyssus alvarezi,full_name,needs_review_rank_mismatch,,,,,12/9/2026,invertebrate,1,Peromyscus_nicaraguae_LHP.csv
-Isoptera sp.,Isoptera sp.,higher_rank_expected,needs_manual_id,,,,,12/9/2026,invertebrate,1,Blarina_carolinensis_TN.csv; Tamandua _mexicana_JMS.csv
-Ixodoidea sp.,Ixodoidea sp.,higher_rank_expected,needs_manual_id,,,,,12/9/2026,invertebrate,1,Tamandua _mexicana_JMS.csv
-Junonia coenia nigrosuffusa,Junonia coenia nigrosuffusa,full_name,needs_review_rank_mismatch,,,,,12/9/2026,invertebrate,1,Collinsonia_tuberosa_MRS - entry.csv
-L. macrochirus,L. macrochirus,full_name,needs_manual_id,,,,,12/9/2026,fish,1,Pteronotropis_hypselopterus_SEH.csv
-Lactobacilli sp.,Lactobacilli sp.,higher_rank_expected,needs_manual_id,,,,,12/9/2026,bacteria,1,Tamandua _mexicana_JMS.csv
-Lantana urticifolia mill.,Lantana urticifolia mill.,full_name,needs_review_rank_mismatch,,,,,12/9/2026,plant,1,Reithrodontomys_rodriguezi_LHP.csv
-Leishmania amazonensis,Leishmania amazonensis,full_name,needs_review_rank_mismatch,,,,,12/9/2026,protist,1,Tamandua _mexicana_JMS.csv
-Leishmania amazonesis,Leishmania amazonesis,full_name,needs_review_rank_mismatch,,,,,12/9/2026,protist,1,Tamandua _mexicana_JMS.csv
-Leishmania brazilensis panamensis,Leishmania brazilensis panamensis,full_name,needs_review_rank_mismatch,,,,,12/9/2026,protist,1,Tamandua _mexicana_JMS.csv
-Leishmania braziliensis,Leishmania braziliensis,full_name,needs_review_rank_mismatch,,,,,12/9/2026,protist,1,Tamandua _mexicana_JMS.csv
-Leishmania braziliensis guyanensis,Leishmania braziliensis guyanensis,full_name,needs_review_rank_mismatch,,,,,12/9/2026,protist,1,Tamandua _mexicana_JMS.csv
-Leishmania braziliensis panamensis,Leishmania braziliensis panamensis,full_name,needs_review_rank_mismatch,,,,,12/9/2026,protist,1,Tamandua _mexicana_JMS.csv
-Leishmania colombiensis,Leishmania colombiensis,full_name,needs_review_rank_mismatch,,,,,12/9/2026,protist,1,Tamandua _mexicana_JMS.csv
-Leishmania equatoriensis,Leishmania equatoriensis,full_name,needs_review_rank_mismatch,,,,,12/9/2026,protist,1,Tamandua _mexicana_JMS.csv
-Leishmania herreri,Leishmania herreri,full_name,needs_review_rank_mismatch,,,,,12/9/2026,protist,1,Tamandua _mexicana_JMS.csv
-Leishmania infantum,Leishmania infantum,full_name,needs_review_rank_mismatch,,,,,12/9/2026,protist,1,Tamandua _mexicana_JMS.csv
-Leishmania mexicana,Leishmania mexicana,full_name,needs_review_rank_mismatch,,,,,12/9/2026,protist,1,Tamandua _mexicana_JMS.csv
-Leishmania shawi,Leishmania shawi,full_name,needs_review_rank_mismatch,,,,,12/9/2026,protist,1,Tamandua _mexicana_JMS.csv
-Leptospira sp.,Leptospira sp.,higher_rank_expected,needs_manual_id,,,,,12/9/2026,bacteria,1,Tamandua _mexicana_JMS.csv
-Lutzomyia trapidoi,Lutzomyia trapidoi,full_name,needs_review_rank_mismatch,,,,,12/9/2026,invertebrate,1,Tamandua _mexicana_JMS.csv
-Lythrum salicaria l.,Lythrum salicaria l.,full_name,needs_review_rank_mismatch,,,,,12/9/2026,plant,1,Didiplis_diandra_MRS - entry.csv
-M. salmoides,M. salmoides,full_name,needs_manual_id,,,,,12/9/2026,fish,1,Pteronotropis_hypselopterus_SEH.csv
-Magnolia macrophylla var. macrophylla,Magnolia macrophylla var. macrophylla,full_name,needs_review_rank_mismatch,,,,,12/9/2026,plant,1,Magnolia_pyramidata_JMS.csv
-Mammalia sp.,Mammalia sp.,higher_rank_expected,needs_review_coarsest_group_only,,,,,12/9/2026,mammal,1,Tamandua _mexicana_JMS.csv
-Micropterus sp. cf. punctulatus,Micropterus sp. cf. punctulatus,excluded,excluded_manual_review,,,,,12/9/2026,fish,1,Pteronotropis_hypselopterus_SEH.csv
-Midichloria sp.,Midichloria sp.,higher_rank_expected,needs_manual_id,,,,,12/9/2026,bacteria,1,Tamandua _mexicana_JMS.csv
-Myio chanes sp.,Myio chanes sp.,higher_rank_expected,needs_review_coarsest_group_only,3TJF,Contopus,Old name,,12/9/2026,bird,1,Sylvilagus_gabbi_JNS.csv
-Myiochanes cinereus,Myiochanes cinereus,full_name,needs_review_rank_mismatch,XVRY,Contopus cinereus,Old name,,12/9/2026,bird,1,Sylvilagus_gabbi_JNS.csv
-Mymecophaga sp.,Mymecophaga sp.,higher_rank_expected,needs_review_coarsest_group_only,,,,,12/9/2026,mammal,1,Tamandua _mexicana_JMS.csv
-Myristica sp.,Myristica sp.,higher_rank_expected,needs_manual_id,,,,,12/9/2026,invertebrate,1,Magnolia_pyramidata_JMS.csv
-Myrrnecohius fasciatus,Myrrnecohius fasciatus,full_name,needs_review_rank_mismatch,,,,,12/9/2026,mammal,1,Tamandua _mexicana_JMS.csv
-Nabidae sp.,Nabidae sp.,higher_rank_expected,needs_review_coarsest_group_only,,,,,12/9/2026,plant,2,Amblygnathus_mexicanus_CR.csv
-Nasuina sp.,Nasuina sp.,higher_rank_expected,needs_review_coarsest_group_only,,,,,12/9/2026,mammal,1,Tamandua _mexicana_JMS.csv
-Navicula sp,Navicula sp,higher_rank_expected,needs_manual_id,,,,,12/9/2026,algae,1,Lampetra_Aepyptera_JAH.csv
-Nitzschia sp,Nitzschia sp,higher_rank_expected,needs_manual_id,,,,,12/9/2026,algae,1,Lampetra_Aepyptera_JAH.csv
-Ocrycteropus afer,Ocrycteropus afer,full_name,needs_review_rank_mismatch,,,,,12/9/2026,mammal,1,Tamandua _mexicana_JMS.csv
-Opillones sp.,Opillones sp.,higher_rank_expected,needs_manual_id,,,,,12/9/2026,invertebrate,1,Amblygnathus_mexicanus_CR.csv
-Orobanche ramosa,Orobanche ramosa,full_name,needs_review_rank_mismatch,,,,,12/9/2026,plant,1,Magnolia_pyramidata_JMS.csv
-Otorhynchus sulcatus,Otorhynchus sulcatus,full_name,needs_manual_id,,,,,12/9/2026,invertebrate,1,Magnolia_pyramidata_JMS.csv
-Panicum trichoides sw.,Panicum trichoides sw.,full_name,needs_review_rank_mismatch,,,,,12/9/2026,plant,1,Reithrodontomys_rodriguezi_LHP.csv
-Papilonoidea,Papilonoidea,higher_rank_expected,needs_manual_id,,,,,12/9/2026,invertebrate,1,Collinsonia_tuberosa_MRS - entry.csv
-Passalus interstitialis,Passalus interstitialis,full_name,needs_review_rank_mismatch,,,,,12/9/2026,invertebrate,1,Badister_notatus_TN.csv
-Passeroidea sp.,Passeroidea sp.,higher_rank_expected,needs_review_coarsest_group_only,3RL,Passeriformes,Superfamily aggregated to order,,12/9/2026,bird,1,Collinsonia_tuberosa_MRS - entry.csv
-Pediococci pentosaceus,Pediococci pentosaceus,full_name,needs_manual_id,,,,,12/9/2026,bacteria,1,Tamandua _mexicana_JMS.csv
-Pediococci sp.,Pediococci sp.,higher_rank_expected,needs_manual_id,,,,,12/9/2026,bacteria,1,Tamandua _mexicana_JMS.csv
-Peolcites chalcites,Peolcites chalcites,full_name,needs_manual_id,,,,,12/9/2026,invertebrate,1,Amblygnathus_mexicanus_CR.csv
-Pleuronectocelaeno austriaca,Pleuronectocelaeno austriaca,full_name,needs_review_rank_mismatch,,,,,12/9/2026,invertebrate,1,Badister_notatus_TN.csv
-Pleuronectocelaeno japonica,Pleuronectocelaeno japonica,full_name,needs_review_rank_mismatch,,,,,12/9/2026,invertebrate,1,Badister_notatus_TN.csv
-Poelcites sculptus,Poelcites sculptus,full_name,needs_manual_id,,,,,12/9/2026,invertebrate,1,Amblygnathus_mexicanus_CR.csv
-Protomyobia blarinae,Protomyobia blarinae,full_name,needs_review_rank_mismatch,,,,,12/9/2026,invertebrate,1,Blarina_carolinensis_TN.csv
-Protomyobia panamensis,Protomyobia panamensis,full_name,needs_review_rank_mismatch,,,,,12/9/2026,invertebrate,1,Reithrodontomys_garichensis_LHP.csv
-Psoralges libertus,Psoralges libertus,full_name,needs_review_rank_mismatch,,,,,12/9/2026,invertebrate,1,Tamandua _mexicana_JMS.csv
-Pteronotropis sp. cf. hypselopterus,Pteronotropis sp. cf. hypselopterus,excluded,excluded_manual_review,,,,,12/9/2026,fish,1,Pteronotropis_hypselopterus_SEH.csv
-Reptilia sp.,Reptilia sp.,higher_rank_expected,needs_review_coarsest_group_only,,,,,12/9/2026,reptile,1,Tamandua _mexicana_JMS.csv
-Rhinosciurirs laticatiduatus,Rhinosciurirs laticatiduatus,full_name,needs_review_rank_mismatch,,,,,12/9/2026,mammal,1,Tamandua _mexicana_JMS.csv
-Salmonella sp.,Salmonella sp.,higher_rank_expected,needs_manual_id,,,,,12/9/2026,bacteria,1,Tamandua _mexicana_JMS.csv
-Siphonaptera,Siphonaptera,higher_rank_expected,needs_manual_id,,,,,12/9/2026,invertebrate,1,Marmosa_zeledoni_JNS.csv
-Staphylinideae sp.,Staphylinideae sp.,higher_rank_expected,needs_manual_id,,,,,12/9/2026,invertebrate,1,Magnolia_pyramidata_JMS.csv
-"Streptococcaceae sp,.","Streptococcaceae sp,.",full_name,needs_review_rank_mismatch,,,,,12/9/2026,bacteria,1,Tamandua _mexicana_JMS.csv
-Sylvilagus minensis,Sylvilagus minensis,full_name,needs_review_rank_mismatch,,,,,12/9/2026,mammal,1,Sylvilagus_gabbi_JNS.csv
-Tachyglossus uculeatus,Tachyglossus uculeatus,full_name,needs_review_rank_mismatch,,,,,12/9/2026,mammal,1,Tamandua _mexicana_JMS.csv
-Telegonus cellus,Telegonus cellus,full_name,needs_review_rank_mismatch,,,,,12/9/2026,invertebrate,1,Collinsonia_tuberosa_MRS - entry.csv
-Tenebrioniae sp.,Tenebrioniae sp.,higher_rank_expected,needs_manual_id,,,,,12/9/2026,invertebrate,1,Anisodactylus_merula_MRS - entry.csv
-Tenneseelum formicum,Tenneseelum formicum,full_name,needs_manual_id,,,,,12/9/2026,invertebrate,1,Amblygnathus_mexicanus_CR.csv
-Tervitermes bettonianus,Tervitermes bettonianus,full_name,needs_manual_id,,,,,12/9/2026,invertebrate,1,Tamandua _mexicana_JMS.csv
-Trichodiplogynium bipilis,Trichodiplogynium bipilis,full_name,needs_review_rank_mismatch,,,,,12/9/2026,invertebrate,1,Badister_notatus_TN.csv
-Trichodiplogynium carlosi,Trichodiplogynium carlosi,full_name,needs_review_rank_mismatch,,,,,12/9/2026,invertebrate,1,Badister_notatus_TN.csv
-Trichodiplogynium mesoamericanum,Trichodiplogynium mesoamericanum,full_name,needs_review_rank_mismatch,,,,,12/9/2026,invertebrate,1,Badister_notatus_TN.csv
-Trichodiplogynium sadlbergi,Trichodiplogynium sadlbergi,full_name,needs_review_rank_mismatch,,,,,12/9/2026,invertebrate,1,Badister_notatus_TN.csv
-Trichomonas aragaoi,Trichomonas aragaoi,full_name,needs_review_rank_mismatch,,,,,12/9/2026,protist,1,Tamandua _mexicana_JMS.csv
-Tropaeolum moritzianum klotzsch,Tropaeolum moritzianum klotzsch,full_name,needs_review_rank_mismatch,,,,,12/9/2026,plant,1,Reithrodontomys_rodriguezi_LHP.csv
-Trypanosoma legeri,Trypanosoma legeri,full_name,needs_review_rank_mismatch,,,,,12/9/2026,protist,1,Tamandua _mexicana_JMS.csv
-Trypanosoma legery,Trypanosoma legery,full_name,needs_review_rank_mismatch,,,,,12/9/2026,protist,1,Tamandua _mexicana_JMS.csv
-Vireo virescens vividior,Vireo virescens vividior,full_name,needs_review_rank_mismatch,7L6HJ,Vireo olivaceus vividior�,Old name,,12/9/2026,bird,1,Aimophila_rufescens_LB_LM.csv
-Xiphorhynchus iachrymosus,Xiphorhynchus iachrymosus,full_name,needs_review_rank_mismatch,7FX9C,Xiphorhynchus lachrymosus,typo,,12/9/2026,bird,1,Microrhopias_quixensis_AF.csv
-Lespedeza striata,Lespedeza striata,full_name,needs_review_rank_mismatch,,,,,12/14/2026,plant,1,Galactia_volubilis_TN.csv
-Ambrosia elatior,Ambrosia elatior,full_name,needs_review_rank_mismatch,,,,,12/14/2026,plant,1,Galactia_volubilis_TN.csv
-Rubus fruticosus,Rubus fruticosus,full_name,needs_review_rank_mismatch,,,,,12/14/2026,plant,1,Galactia_volubilis_TN.csv
-P. longuemareu,P. longuemareu,full_name,needs_review_rank_mismatch,4FQ2C,Phaethornis longuemareus,,,12/14/2026,bird,1,Glaucis_aeneus_LB.csv
-Camegiea gigantea,Camegiea gigantea,full_name,needs_review_rank_mismatch,,,,,12/14/2026,plant,1,Glaucis_aeneus_LB.csv
-C. raymondii,C. raymondii,full_name,needs_review_rank_mismatch,,,,,12/14/2026,plant,1,Glaucis_aeneus_LB.csv
-Arremon kuehnerii,Arremon kuehnerii,full_name,needs_review_rank_mismatch,67T7V,Arremon brunneinucha,unrecognized,,12/14/2026,bird,1,Henicorhina_leucophrys_SEP_CR.csv
-Trachycineta bicolor,Trachycineta bicolor,full_name,needs_review_rank_mismatch,54CBB,Tachycineta bicolor,typo,,12/14/2026,bird,1,melanerpes_lewis_IH_EP.csv
-Thryothorus pleurostictus acaciarum,Thryothorus pleurostictus acaciarum,full_name,needs_review_rank_mismatch,7L5BS,Thryophilus pleurostictus acaciarum,Old name,,12/14/2026,bird,1,Polioptila_albiloris_SEP_CR.csv
-Micropallas graysoni,Micropallas graysoni,full_name,needs_review_rank_mismatch,5JNY3,Micrathene whitneyi graysoni,Old name,,12/14/2026,bird,1,Troglodytes_sissonii_JNS_CR.csv
-Pipilo carmani,Pipilo carmani,full_name,needs_review_rank_mismatch,5KGFS,Pipilo maculatus socorroensis,Old name,,12/14/2026,bird,1,Troglodytes_sissonii_JNS_CR.csv
-S. sula,S. sula,full_name,needs_review_rank_mismatch,53FBJ,Sula sula,Short name,,12/14/2026,bird,1,Troglodytes_tanneri_OG_CR.csv
-Columbigallina talpacoti rufipennis,Columbigallina talpacoti rufipennis,full_name,needs_review_rank_mismatch,5GKFS,Columbina talpacoti rufipennis,typo,,12/14/2026,bird,1,Caryothraustes_poliogaster_OG.csv
-E. gouldi,E. gouldi,full_name,needs_review_rank_mismatch,3CMPD,Euphonia gouldi,short name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
-E. affinis,E. affinis,full_name,needs_review_rank_mismatch,3CMP2,Euphonia affinis,short name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
-Mimus orpheus,Mimus orpheus,full_name,needs_review_rank_mismatch,5JPYK,Mimus polyglottos orpheus,short name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
-Dendroica auricapilla,Dendroica auricapilla,full_name,needs_review_rank_mismatch,7L3PL,Setophaga petechia eoa,old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
-Vireo caymanensis,Vireo caymanensis,full_name,needs_review_rank_mismatch,5LRYF,Vireo magister caymanensis,Short name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
-Euetheia olivacea,Euetheia olivacea,full_name,needs_review_rank_mismatch,7BYPJ,Tiaris olivaceus,old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
-Centurus caymanensis,Centurus caymanensis,full_name,needs_review_rank_mismatch,5JL9N,Melanerpes superciliaris caymanensis,old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
-Columbigallina passerina insularis,Columbigallina passerina insularis,full_name,needs_review_rank_mismatch,5GKF6,Columbina passerina insularis,typo,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
-Contopus vicinus,Contopus vicinus,full_name,needs_review_rank_mismatch,XVSB,Contopus virens,old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
-Butorides saturatus,Butorides saturatus,full_name,needs_review_rank_mismatch,NZ6M,Butorides virescens,old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
-Centurus santacruzi pauper,Centurus santacruzi pauper,full_name,needs_review_rank_mismatch,7XFJK,Melanerpes santacruzi pauper,old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
-Thryothorus maculipectus umbrinus,Thryothorus maculipectus umbrinus,full_name,needs_review_rank_mismatch,5KCTC,Pheugopedius maculipectus umbrinus,old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
-Rhynchocyclus cinereiceps,Rhynchocyclus cinereiceps,full_name,needs_review_rank_mismatch,57BJZ,Tolmomyias sulphurescens,old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
-Rupornis ruficauda,Rupornis ruficauda,full_name,needs_review_rank_mismatch,4TQN2,Rupornis magnirostris,old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
-Chiromachæris candæi,Chiromachæris candæi,full_name,needs_review_rank_mismatch,3XSTS,Manacus candei�,old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
-Elainea pagana,Elainea pagana,full_name,needs_review_rank_mismatch,38XGJ,Elaenia flavogaster,old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
-Volatinia splendens,Volatinia splendens,full_name,needs_review_rank_mismatch,5LS6V,Volatinia jacarina splendens,old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
-Dendrornis eburneirostris,Dendrornis eburneirostris,full_name,needs_review_rank_mismatch,7L8CJ,Xiphorhynchus flavigaster eburneirostris,old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
-Rhamphcoænus rufiventris,Rhamphcoænus rufiventris,full_name,needs_review_rank_mismatch,7KPQ6,Ramphocaenus melanurus rufiventris�,typo,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
-Ceophlœus scapularis,Ceophlœus scapularis,full_name,needs_review_rank_mismatch,5GZFQ,Dryocopus lineatus scapularis,old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
-Myiozetetes texensis,Myiozetetes texensis,full_name,needs_review_rank_mismatch,CQRV2,Myiozetetes similis texensis,subspecies,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
-Merula grayi,Merula grayi,full_name,needs_review_rank_mismatch,59PLL,Turdus grayi,old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
-Troglodytes furvus intermedius,Troglodytes furvus intermedius,full_name,needs_review_rank_mismatch,5LMNL,Troglodytes aedon intermedius,old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
-Cyphorhinus lawrencii,Cyphorhinus lawrencii,full_name,needs_review_rank_mismatch,5GS9Z,Cyphorhinus phaeocephalus lawrencii,subspecies,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
-Thanmophilus nævius,Thanmophilus nævius,full_name,needs_review_rank_mismatch,563GS,Thamnophilus ambiguus,old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
-Dendroica decora,Dendroica decora,full_name,needs_review_rank_mismatch,5L65L,Setophaga graciae decora,old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
-Contopus brachytarsus,Contopus brachytarsus,full_name,needs_review_rank_mismatch,CQ8JS,Contopus bogotensis brachytarsus,subspecies,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
-Phœnicothraupis salvini,Phœnicothraupis salvini,full_name,needs_review_rank_mismatch,VCDPX,Driophlox fuscicauda salvini,old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
-Guiraca concreta,Guiraca concreta,full_name,needs_review_rank_mismatch,5GQY8,Cyanoloxia cyanoides concreta,old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
-Ramphastos tocard,Ramphastos tocard,full_name,needs_review_rank_mismatch,4RCDW,Ramphastos ambiguus,French name?,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
-Glyphorhynchus cuneatus,Glyphorhynchus cuneatus,full_name,needs_review_rank_mismatch,5HHJ2,Glyphorynchus spirurus cuneatus,Subspecies,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
-Chrysuronia eliciae,Chrysuronia eliciae,full_name,needs_review_rank_mismatch,8KQHG,Chlorestes eliciae,Old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
-Phaethornis adolphi,Phaethornis adolphi,full_name,needs_review_rank_mismatch,4FQ2L,Phaethornis striigularis,Old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
-Dendrocincla olivacea,Dendrocincla olivacea,full_name,needs_review_rank_mismatch,34PM5,Dendrocincla fuliginosa�,old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
-Caica hæmatotis,Caica hæmatotis,full_name,needs_review_rank_mismatch,C3R7J,Pyrilia haematotis,old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
-Melospiza mexicana,Melospiza mexicana,full_name,needs_review_rank_mismatch,5JMNY,Melospiza melodia mexicana,subspecies,,12/14/2026,bird,1,Geothlypis_speciosa_LB.csv
-Melospiza rivularis,Melospiza rivularis,full_name,needs_review_rank_mismatch,5JMP5,Melospiza melodia rivularis,subspecies,,12/14/2026,bird,1,Geothlypis_speciosa_LB.csv
-G. speciosa,G. speciosa,full_name,needs_review_rank_mismatch,3FT5G,Geothlypis speciosa,Short name,,12/14/2026,bird,1,Geothlypis_speciosa_LB.csv
-G. trichas,G. trichas,full_name,needs_review_rank_mismatch,3FT5J,Geothlypis trichas,Short name,,12/14/2026,bird,1,Geothlypis_speciosa_LB.csv
-G. poliocephala,G. poliocephala,full_name,needs_review_rank_mismatch,3FT5D,Geothlypis poliocephala,Short name,,12/14/2026,bird,1,Geothlypis_speciosa_LB.csv
-E. alba,E. alba,full_name,needs_review_rank_mismatch,GCHR,Ardea alba,Short name,,12/14/2026,bird,1,Geothlypis_speciosa_LB.csv
-Charadrius vociferans,Charadrius vociferans,full_name,needs_review_rank_mismatch,TMXQ,Charadrius vociferus,Typo,,12/14/2026,bird,1,Geothlypis_speciosa_LB.csv
-Z. macroura,Z. macroura,full_name,needs_review_rank_mismatch,5D2BZ,Zenaida macroura,Short name,,12/14/2026,bird,1,Geothlypis_speciosa_LB.csv
-Gaucidium palmarum,Gaucidium palmarum,full_name,needs_review_rank_mismatch,3G648,Glaucidium palmarum,typo,,12/14/2026,bird,1,Glaucidium_palmarum_AJ.csv
-Polyborus cheriway,Polyborus cheriway,full_name,needs_review_rank_mismatch,9F2RJ,Caracara plancus cheriway,old name,,12/14/2026,bird,1,Peucaea_sumichrasti_LB.csv
-Iridoprocne albinea,Iridoprocne albinea,full_name,needs_review_rank_mismatch,54CB9,Tachycineta albilinea,old name,,12/14/2026,bird,1,Peucaea_sumichrasti_LB.csv
-Psaltriparus melanotis,Psaltriparus melanotis,full_name,needs_review_rank_mismatch,5KPR6,Psaltriparus minimus melanotis,subspecies,,12/14/2026,bird,1,Peucaea_sumichrasti_LB.csv
-Tripsurus pucherani,Tripsurus pucherani,full_name,needs_review_rank_mismatch,3Z72N,Melanerpes pucherani,old name,,12/14/2026,bird,1,Peucaea_sumichrasti_LB.csv
-Myrmecocich lasemirufa,Myrmecocich lasemirufa,full_name,needs_review_rank_mismatch,44B87,Monticola semirufus,old name,,12/14/2026,bird,1,Spinus_notatus_SEP.csv
-Melanoptila glabrirostris cozumelae,Melanoptila glabrirostris cozumelae,full_name,needs_review_rank_mismatch,3ZB35,Melanoptila glabrirostris,no subspecies,,12/14/2026,bird,1,Vireo_Bairdi_MA.csv
-Charadriiform sp.,Charadriiform sp.,higher_rank_expected,needs_review_coarsest_group_only,X3,Charadriiformes,,,12/14/2026,bird,1,Junco_hyemalis_EP_IH.csv
-Contingidae sp.,Contingidae sp.,higher_rank_expected,needs_review_coarsest_group_only,8MB,Cotingidae�,,,12/14/2026,bird,1,Setophaga_pitiayumi_EP_IH.csv
-Colaptes cafer mexicanoides,Colaptes cafer mexicanoides,full_name,needs_review_rank_mismatch,5GJTL,Colaptes auratus mexicanoides,old name,,12/14/2026,bird,1,Spinus_atriceps_SEP_LM.csv
-Thryophilus rutilus,Thryophilus rutilus,full_name,needs_review_rank_mismatch,4G3KL,Pheugopedius rutilus,old name,,12/14/2026,bird,1,Thryophilus_rufalbus_VS_CR.csv
-Columbigallina passerina socorroensis,Columbigallina passerina socorroensis,full_name,needs_review_rank_mismatch,5GKFH,Columbina passerina socorroensis,old name,,12/14/2026,bird,1,Troglodytes_sissonii_JNS_CR.csv
-Crane sp.,Crane sp.,higher_rank_expected,needs_review_coarsest_group_only,625DG,Gruidae,,,12/14/2026,bird,1,Xema_sabini_EP_IH.csv
-Golden-chested tanager,Golden-chested tanager,full_name,needs_review_rank_mismatch,KKD9,Bangsia rothschildi,common name,,12/14/2026,bird,1,Amaurolimnas_concolor_AJ.csv
-Thraupis cana diaconus,Thraupis cana diaconus,full_name,needs_review_rank_mismatch,5LJ73,Thraupis episcopus cana,old name,,12/14/2026,bird,1,Arremonops_chloronotus_VS.csv
-Caprimulgus vociferus,Caprimulgus vociferus,full_name,needs_review_rank_mismatch,F4NC,Antrostomus vociferus,old name,,12/14/2026,bird,1,Atticora_pileata_ECP.csv
-Automolus rubiginosus,Automolus rubiginosus,full_name,needs_review_rank_mismatch,DD9DW,Clibanornis rubiginosus,old name,,12/14/2026,bird,1,Atticora_pileata_ECP.csv
-Peristera cinerea,Peristera cinerea,full_name,needs_review_rank_mismatch,VR79,Claravis pretiosa,old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
-Columbigallina rufipennis,Columbigallina rufipennis,full_name,needs_review_rank_mismatch,5GKFS,Columbina talpacoti rufipennis,subspecies,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
-Engyptila vinaceiventris,Engyptila vinaceiventris,full_name,needs_review_rank_mismatch,5JBMF,Leptotila cassinii cerviniventris,subspecies,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
-Picolaptes compressus,Picolaptes compressus,full_name,needs_review_rank_mismatch,7K8PN,Lepidocolaptes souleyetii compressus,old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
-Tigrisoma excellens,Tigrisoma excellens,full_name,needs_review_rank_mismatch,56W68,Tigrisoma mexicanum,old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
-Leucopternis gheisbrechti,Leucopternis gheisbrechti,full_name,needs_review_rank_mismatch,CVMRS,Pseudastur albicollis ghiesbreghti,subspecies,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
-Prionirhynchus carinatus,Prionirhynchus carinatus,full_name,needs_review_rank_mismatch,6F2YM,Electron carinatum,old name,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
-Galbula melanogenia,Galbula melanogenia,full_name,needs_review_rank_mismatch,7K59T,Galbula ruficauda melanogenia,subspecies,,12/14/2026,bird,1,Euphonia_gouldi_OG.csv
-A. oratrix,A. oratrix,full_name,needs_review_rank_mismatch,CKF3,Amazona oratrix,Short name,,12/14/2026,bird,1,Eupsittula_canicularis_AJ.csv
-Agelaius gubernator,Agelaius gubernator,full_name,needs_review_rank_mismatch,5FFYF,Agelaius phoeniceus gubernator,subspecies,,12/14/2026,bird,1,Geothlypis_speciosa_LB.csv
-G. beldingi,G. beldingi,full_name,needs_review_rank_mismatch,3FT57,Geothlypis beldingi,Short name,,12/14/2026,bird,1,Geothlypis_speciosa_LB.csv
-Camplyioterus hemileucurcus,Camplyioterus hemileucurcus,full_name,needs_review_rank_mismatch,QHJR,Campylopterus hemileucurus,typo,,12/14/2026,bird,1,Lophornis_brachylophus_MA.csv
-C. boucardi,C. boucardi,full_name,needs_review_rank_mismatch,323MF,Crypturellus boucardi,Short name,,12/14/2026,bird,1,Penelopina_nigra_AJ.csv
-Pangara rufigula,Pangara rufigula,full_name,needs_review_rank_mismatch,9G835,Ixothraupis rufigula,typo,,12/14/2026,bird,1,Piranga_leucoptera_JNS.csv
-P. rufiventris,P. rufiventris,full_name,needs_review_rank_mismatch,C4DN7,Poicephalus rufiventris,Short name,,12/14/2026,bird,1,Spinus_notatus_SEP.csv
-Saxicola albofasciatus,Saxicola albofasciatus,full_name,needs_review_rank_mismatch,5L2FT,Saxicola torquatus albofasciatus,subspecies,,12/14/2026,bird,1,Spinus_notatus_SEP.csv
+"raw_name","clean_name","name_category","match_status","manual_gbif_usageKey","manual_gbif_canonicalName","notes","Original.sheet","date_added","taxa_group","n_distinct_groups","source_files"
+"A. americana","A. americana","full_name","needs_review_rank_mismatch","VJFB9","Mareca americana","Abbreviation","Amaurospiza_concolor_VS.csv","9/17/2026","bird","1","Amaurospiza_concolor_VS.csv"
+"A. discors","A. discors","full_name","needs_review_rank_mismatch","9HKHF","Spatula discors","Abbreviation","Amaurospiza_concolor_VS.csv","9/17/2026","bird","1","Amaurospiza_concolor_VS.csv"
+"A. oratrix","A. oratrix","full_name","needs_review_rank_mismatch","CKF3","Amazona oratrix","Abbreviation","Eupsittula_canicularis_AJ.csv","9/17/2026","","",""
+"A. rubripes","A. rubripes","full_name","needs_review_rank_mismatch","DGPC","Anas rubripes","Abbreviation","Geothlypis_speciosa_LB.csv","9/17/2026","bird","1","Geothlypis_speciosa_LB.csv"
+"A. superciliosa","A. superciliosa","full_name","needs_review_rank_mismatch","DGPM","Anas superciliosa","Abbreviation","Geothlypis_speciosa_LB.csv","9/17/2026","bird","1","Geothlypis_speciosa_LB.csv"
+"A. wyvilliana","A. wyvilliana","full_name","needs_review_rank_mismatch","DGPR","Anas wyvilliana","Abbreviation","Geothlypis_speciosa_LB.csv","9/17/2026","bird","1","Geothlypis_speciosa_LB.csv"
+"Accipiter chionogaster chionogaster","Accipiter chionogaster chionogaster","full_name","needs_review_rank_mismatch","64G77","Accipiter chionogaster","Trinomial","Cassiculus_melanicterus_SEP.csv","9/17/2026","bird","1","Cassiculus_melanicterus_SEP.csv"
+"Accipiter getilis","Accipiter getilis","full_name","needs_review_rank_mismatch","CVW3C","Astur gentilis","Old name","dryocopus_pileatus.csv","9/17/2026","","",""
+"Acridotheres cristellatus","Acridotheres cristellatus","full_name","needs_review_rank_mismatch","9KHM","Acridotheres cristatellus","Typo","Acridotheres_tristis_AH_EP.csv","9/17/2026","bird","1","Acridotheres_tristis_AH_EP.csv"
+"Agelaius phoeniceus utahensis","Agelaius phoeniceus utahensis","full_name","needs_review_rank_mismatch","5FFYQ","Agelaius phoeniceus phoeniceus","Old name","Aimophila_rufescens_LB_LM.csv","9/17/2026","bird","1","Aimophila_rufescens_LB_LM.csv"
+"Anas affinis","Anas affinis","full_name","needs_review_rank_mismatch","K56N","Aythya affinis","Typo","mergus_serrator.csv","9/17/2026","bird","1","mergus_serrator.csv"
+"Anas crecca carolinensis","Anas crecca carolinensis","full_name","needs_review_rank_mismatch","BMZGG","Anas crecca carolinensis","?","Anas_fulvigula_IH_EP.csv","9/17/2026","","",""
+"Anas cyanoptera","Anas cyanoptera","full_name","needs_review_rank_mismatch","9HKY4","Spatula cyanoptera","Old name","Spatula_discors_EP.csv;Amaurospiza_concolor_VS.csv","9/17/2026","bird","1","Amaurospiza_concolor_VS.csv; anas_platyrhynchos.csv; aquila_chrysaetos.csv; Oxyura_jamaicensis_IH_EP.csv; Spatula_discors_EP.csv"
+"Anisognathus jlavinucha","Anisognathus jlavinucha","full_name","needs_review_rank_mismatch","5V3HB","Anisognathus somptuosus","Typo","Piranga_leucoptera_JNS.csv","9/17/2026","bird","1","Piranga_leucoptera_JNS.csv"
+"Anus cyanoptera","Anus cyanoptera","full_name","needs_review_rank_mismatch","9HKY4","Spatula cyanoptera","Typo","Cardellina_versicolor_OG.csv","9/17/2026","bird","1","Cardellina_versicolor_OG.csv"
+"Argya affinis somervillei","Argya affinis somervillei","full_name","needs_review_rank_mismatch","7L6YC","Turdoides striata somervillei","Old name","Hierococcyx_varius_CR_EP.csv","9/17/2026","bird","1","Hierococcyx_varius_CR_EP.csv"
+"Artinga asteca","Artinga asteca","full_name","needs_review_rank_mismatch","C4C9X","Eupsittula nana astec","Typo","Psarocolius_montezuma_VS.csv","9/17/2026","bird","1","Psarocolius_montezuma_VS.csv"
+"Basileuterus ruﬁfrons","Basileuterus ruﬁfrons","full_name","needs_review_rank_mismatch","5WD8R","Basileuterus rufifrons","Non-English charcter","?","9/17/2026","","",""
+"Basoleuterus culicivours","Basoleuterus culicivours","full_name","needs_review_rank_mismatch","5WD95","Basileuterus culicivorus","Typo","Henicorhina_leucosticta_LB.csv","9/17/2026","bird","1","Henicorhina_leucosticta_LB_CR.csv"
+"Black skimmer","Black skimmer","full_name","needs_review_rank_mismatch","78Z8K","Rynchops niger","Common name","Buteogallus_urubitinga_GD.csv","9/17/2026","bird","1","Buteogallus_urubitinga_GD.csv"
+"Black-and-white seedeater","Black-and-white seedeater","full_name","needs_review_rank_mismatch","4ZD3V","Sporophila luctuosa","Common name","Arremon_brunneinucha_SEP.csv","9/17/2026","bird","1","Arremon_brunneinucha_SEP.csv"
+"Black-and-white tanager","Black-and-white tanager","full_name","needs_review_rank_mismatch","5ZVNK","Conothraupis speculigera","Common name","Arremon_brunneinucha_SEP.csv","9/17/2026","bird","1","Arremon_brunneinucha_SEP.csv"
+"Blue-black grassquit","Blue-black grassquit","full_name","needs_review_rank_mismatch","5BP6K","Volatinia jacarina","Common name","Tiaris_ olivaceus_AJ.csv","9/17/2026","bird","1","Tiaris_ olivaceus_AJ.csv"
+"Buteogallus epc.","Buteogallus epc.","full_name","needs_review_rank_mismatch","62HVD","Buteogallus","Typo","Tigrisoma_mexicanum_AF.csv","9/17/2026","bird","1","Tigrisoma_mexicanum_AF.csv"
+"C. boucardi","C. boucardi","full_name","needs_review_rank_mismatch","323MF","Crypturellus boucardi","Abbreviation","Penelopina_nigra_AJ.csv","9/17/2026","","",""
+"C. excellens","C. excellens","full_name","needs_review_rank_mismatch","8KQB4","Pampa excellens","Abbreviation","Campylopterus_ hemileucurus_AJ.csv","9/17/2026","bird","1","Campylopterus_ hemileucurus_AJ.csv"
+"C. fuscater","C. fuscater","full_name","needs_review_rank_mismatch","69G37","Catharus fuscater","Abbreviation","Henicorhina_leucosticta_LB.csv","9/17/2026","bird","1","Henicorhina_leucosticta_LB_CR.csv"
+"C. mexicanus","C. mexicanus","full_name","needs_review_rank_mismatch","69G2Z","Catharus mexicanus","Abbreviation","Henicorhina_leucosticta_LB.csv","9/17/2026","bird","1","Henicorhina_leucosticta_LB_CR.csv"
+"C. morio","C. morio","full_name","needs_review_rank_mismatch","32NLQ","Cyanocorax morio","Abbreviation","Habia_fuscicauda_LB.csv","9/17/2026","bird","1","Habia_fuscicauda_LB.csv"
+"Cacicus leucoramphus","Cacicus leucoramphus","full_name","needs_review_rank_mismatch","5G3T4","Cacicus chrysonotus leucoramphus","Missing species","Henicorhina_leucophrys_SEP_CR.csv","9/17/2026","bird","1","Henicorhina_leucophrys_SEP_CR.csv"
+"Cairina moschata domesticus","Cairina moschata domesticus","full_name","needs_review_rank_mismatch","PBGT","Cairina moschata","Extra subspecies","Alopochen_aegyptiaca_AH_EP.csv","9/17/2026","bird","1","Alopochen_aegyptiaca_AH_EP.csv"
+"Campylorhynchus minor albicilius","Campylorhynchus minor albicilius","full_name","needs_review_rank_mismatch","QHS7","Campylorhynchus griseus","Old name","Aimophila_rufescens_LB_LM.csv","9/17/2026","bird","1","Aimophila_rufescens_LB_LM.csv"
+"Cardinalis carneus","Cardinalis carneus","full_name","needs_review_rank_mismatch","5G7QB","Cardinalis cardinalis carneus","Missing species","Eupherusa_ridgwayi_AJ.csv","9/17/2026","bird","1","Eupherusa_ridgwayi_AJ.csv"
+"Chestnut-capped brush finch","Chestnut-capped brush finch","full_name","needs_review_rank_mismatch","67T7V","Arremon brunneinucha","Common name","Pipilo_ocai_SEP.csv.csv","9/17/2026","bird","1","Pipilo_ocai_SEP.csv.csv"
+"Chrysotrogon caligatus","Chrysotrogon caligatus","full_name","needs_review_rank_mismatch","8VDTQ","Trogon caligatus","Old name","Cardellina_versicolor_OG.csv","9/17/2026","bird","1","Cardellina_versicolor_OG.csv"
+"Cissia pseudoconfusa","Cissia pseudoconfusa","full_name","needs_review_rank_mismatch","3Q54","Circus","EXTINCT: NOT IN GBIF; defaulted to genus level","Branta_sandvicensis_CR_EP.csv","9/17/2026","invertebrate","1","Reithrodontomys_rodriguezi_LHP.csv"
+"Coereba mexicana mexicana","Coereba mexicana mexicana","full_name","needs_review_rank_mismatch","5GJQX","Coereba flaveola mexicana","Old name","Arremonops_chloronotus_VS.csv","9/17/2026","bird","1","Arremonops_chloronotus_VS.csv"
+"Coragyps atriceps","Coragyps atriceps","full_name","needs_review_rank_mismatch","Y9SZ","Coragyps atratus","Typo","Icterus_auratus_OG.csv","9/17/2026","bird","1","Icterus_auratus_OG.csv"
+"Corvus cora","Corvus cora","full_name","needs_review_rank_mismatch","YNHG","Corvus corax","Typo","Hydrobates_ homochroa_AJ.csv","9/17/2026","bird","1","Hydrobates_ homochroa_AJ.csv"
+"Cuculus canorus telephonus","Cuculus canorus telephonus","full_name","needs_review_rank_mismatch","5GQM4","Cuculus canorus subtelephonus","Synonym","Cuculus_canorus_GD_EP.csv","9/17/2026","bird","1","Cuculus_canorus_GD_EP.csv"
+"Cyanocitta nana","Cyanocitta nana","full_name","needs_review_rank_mismatch","32NNC","Cyanolyca nanus","Old name","Pipilo_ocai_SEP_JB.csv; Campylorhynchus_megalopterus_JB.csv; Cyanolyca_nanus_VS.csv","9/17/2026","bird","1","Campylorhynchus_megalopterus_JB.csv; Pipilo_ocai_SEP.csv.csv; Pipilo_ocai_SEP_JB.csv"
+"Dendroica auduboni","Dendroica auduboni","full_name","needs_review_rank_mismatch","4X3BF","Setophaga auduboni","Old name","Cardellina_versicolor_OG.csv","9/17/2026","bird","1","Cardellina_versicolor_OG.csv"
+"Eastern towhee","Eastern towhee","full_name","needs_review_rank_mismatch","4J6J5","Pipilo erythrophthalmus","Common name","Pipilo_ocai_SEP.csv.csv","9/17/2026","bird","1","Pipilo_ocai_SEP.csv.csv"
+"Fratercula cirrha","Fratercula cirrha","full_name","needs_review_rank_mismatch","6JN2R","Fratercula cirrhata","Typo","Cepphus_columba_IH_EP.csv","9/17/2026","bird","1","Cepphus_columba_IH_EP.csv"
+"Gaucidium palmarum","Gaucidium palmarum","full_name","needs_review_rank_mismatch","3G648","Glaucidium palmarum","Typo","Glaucidium_palmarum_AJ.csv","9/17/2026","","",""
+"Ghymnorhinus cyanocephalus","Ghymnorhinus cyanocephalus","full_name","needs_review_rank_mismatch","6L83T","Gymnorhinus cyanocephalus","Typo","aphelocoma_wollweberi.csv","9/17/2026","bird","1","aphelocoma_wollweberi.csv"
+"Golden-chested Tanager","Golden-chested Tanager","full_name","needs_review_rank_mismatch","KKD9","Bangsia rothschildi","Common name","Amaurolimnas_concolor_AJ.csv","9/17/2026","","",""
+"H. leucophrys","H. leucophrys","full_name","needs_review_rank_mismatch","6LQ8Y","Henicorhina leucophrys","Abbreviation","Henicorhina_leucosticta_LB.csv","9/17/2026","bird","1","Henicorhina_leucosticta_LB_CR.csv"
+"Himantopus alexandrus","Himantopus alexandrus","full_name","needs_review_rank_mismatch","6LWTY","Himantopus mexicanus","Synonym?","Hydroprogne_caspia_EP_IH.csv","9/17/2026","bird","1","Hydroprogne_caspia_EP_IH.csv"
+"Hirundo mexicanus","Hirundo mexicanus","full_name","needs_review_rank_mismatch","6L8DR","Haemorhous mexicanus","Typo","petrochelidon_pyrrhonota.csv","9/17/2026","bird","1","petrochelidon_pyrrhonota.csv"
+"Hydropsalis albicollis","Hydropsalis albicollis","full_name","needs_review_rank_mismatch","485KV","Nyctidromus albicollis","Synonym","Psarocolius_montezuma_VS.csv","9/17/2026","bird","1","Patagioenas_speciosa_AF_LB.csv; Psarocolius_montezuma_VS.csv"
+"Hylophylax poecilinotus nigrigula","Hylophylax poecilinotus nigrigula","full_name","needs_review_rank_mismatch","5LSKY","Willisornis vidua nigrigula","Old name","Euphonia_minuta_VS.csv","9/17/2026","bird","1","Euphonia_minuta_VS.csv"
+"Icterus bullockii x galbula","Icterus bullockii x galbula","full_name","needs_review_rank_mismatch","53FQ","Icterus�","HYBRID DROPPED TO GENUS","molothrus_aeneus_EP_IH.csv","9/17/2026","bird","1","molothrus_aeneus_EP_IH.csv"
+"Iridoprocene albilinea","Iridoprocene albilinea","full_name","needs_review_rank_mismatch","54CB9","Tachycineta albilinea","Old name","Henicorhina_leucosticta_LB.csv","9/17/2026","","",""
+"Iridoprocne albinea","Iridoprocne albinea","full_name","needs_review_rank_mismatch","54CB9","Tachycineta albilinea","Typo","Peucaea_sumichrasti_LB.csv","9/17/2026","","",""
+"Jancana spinosa","Jancana spinosa","full_name","needs_review_rank_mismatch","3QHZT","Jacana spinosa","Typo","Tyrannus_melancholicus_IH_EP.csv","9/17/2026","bird","1","Tyrannus_melancholicus_IH_EP.csv"
+"Junco aikeni","Junco aikeni","full_name","needs_review_rank_mismatch","5J6CX","Junco hyemalis aikeni","Missing species","Aimophila_rufescens_LB_LM.csv","9/17/2026","bird","1","Aimophila_rufescens_LB_LM.csv"
+"Lanio aurantius aurantius","Lanio aurantius aurantius","full_name","needs_review_rank_mismatch","3S78K","Lanio aurantius","Extra name","Henicorhina_leucosticta_LB.csv","9/17/2026","","",""
+"Larus occidentalis x glaucescens","Larus occidentalis x glaucescens","full_name","needs_review_rank_mismatch","62XFH","Larus","HYBRID DROPPED TO GENUS","Gavia_pacifica_CR_EP.csv; Hydroprogne_caspia_EP_IH.csv","9/17/2026","bird","1","Gavia_pacifica_CR_EP.csv; Hydroprogne_caspia_EP_IH.csv"
+"Larus shistisagus","Larus shistisagus","full_name","needs_review_rank_mismatch","3SBR4","Larus schistisagus","Typo","Aethia_psittacula_IH_EP.csv","9/17/2026","","",""
+"Leucophaeus villosus","Leucophaeus villosus","full_name","needs_review_rank_mismatch","7VPRT","Leuconotopicus villosus","Typo","dryobates_borealis.csv","9/17/2026","bird","1","dryobates_borealis.csv"
+"M. axillaris","M. axillaris","full_name","needs_review_rank_mismatch","45CZ2","Myrmotherula axillaris","Abbreviation","Psarocolius_wagleri_LB.csv","9/17/2026","bird","1","Psarocolius_wagleri_LB.csv"
+"M. chalybatus","M. chalybatus","full_name","needs_review_rank_mismatch","3XX3V","Manucodia chalybatus","Abbreviation","Psarocolius_wagleri_LB.csv","9/17/2026","bird","1","Psarocolius_wagleri_LB.csv"
+"M. exsul","M. exsul","full_name","needs_review_rank_mismatch","S28KK","Poliocrania exsul","Abbreviation","Psarocolius_wagleri_LB.csv","9/17/2026","bird","1","Psarocolius_wagleri_LB.csv"
+"M. ignota","M. ignota","full_name","needs_review_rank_mismatch","45CZF","Myrmotherula ignota","Abbreviation","Psarocolius_wagleri_LB.csv","9/17/2026","bird","1","Psarocolius_wagleri_LB.csv"
+"M. menetriesii","M. menetriesii","full_name","needs_review_rank_mismatch","45CZN","Myrmotherula menetriesii","Abbreviation","Habia_fuscicauda_LB.csv","9/17/2026","bird","1","Habia_fuscicauda_LB.csv"
+"Mareca stepera","Mareca stepera","full_name","needs_review_rank_mismatch","9HJGV","Mareca strepera","Old name","Oxyura_jamaicensis_IH_EP.csv","9/17/2026","","",""
+"Megus merganser","Megus merganser","full_name","needs_review_rank_mismatch","3ZTRN","Mergus merganser","Typo","Larus_californicus_IH_EP.csv","9/17/2026","bird","1","Larus_californicus_IH_EP.csv"
+"Melopelia asiatica mearnsi","Melopelia asiatica mearnsi","full_name","needs_review_rank_mismatch","7KW86","Zenaida asiatica mearnsi","Old name","Aimophila_rufescens_LB_LM.csv","9/17/2026","bird","1","Aimophila_rufescens_LB_LM.csv"
+"Molothrus aenus","Molothrus aenus","full_name","needs_review_rank_mismatch","43YJF","Molothrus aeneus","Typo","Eumomota_superciliosa_AF.csv","9/17/2026","bird","1","Eumomota_superciliosa_AF.csv"
+"Morococcyx erthropygus","Morococcyx erthropygus","full_name","needs_review_rank_mismatch","6S3CT","Morococcyx erythropygus","Typo","Attila_spadiceus_AF.csv","9/17/2026","","",""
+"Motacilla tschutschensis tschutschensis","Motacilla tschutschensis tschutschensis","full_name","needs_review_rank_mismatch","7KD6X","Motacilla tschutschensis tschutschensis","?","Motacilla_tschutschensis_IH_EP.csv","9/17/2026","","",""
+"Motmotus momota","Motmotus momota","full_name","needs_review_rank_mismatch","43Z6Q","Momotus momota","Typo","Euphonia_hirundinacea_AH.csv","9/17/2026","bird","1","Euphonia_hirundinacea_AH.csv"
+"Myarichus cinerascens","Myarichus cinerascens","full_name","needs_review_rank_mismatch","452NK","Myiarchus cinerascens","Typo","myiarchus_tyrannulus.csv","9/17/2026","bird","1","myiarchus_tyrannulus.csv"
+"Otus asio","Otus asio","full_name","needs_review_rank_mismatch","3YXDW","Megascops asio","Old name","Ortalis_vetula.csv","9/17/2026","bird","1","mimus_polyglottos.csv; myiarchus_cinerascens.csv; Ortalis_vetula.csv; Ortalis_vetula_EP_LB.csv; passer_domesticus.csv"
+"P. cyanea","P. cyanea","full_name","needs_review_rank_mismatch","4DXZR","Passerina cyanea","Abbreviation","Aimophila_rufescens_LB_LM.csv","9/17/2026","bird","1","Aimophila_rufescens_LB_LM.csv"
+"P. mentalis","P. mentalis","full_name","needs_review_rank_mismatch","DD9JH","Ceratopipra mentalis","Abbreviation","Habia_fuscicauda_LB.csv","9/17/2026","bird","1","Habia_fuscicauda_LB.csv"
+"Pachysylvia darienensis","Pachysylvia darienensis","full_name","needs_review_rank_mismatch","7JVHJ","Hylophilus decurtatus darienensis","Old name","Pachysylvia_decurtata_AJ.csv","9/17/2026","bird","1","Pachysylvia_decurtata_AJ.csv"
+"Panyptila saxatilis","Panyptila saxatilis","full_name","needs_review_rank_mismatch","64ZXP","Aeronautes saxatalis","Old name","tachycineta_thalassina.csv","9/17/2026","bird","1","tachycineta_thalassina.csv"
+"Parula americana americana","Parula americana americana","full_name","needs_review_rank_mismatch","4X3BD","Setophaga americana","Old name","Aimophila_rufescens_LB_LM.csv","9/17/2026","bird","1","Aimophila_rufescens_LB_LM.csv"
+"Pica hundonia","Pica hundonia","full_name","needs_review_rank_mismatch","4HPXK","Pica hudsonia","Typo","Spatula_discors_EP.csv","9/17/2026","bird","1","Spatula_discors_EP.csv"
+"Pipilo erythrophthalmus repetens","Pipilo erythrophthalmus repetens","full_name","needs_review_rank_mismatch","5KGFR","Pipilo maculatus repetens","Old name","Dendrortyx_leucophrys_AF_LB.csv; Cardellina_versicolor_OG.csv","9/17/2026","bird","1","Cardellina_versicolor_OG.csv; Dendrortyx_leucophrys_AF_LB.csv"
+"Pipilo rutilus","Pipilo rutilus","full_name","needs_review_rank_mismatch","6R9XM","Melozone albicollis","Old name (took some digging to figure out)","Aimophila_rufescens_LB_LM.csv","9/17/2026","bird","1","Aimophila_rufescens_LB_LM.csv"
+"Platypsaris aglaiae albiventris","Platypsaris aglaiae albiventris","full_name","needs_review_rank_mismatch","5K4YS","Pachyramphus aglaiae albiventris","Old name","Aimophila_rufescens_LB_LM.csv","9/17/2026","bird","1","Aimophila_rufescens_LB_LM.csv"
+"Polyborus cheriway","Polyborus cheriway","full_name","needs_review_rank_mismatch","9F2RJ","Caracara plancus cheriway","Old name","Peucaea_sumichrasti_LB.csv","9/17/2026","","",""
+"Psaltriparus melanotis","Psaltriparus melanotis","full_name","needs_review_rank_mismatch","5KPR6","Psaltriparus minimus melanotis","Missing species","Peucaea_sumichrasti_LB.csv","9/17/2026","","",""
+"Psaltriparus mimus","Psaltriparus mimus","full_name","needs_review_rank_mismatch","4NB5F","Psaltriparus minimus","Typo","micrathene_whitneyi.csv","9/17/2026","bird","1","micrathene_whitneyi.csv"
+"Psilorhinus mexicanus","Psilorhinus mexicanus","full_name","needs_review_rank_mismatch","32NLQ","Cyanocorax morio","Old name","Calocitta_colliei_LB_CR.csv; Peucaea_sumichrasti_LB.csv","9/17/2026","bird","1","Calocitta_colliei_LB_CR.csv; Peucaea_sumichrasti_LB.csv"
+"Psomocolax oryzivorus","Psomocolax oryzivorus","full_name","needs_review_rank_mismatch","43YJK","Molothrus oryzivorus","Old name","Molothrus_oryzivorus_AH.csv","9/17/2026","bird","1","Molothrus_oryzivorus_AH.csv"
+"Puffinus iherminieri","Puffinus iherminieri","full_name","needs_review_rank_mismatch","4QFXV","Puffinus lherminieri","Typo","Onychoprion_anaethetus_MA.csv","9/17/2026","bird","1","Onychoprion_anaethetus_MA.csv"
+"Pyrrhula phyrrhula","Pyrrhula phyrrhula","full_name","needs_review_rank_mismatch","4QW2H","Pyrrhula pyrrhula","Typo","Asio_otus_EP_IH.csv","9/17/2026","","",""
+"Ramphastos sufuratus","Ramphastos sufuratus","full_name","needs_review_rank_mismatch","6WR6G","Ramphastos sulfuratus","Typo","Pteroglossus_torquatus_MA.csv","9/17/2026","","",""
+"Richmondena cardinalis canicaudus","Richmondena cardinalis canicaudus","full_name","needs_review_rank_mismatch","5G7Q9","Cardinalis cardinalis canicaudus","Old name","Aimophila_rufescens_LB_LM.csv","9/17/2026","bird","1","Aimophila_rufescens_LB_LM.csv"
+"Roseate spoonbill","Roseate spoonbill","full_name","needs_review_rank_mismatch","77NWD","Platalea ajaja","Common name","Egretta_thula_EP_IH.csv ","9/17/2026","bird","1","Egretta_thula_EP_IH.csv"
+"S. americana","S. americana","full_name","needs_review_rank_mismatch","4X3BD","Setophaga americana","Abbreviation","Piranga_roseogularis_LB.csv","9/17/2026","bird","1","Piranga_roseogularis_LB.csv"
+"S. ruticilla","S. ruticilla","full_name","needs_review_rank_mismatch","4X3CB","Setophaga ruticilla","Abbreviation","Piranga_roseogularis_LB.csv","9/17/2026","bird","1","Piranga_roseogularis_LB.csv"
+"S. striolatus","S. striolatus","full_name","needs_review_rank_mismatch","ZJF6","Crithagra striolata","Abbreviation","Spinus_notatus_SEP.csv","9/17/2026","bird","1","Spinus_notatus_SEP.csv"
+"S. torqueola","S. torqueola","full_name","needs_review_rank_mismatch","4ZD4D","Sporophila torqueola","Abbreviation","Tiaris_ olivaceus_AJ.csv","9/17/2026","bird","1","Tiaris_ olivaceus_AJ.csv"
+"Saltator straitipectus / albicollis","Saltator straitipectus / albicollis","full_name","needs_review_rank_mismatch","7BYV","Saltator","Slash taxa, revert to genus","Molothrus_bonariensis_EP_IH.csv","9/17/2026","","",""
+"Setophaga petechia (aestiva group)","Setophaga petechia (aestiva group)","full_name","needs_review_rank_mismatch","4X3BC","Setophaga aestiva","Old name","molothrus_aeneus_EP_IH.csv; molothrus_ater_EP_IH.csv","9/17/2026","","",""
+"Setophaga petechia (erithachorides group)","Setophaga petechia (erithachorides group)","full_name","needs_review_rank_mismatch","5L66B","Setophaga petechia erithachorides","Parentheses","molothrus_aeneus_EP_IH.csv","9/17/2026","","",""
+"Setophaga striata / tigrina","Setophaga striata / tigrina","full_name","needs_review_rank_mismatch","7G5R","Setophaga","Slash taxa, revert to genus","Parkesia_noveboracensis_AH_EP.csv","9/17/2026","","",""
+"Sporophila aurita aurita","Sporophila aurita aurita","full_name","needs_review_rank_mismatch","4ZD3L","Sporophila corvina","Old name","Arremonops_chloronotus_VS.csv","9/17/2026","bird","1","Arremonops_chloronotus_VS.csv"
+"Stercorarius stercorarius","Stercorarius stercorarius","full_name","needs_review_rank_mismatch","52D8P","Stercorarius pomarinus","Old name","Gavia_adamsii_IH_EP.csv","9/17/2026","bird","1","Gavia_adamsii_IH_EP.csv"
+"Sterna fosteri","Sterna fosteri","full_name","needs_review_rank_mismatch","6ZSCV","Sterna forsteri","Typo","Thalasseus_maximus_IH_EP.csv","9/17/2026","","",""
+"T. ardesiacus","T. ardesiacus","full_name","needs_review_rank_mismatch","563FQ","Thamnomanes ardesiacus","Abbreviation","Habia_fuscicauda_LB.csv","9/17/2026","bird","1","Habia_fuscicauda_LB.csv"
+"T. longirostre","T. longirostre","full_name","needs_review_rank_mismatch","57MNX","Toxostoma longirostre","Abbreviation","Geothlypis_speciosa_LB.csv","9/17/2026","bird","1","Geothlypis_speciosa_LB.csv"
+"Tanagra gouldi","Tanagra gouldi","full_name","needs_review_rank_mismatch","3CMPD","Euphonia gouldi","Old name","Caryothraustes_poliogaster_OG.csv; Arremonops_chloronotus_VS.csv; ","9/17/2026","bird","1","Arremonops_chloronotus_VS.csv; Caryothraustes_poliogaster_OG.csv"
+"Tanagra gouldi praetermissa","Tanagra gouldi praetermissa","full_name","needs_review_rank_mismatch","5H92P","Euphonia gouldi praetermissa","Old name","Euphonia_gouldi_OG.csv","9/17/2026","bird","1","Euphonia_gouldi_OG.csv"
+"Tanagra lauta","Tanagra lauta","full_name","needs_review_rank_mismatch","6GZCP","Euphonia hirundinacea","Synonym","Arremonops_chloronotus_VS.csv; Caryothraustes_poliogaster_OG.csv","9/17/2026","bird","1","Arremonops_chloronotus_VS.csv; Caryothraustes_poliogaster_OG.csv"
+"Tanagra nigrocincta larvata","Tanagra nigrocincta larvata","full_name","needs_review_rank_mismatch","9GCR4","Stilpnia larvata","Old name","Arremonops_chloronotus_VS.csv; Caryothraustes_poliogaster_OG.csv","9/17/2026","bird","1","Arremonops_chloronotus_VS.csv; Caryothraustes_poliogaster_OG.csv"
+"Tangara nigro-cincta larvata","Tangara nigro-cincta larvata","full_name","needs_review_rank_mismatch","9GCR4","Stilpnia larvata","Old name","Euphonia_gouldi_OG.csv","9/17/2026","bird","1","Euphonia_gouldi_OG.csv"
+"Trichothraupis penicillata","Trichothraupis penicillata","full_name","needs_review_rank_mismatch","6H5K9","Eucometis penicillata","Old name","Habia_fuscicauda_LB.csv","9/17/2026","bird","1","Habia_fuscicauda_LB.csv"
+"undi. Cacicus","undi. Cacicus","full_name","needs_review_rank_mismatch","62JRZ","Cacicus","Typo","Psarocolius_wagleri_LB.csv","9/17/2026","","",""
+"undi. Dendrocolaptes","undi. Dendrocolaptes","full_name","needs_review_rank_mismatch","42YR","Dendrocolaptes","Typo","Habia_fuscicauda_LB.csv","9/17/2026","","",""
+"undi. Denrocincla","undi. Denrocincla","full_name","needs_review_rank_mismatch","42YJ","Dendrocincla","Typo","Habia_fuscicauda_LB.csv","9/17/2026","","",""
+"undi. Icteridae","undi. Icteridae","full_name","needs_review_rank_mismatch","BCZ","Icteridae","Typo","Psarocolius_wagleri_LB.csv","9/17/2026","","",""
+"undi. Parulidae","undi. Parulidae","full_name","needs_review_rank_mismatch","626BR","Parulidae","Typo","Henicorhina_leucosticta_LB.csv","9/17/2026","","",""
+"undi. Psarocolius","undi. Psarocolius","full_name","needs_review_rank_mismatch","6YDP","Psarocolius","Typo","Psarocolius_wagleri_LB.csv","9/17/2026","","",""
+"undi. Tyrannidae","undi. Tyrannidae","full_name","needs_review_rank_mismatch","HMW","Tyrannidae","Typo","Psarocolius_wagleri_LB.csv","9/17/2026","","",""
+"unid. Accipiter hawl","unid. Accipiter hawl","full_name","needs_review_rank_mismatch","627QR","Accipiter","Typo","zenaida_macroura.csv","9/17/2026","","",""
+"unid. small flycatcher","unid. small flycatcher","higher_rank_expected","needs_review_coarsest_group_only","HMW","Tyrannidae","Common name","Henicorhina_leucophrys_SEP_CR.csv","9/17/2026","bird","1","Henicorhina_leucophrys_SEP_CR.csv"
+"Urile aalge","Urile aalge","full_name","needs_review_rank_mismatch","7DS6Y","Uria aalge","Typo","Urile_urile_MA_CR.csv","9/17/2026","bird","1","Urile_urile_MA_CR.csv"
+"V. flavifrons","V. flavifrons","full_name","needs_review_rank_mismatch","5BJKM","Vireo flavifrons","Abbreviation","Piranga_roseogularis_LB.csv","9/17/2026","bird","1","Piranga_roseogularis_LB.csv"
+"Veniliornis afnis","Veniliornis afnis","full_name","needs_review_rank_mismatch","7FLPQ","Veniliornis affinis","Typo","Tolmomyias_sulphurescens_AJ.csv","9/17/2026","bird","1","Tolmomyias_sulphurescens_AJ.csv"
+"Vidua wilsoni incognita","Vidua wilsoni incognita","full_name","needs_review_rank_mismatch","5BDBB","Vidua wilsoni","Extra name","Vidua_wilsoni_GD_EP.csv","9/17/2026","bird","1","Vidua_wilsoni_GD_EP.csv"
+"Vireo flavirordis","Vireo flavirordis","full_name","needs_review_rank_mismatch","5BJKN","Vireo flavoviridis","Typo","Pteroglossus_torquatus_MA.csv","9/17/2026","bird","1","Pteroglossus_torquatus_MA.csv"
+"Vireo virescens flavoviridis","Vireo virescens flavoviridis","full_name","needs_review_rank_mismatch","5BJKN","Vireo flavoviridis","Old name","Aimophila_rufescens_LB_LM.csv","9/17/2026","bird","1","Aimophila_rufescens_LB_LM.csv"
+"Wilsonia pusilla","Wilsonia pusilla","full_name","needs_review_rank_mismatch","R4VB","Cardellina pusilla","Old name","Peucaea_sumichrasti_LB.csv; Cardellina_versicolor_OG.csv; Turdus_plebejus_AH_CR.csv�.","9/17/2026","","",""
+"Xenops rutilans","Xenops rutilans","full_name","needs_review_rank_mismatch","DTGN7","Xenops rutilus","Synonym","Cyclarhis_gujanensis_CR.csv; Ramphocaenus_melanurus_VS_CR.csv","9/17/2026","","",""
+"Zosterops lateralis gouldi","Zosterops lateralis gouldi","full_name","needs_review_rank_mismatch","7L7MK","Zosterops lateralis chloronotus","Old name","Chrysococcyx_lucidus_CR_EP.csv","9/17/2026","bird","1","Chrysococcyx_lucidus_CR_EP.csv"
+"Accipitiridae sp.","Accipitiridae sp.","higher_rank_expected","needs_review_coarsest_group_only","5W6","Accipitridae","Typo","","9/21/2026","","",""
+"Accipitreidae sp.","Accipitreidae sp.","higher_rank_expected","needs_review_coarsest_group_only","5W6","Accipitridae","Typo","","9/21/2026","","",""
+"Accipitrid sp.","Accipitrid sp.","higher_rank_expected","needs_review_coarsest_group_only","5W6","Accipitridae","Typo","","9/21/2026","bird","1","Larus_occidentalis_JZ_EP.csv"
+"Alcid sp.","Alcid sp.","higher_rank_expected","needs_review_coarsest_group_only","66H","Alcidae","Short name","","9/21/2026","bird","1","Larus_marinus_EP_IH.csv; Larus_occidentalis_JZ_EP.csv; Sterna_dougallii_EP_IH.csv"
+"alcidae sp.","alcidae sp.","higher_rank_expected","needs_review_coarsest_group_only","66H","Alcidae","?","","9/21/2026","","",""
+"anatidae sp.","anatidae sp.","higher_rank_expected","needs_review_coarsest_group_only","9H6K5","Anatidae","?","","9/21/2026","","",""
+"Antidae sp.","Antidae sp.","higher_rank_expected","needs_review_coarsest_group_only","9H6K5","Anatidae","Typo","","9/21/2026","bird","1","Bubo_scandiacus_IH_EP.csv; Falco_rusticolus_IH_EP.csv; Hydrobates_leucorhous_IH_EP.csv"
+"Apcodidae sp.","Apcodidae sp.","higher_rank_expected","needs_review_coarsest_group_only","6L5","Apodidae","Typo","","9/21/2026","bird","1","Falco_deiroleucus_AF.csv"
+"Areid sp.","Areid sp.","higher_rank_expected","needs_review_coarsest_group_only","6PB","Ardeidae","Typo","","9/21/2026","bird","1","Rostrhamus_sociabilis_JZ_EP.csv"
+"Aves","Aves","higher_rank_expected","needs_review_coarsest_group_only","V2","Aves","Correct","","9/21/2026","bird","1","Marmosa_alstoni_JNS.csv"
+"Aves spp.","Aves spp.","higher_rank_expected","needs_review_coarsest_group_only","V2","Aves","Correct","","9/21/2026","","",""
+"Avian sp.","Avian sp.","higher_rank_expected","needs_review_coarsest_group_only","V2","Aves","Correct","","9/21/2026","bird","1","Onychoprion_anaethetus_MA.csv"
+"Aythyinae sp.","Aythyinae sp.","higher_rank_expected","needs_review_coarsest_group_only","9H6K5","Anatidae","Not recognized","","9/21/2026","bird","1","Larus_marinus_EP_IH.csv"
+"Aythyini sp.","Aythyini sp.","higher_rank_expected","needs_review_coarsest_group_only","9H6K5","Anatidae","Not recognized","","9/21/2026","bird","1","Branta_bernicla_EP.csv"
+"Babbler sp.","Babbler sp.","higher_rank_expected","needs_review_coarsest_group_only","H9M","Timaliidae","Common name","","9/21/2026","bird","1","Cacomantis_passerinus_GD_EP.csv"
+"Blackbird sp.","Blackbird sp.","higher_rank_expected","needs_review_coarsest_group_only","BCZ","Icteridae","Common name","","9/21/2026","bird","1","Columbina_passerina_EP_IH.csv; Rallus_limicola_EP_IH.csv"
+"Bunting sp.","Bunting sp.","higher_rank_expected","needs_review_coarsest_group_only","4B69","Emberiza","Common name (old world)","","9/21/2026","bird","1","Buteo_buteo_IH_EP.csv"
+"Cardinal sp.","Cardinal sp.","higher_rank_expected","needs_review_coarsest_group_only","7QR","Cardinalidae","Common name","","9/21/2026","bird","1","mimus_polyglottos.csv; pandion_haliaetus.csv"
+"Certhiid sp.","Certhiid sp.","higher_rank_expected","needs_review_coarsest_group_only","7XP","Certhiidae","Short name","","9/21/2026","bird","1","Setophaga_townsendi_JZ_EP.csv"
+"Ciconiiform sp.","Ciconiiform sp.","higher_rank_expected","needs_review_coarsest_group_only","Y9","Ciconiiformes","Short name","","9/21/2026","bird","1","ardea_herodias.csv"
+"Cortunix sp.","Cortunix sp.","higher_rank_expected","needs_review_coarsest_group_only","9JJCS","Coturnix","Typo","","9/21/2026","bird","1","troglodytes_aedon.csv"
+"Corvid sp.","Corvid sp.","higher_rank_expected","needs_review_coarsest_group_only","8L6","Corvidae","Short name","","9/21/2026","bird","1","acanthis_flammea.csv; Anarhynchus_nivosus_EP_IH.csv; Calidris_ptilocnemis_EP_IH.csv; Canachites_canadensis_EP.csv; Chlidonias_niger_EP_IH.csv; corvid_sp.csv; Cypseloides_niger_EP_IH.csv; Larus_delawarensis_EP_IH.csv; Larus_occidentalis_JZ_EP.csv; Limosa_lapponica_EP_IH.csv; Melanitta_nigra_CR_EP.csv; Nannopterum_auritum_EP_IH.csv; Podiceps_nigricollis_EP_IH.csv; Rynchops_niger_EP_IH.csv; Scythrops_novaehollandiae_CR_EP.csv; Sterna_paradisaea_JZ_EP.csv; Streptopelia_decaocto_EP_IH.csv"
+"Crow sp.","Crow sp.","higher_rank_expected","needs_review_coarsest_group_only","62LZ4","Corvus","Common name","","9/21/2026","bird","1","buteo_swainsoni.csv; Columbina_passerina_EP_IH.csv; pinicola_enucleator.csv"
+"Dabbling duck sp.","Dabbling duck sp.","higher_rank_expected","needs_review_coarsest_group_only","9H6K5","Anatidae","Not recognized","","9/21/2026","bird","1","Mareca_americana_EP.csv; Spatula_cyanoptera_EP.csv; Spatula_discors_EP.csv"
+"Diving duck sp.","Diving duck sp.","higher_rank_expected","needs_review_coarsest_group_only","9H6K5","Anatidae","Not recognized","","9/21/2026","bird","1","Mareca_americana_EP.csv"
+"Dove sp.","Dove sp.","higher_rank_expected","needs_review_coarsest_group_only","8GD","Columbidae","Common name","","9/21/2026","bird","1","coccyzus_americanus.csv; mimus_polyglottos.csv; Streptopelia_decaocto_EP_IH.csv; surnia_ulula.csv"
+"Duck sp","Duck sp","higher_rank_expected","needs_review_coarsest_group_only","9H6K5","Anatidae","Common name","","9/21/2026","bird","1","Stercorarius_parasiticus_EP_IH.csv"
+"Duck sp.","Duck sp.","higher_rank_expected","needs_review_coarsest_group_only","9H6K5","Anatidae","Common name","","9/21/2026","bird","1","anas_crecca.csv; Anser_albifrons_EP_GD.csv; Antigone_canadensis_EP_IH.csv; aquila_chrysaetos.csv; athene_cunicularia.csv; buteo_swainsoni.csv; Fulica_americana_EP_IH.csv; Gavia_immer_EP_IH.csv; Mareca_americana_EP.csv; pandion_haliaetus.csv; Podiceps_grisegena.csv; Podiceps_nigricollis_EP_IH.csv; Spatula_clypeata_GD_EP.csv; Sterna_hirundo_EP_IH.csv"
+"Finch sp.","Finch sp.","higher_rank_expected","needs_review_coarsest_group_only","6244D","Fringillidae","Common name","","9/21/2026","bird","1","icterus_galbula.csv; Peucaea_carpalis_AH_EP.csv; surnia_ulula.csv; Zonotrichia_albicollis_EP.csv; Zonotrichia_albicollis_EP_PLZ.csv"
+"Flycatcher sp.","Flycatcher sp.","higher_rank_expected","needs_review_coarsest_group_only","CZN","Muscicapidae","Common name (old world)","","9/21/2026","bird","1","Cacomantis_castaneiventris_GD_EP.csv"
+"Forest grouse sp.","Forest grouse sp.","higher_rank_expected","needs_review_coarsest_group_only","625WG","Phasianidae","Common name","","9/21/2026","bird","1","aquila_chrysaetos.csv"
+"Fringillid sp.","Fringillid sp.","higher_rank_expected","needs_review_coarsest_group_only","6244D","Fringillidae","Short name","","9/21/2026","bird","1","Melanerpes_uropygialis_JZ_EP.csv"
+"Fulmar sp.","Fulmar sp.","higher_rank_expected","needs_review_coarsest_group_only","4LCC","Fulmarus","Common name","","9/21/2026","bird","1","Fulmarus_glacialis_GD_EP.csv"
+"Galliform sp.","Galliform sp.","higher_rank_expected","needs_review_coarsest_group_only","38Z","Galliformes","Short name","","9/21/2026","bird","1","accipiter_nisus.csv"
+"Gnatcatcher sp.","Gnatcatcher sp.","higher_rank_expected","needs_review_coarsest_group_only","627GW","Polioptilidae�","Common name","","9/21/2026","bird","1","molothrus_ater_EP_IH.csv"
+"Goose sp.","Goose sp.","higher_rank_expected","needs_review_coarsest_group_only","9H6K5","Anatidae","Common name","","9/21/2026","bird","1","Antigone_canadensis_EP_IH.csv; Larus_hyperboreus_EP_IH.csv; Mareca_americana_EP.csv; Stercorarius_parasiticus_EP_IH.csv; Xema_sabini_EP_IH.csv"
+"Grallistrix sp.","Grallistrix sp.","higher_rank_expected","needs_review_coarsest_group_only","GQX","Strigidae","EXTINCT (revert to family)","","9/21/2026","","",""
+"Grebe sp.","Grebe sp.","higher_rank_expected","needs_review_coarsest_group_only","3V6","Podicipediformes","Common name","","9/21/2026","bird","1","Fulica_americana_EP_IH.csv; pandion_haliaetus.csv"
+"Grouse sp.","Grouse sp.","higher_rank_expected","needs_review_coarsest_group_only","625WG","Phasianidae","Common name","","9/21/2026","bird","1","aquila_chrysaetos.csv; surnia_ulula.csv"
+"Gull sp.","Gull sp.","higher_rank_expected","needs_review_coarsest_group_only","BSK","Laridae","Common name","","9/21/2026","bird","1","asio_flammeus_JZ_PLZ.csv; gull_sp.csv; Podiceps_nigricollis_EP_IH.csv; Stercorarius_parasiticus_EP_IH.csv"
+"Harrier sp.","Harrier sp.","higher_rank_expected","needs_review_coarsest_group_only","3Q54","Circus","Common name","","9/21/2026","bird","1","Calidris_canutus_EP_IH.csv"
+"Hawk sp.","Hawk sp.","higher_rank_expected","needs_review_coarsest_group_only","5W6","Accipitridae","Common name","","9/21/2026","bird","1","Ammodramus_savannarum_CR_EP.csv; aquila_chrysaetos.csv; Callipepla_squamata.csv; cathartes_aura.csv; Chroicocephalus_philadelphia_EP_IH.csv; Columba_livia_EP_IH.csv; Contopus_pertinax_EP_IH.csv; Cyanocorax_yncas_EP_IH.csv; Empidonax_minimus_EP_IH.csv; haliaeetus_leucocephalus.csv; Icterus_gularis_EP_IH.csv; Junco_hyemalis_EP_IH.csv; Melospiza_georgiana_EP_IH.csv; Melozone_aberti_EP_IH.csv; Pluvialis_squatarola_EP_IH.csv; Rallus_limicola_EP_IH.csv; Setophaga_americana_EP_IH.csv; sialia_mexicana.csv; sturnella_magna.csv; sturnella_neglecta.csv; troglodytes_aedon.csv"
+"Heron sp.","Heron sp.","higher_rank_expected","needs_review_coarsest_group_only","6PB","Ardeidae","Typo","","9/21/2026","bird","1","cathartes_aura.csv; haliaeetus_leucocephalus.csv; Tringa_flavipes_EP_IH.csv"
+"Ibis sp.","Ibis sp.","higher_rank_expected","needs_review_coarsest_group_only","H89","Threskiornithidae","Common name","","9/21/2026","bird","1","cathartes_aura.csv"
+"Jaeger sp.","Jaeger sp.","higher_rank_expected","needs_review_coarsest_group_only","7N5S","Stercorarius","Common name","","9/21/2026","bird","1","jaeger_sp.csv"
+"Jay sp.","Jay sp.","higher_rank_expected","needs_review_coarsest_group_only","8L6","Corvidae","Common name","","9/21/2026","bird","1","Columbina_passerina_EP_IH.csv; Empidonax_fulvifrons_CR_EP.csv; surnia_ulula.csv; Vireo_cassinii_CR_EP.csv"
+"Lapogus sp.","Lapogus sp.","higher_rank_expected","needs_review_coarsest_group_only","63836","Lagopus","Typo","","9/21/2026","bird","1","Falco_rusticolus_IH_EP.csv"
+"Lapwing sp.","Lapwing sp.","higher_rank_expected","needs_review_coarsest_group_only","824","Charadriidae","Common name","","9/21/2026","bird","1","pandion_haliaetus.csv"
+"Mountain-gem","Mountain-gem","higher_rank_expected","needs_review_coarsest_group_only","KGD","Trochilinae","Not recognized","","9/21/2026","bird","1","Colibri_thalassinus_CR.csv"
+"Muscicapid sp.","Muscicapid sp.","higher_rank_expected","needs_review_coarsest_group_only","CZN","Muscicapidae","Short name","","9/21/2026","bird","1","Setophaga_townsendi_JZ_EP.csv"
+"Myiarchus tberculife","Myiarchus tberculife","full_name","needs_review_rank_mismatch","452NY","Myiarchus tuberculifer","Typo","","9/21/2026","bird","1","Henicorhina_leucosticta_LB_CR.csv"
+"Myiarchus tberculifer","Myiarchus tberculifer","full_name","needs_review_rank_mismatch","452NY","Myiarchus tuberculifer","Typo","","9/21/2026","","",""
+"Owl sp.","Owl sp.","higher_rank_expected","needs_review_coarsest_group_only","466","Strigiformes","Common name","","9/21/2026","bird","1","Arenaria_interpres_EP_IH.csv; chamaea_fasciata.csv; Chordeiles_minor_EP_IH.csv; Colinus_virginianus.csv; Columba_livia_EP_IH.csv; Cyrtonyx_montezumae.csv; Empidonax_virescens_EP_PLZ_IH.csv; haliaeetus_leucocephalus.csv; Junco_hyemalis_EP_IH.csv; Melospiza_georgiana_EP_IH.csv; Pluvialis_squatarola_EP_IH.csv; Rallus_limicola_EP_IH.csv; Setophaga_americana_EP_IH.csv; Setophaga_townsendi_JZ_EP.csv; sturnus_vulgaris.csv"
+"Parid sp.","Parid sp.","higher_rank_expected","needs_review_coarsest_group_only","626B2","Paridae","Short name","","9/21/2026","bird","1","Setophaga_townsendi_JZ_EP.csv"
+"Parrot sp.","Parrot sp.","higher_rank_expected","needs_review_coarsest_group_only","3X7","Psittaciformes","Common name","","9/21/2026","bird","1","Calocitta_colliei_LB_CR.csv"
+"Partridge sp.","Partridge sp.","higher_rank_expected","needs_review_coarsest_group_only","625WG","Phasianidae","Common name","","9/21/2026","bird","1","aquila_chrysaetos.csv; surnia_ulula.csv"
+"Parulid sp.","Parulid sp.","higher_rank_expected","needs_review_coarsest_group_only","626BR","Parulidae","Short name","","9/21/2026","bird","1","Melanerpes_uropygialis_JZ_EP.csv"
+"Petrel sp.","Petrel sp.","higher_rank_expected","needs_review_coarsest_group_only","622V8","Procellariiformes","Common name","","9/21/2026","bird","1","Hydrobates_leucorhous_IH_EP.csv"
+"Phalacrocoracid sp.","Phalacrocoracid sp.","higher_rank_expected","needs_review_coarsest_group_only","62694","Phalacrocoracidae","Short name","","9/21/2026","bird","1","Larus_occidentalis_JZ_EP.csv; Sterna_paradisaea_JZ_EP.csv"
+"Pheasant sp.","Pheasant sp.","higher_rank_expected","needs_review_coarsest_group_only","625WG","Phasianidae","Common name","","9/21/2026","bird","1","aquila_chrysaetos.csv"
+"Plover sp.","Plover sp.","higher_rank_expected","needs_review_coarsest_group_only","824","Charadriidae","Common name","","9/21/2026","bird","1","Pluvialis_squatarola_EP_IH.csv"
+"Pogionulus sp.","Pogionulus sp.","higher_rank_expected","needs_review_coarsest_group_only","63NN7","Pogoniulus","Typo","","9/21/2026","bird","1","Indicator_exilis_CR_EP.csv"
+"Procellariiform sp.","Procellariiform sp.","higher_rank_expected","needs_review_coarsest_group_only","622V8","Procellariiformes","Short name","","9/21/2026","bird","1","pandion_haliaetus.csv"
+"Psittacid sp.","Psittacid sp.","higher_rank_expected","needs_review_coarsest_group_only","FBD","Psittacidae","Short name","","9/21/2026","bird","1","coragyps_atratus.csv"
+"Psittacines sp.","Psittacines sp.","higher_rank_expected","needs_review_coarsest_group_only","3X7","Psittaciformes","Short name","","9/21/2026","bird","1","Icterus_auratus_OG.csv"
+"Rallid sp.","Rallid sp.","higher_rank_expected","needs_review_coarsest_group_only","FJ9","Rallidae","Short name","","9/21/2026","bird","1","Rostrhamus_sociabilis_JZ_EP.csv"
+"rallidae sp.","rallidae sp.","higher_rank_expected","needs_review_coarsest_group_only","FJ9","Rallidae","?","","9/21/2026","","",""
+"raptor sp.","raptor sp.","higher_rank_expected","needs_review_coarsest_group_only","V2","Aves","Non-specific","","9/21/2026","","",""
+"Sandpiper sp.","Sandpiper sp.","higher_rank_expected","needs_review_coarsest_group_only","G4X","Scolopacidae","Common name","","9/21/2026","bird","1","Calidris_canutus_EP_IH.csv; Pluvialis_squatarola_EP_IH.csv; Stercorarius_longicaudus_EP_IH.csv; Stercorarius_parasiticus_EP_IH.csv"
+"Scoter sp.","Scoter sp.","higher_rank_expected","needs_review_coarsest_group_only","62YSK","Melanitta","Common name","","9/21/2026","bird","1","aythya_marila.csv; Somateria_mollissima_JZ_EP.csv"
+"Seabird sp.","Seabird sp.","higher_rank_expected","needs_review_coarsest_group_only","V2","Aves","Non-specific","","9/21/2026","bird","1","asio_flammeus_JZ_PLZ.csv; Falco_rusticolus_IH_EP.csv; Numenius_tahitiensis_EP_IH.csv"
+"Shearwater sp.","Shearwater sp.","higher_rank_expected","needs_review_coarsest_group_only","627CQ","Procellariidae","Common name","","9/21/2026","bird","1","Stercorarius_parasiticus_EP_IH.csv; Uria_aalge_EP_IH.csv; Xema_sabini_EP_IH.csv"
+"Shorebird sp.","Shorebird sp.","higher_rank_expected","needs_review_coarsest_group_only","X3","Charadriiformes","Common name","","9/21/2026","bird","1","asio_flammeus_JZ_PLZ.csv; Butorides_virescens_EP_IH.csv; Falco_mexicanus_JZ_GD_EP.csv; Haematopus_palliatus_EP.csv; Pluvialis_dominica_EP_IH.csv; Sterna_hirundo_EP_IH.csv; Sternula_antillarum_EP_IH.csv"
+"Sittid sp.","Sittid sp.","higher_rank_expected","needs_review_coarsest_group_only","626XK","Sittidae","Short name","","9/21/2026","bird","1","Setophaga_townsendi_JZ_EP.csv"
+"Skua sp.","Skua sp.","higher_rank_expected","needs_review_coarsest_group_only","7N5S","Stercorarius","Common name","","9/21/2026","bird","1","Branta_bernicla_EP.csv"
+"Songbird sp.","Songbird sp.","higher_rank_expected","needs_review_coarsest_group_only","3RL","Passeriformes","Common name","","9/21/2026","bird","1","athene_cunicularia.csv; melanerpes_carolinus_PLZ_JZ_EP.csv"
+"Sparrow sp.","Sparrow sp.","higher_rank_expected","needs_review_coarsest_group_only","9G6YK","Passerellidae","Common name (new world)","","9/21/2026","bird","1","buteo_swainsoni.csv; Calamospiza_melanocorys_EP_IH.csv; Cardinalis_sinuatus_EP_IH.csv; Leucophaeus_atricilla_EP_IH.csv; Pipilo_maculatus_EP_IH.csv; Spizella_breweri_EP_IH.csv; surnia_ulula.csv"
+"Stint sp.","Stint sp.","higher_rank_expected","needs_review_coarsest_group_only","3F8J","Calidris","Common name","","9/21/2026","bird","1","Pluvialis_squatarola_EP_IH.csv"
+"Storm-petrel sp.","Storm-petrel sp.","higher_rank_expected","needs_review_coarsest_group_only","622V8","Procellariiformes","Common name","","9/21/2026","bird","1","Ptychoramphus_aleuticus_IH_EP.csv"
+"Swallow sp.","Swallow sp.","higher_rank_expected","needs_review_coarsest_group_only","B3Y","Hirundinidae","Common name","","9/21/2026","bird","1","Aeronautes_saxatalis_EP_IH.csv; Prodotiscus_regulus_CR_EP.csv; Stelgidopteryx_serripennis_EP_IH.csv"
+"Tanager sp.","Tanager sp.","higher_rank_expected","needs_review_coarsest_group_only","H87","Thraupidae","Common name","","9/21/2026","bird","1","Empidonax_virescens_EP_PLZ_IH.csv; setophaga_cerulea.csv"
+"Thrasher sp.","Thrasher sp.","higher_rank_expected","needs_review_coarsest_group_only","CTD","Mimidae","Common name","","9/21/2026","bird","1","mimus_polyglottos.csv"
+"Threskiornithid sp.","Threskiornithid sp.","higher_rank_expected","needs_review_coarsest_group_only","H89","Threskiornithidae","Short name","","9/21/2026","bird","1","Rostrhamus_sociabilis_JZ_EP.csv"
+"Tringinae sp.","Tringinae sp.","higher_rank_expected","needs_review_coarsest_group_only","G4X","Scolopacidae","Not recognized","","9/21/2026","bird","1","Tringa_totanus_GD_EP.csv"
+"trogonidae sp.","trogonidae sp.","higher_rank_expected","needs_review_coarsest_group_only","HJJ","Trogonidae","?","","9/21/2026","","",""
+"unid. Bunting sp.","unid. Bunting sp.","higher_rank_expected","needs_review_coarsest_group_only","6JG5","Passerina","Common name (new world)","","9/21/2026","bird","1","Calcarius_lapponicus_EP_IH.csv"
+"unid. Cormorant sp.","unid. Cormorant sp.","higher_rank_expected","needs_review_coarsest_group_only","62694","Phalacrocoracidae","Common name","","9/21/2026","bird","1","Bubulcus_coromandus_EP_IH.csv"
+"unid. Crane sp.","unid. Crane sp.","higher_rank_expected","needs_review_coarsest_group_only","625DG","Gruidae","Common name","","9/21/2026","bird","1","Bubulcus_coromandus_EP_IH.csv; Bubulcus_ibis_EP_IH.csv"
+"unid. falcon sp.","unid. falcon sp.","higher_rank_expected","needs_review_coarsest_group_only","62SZ6","Falco","Common name","","9/21/2026","","",""
+"unid. furnariid","unid. furnariid","higher_rank_expected","needs_review_coarsest_group_only","6245S","Furnariidae","Short name","","9/21/2026","bird","1","Henicorhina_leucophrys_SEP_CR.csv"
+"unid. Ibis sp.","unid. Ibis sp.","higher_rank_expected","needs_review_coarsest_group_only","H89","Threskiornithidae","Common name","","9/21/2026","bird","1","Bubulcus_coromandus_EP_IH.csv"
+"Unid. Lark sp.","Unid. Lark sp.","higher_rank_expected","needs_review_coarsest_group_only","667","Alaudidae","Common name","","9/21/2026","","",""
+"unid. Owl sp.","unid. Owl sp.","higher_rank_expected","needs_review_coarsest_group_only","466","Strigiformes","Common name","","9/21/2026","bird","1","Eremophila_alpestris_EP_IH.csv"
+"Unid. Raptor sp.","Unid. Raptor sp.","higher_rank_expected","needs_review_coarsest_group_only","V2","Aves","Non-specific","","9/21/2026","","",""
+"unid. screech-owl sp.","unid. screech-owl sp.","higher_rank_expected","needs_review_coarsest_group_only","5N2J","Megascops�","Common name","","9/21/2026","bird","1","Geococcyx_californianus_EP_IH.csv"
+"unid. Tanager sp.","unid. Tanager sp.","higher_rank_expected","needs_review_coarsest_group_only","H87","Thraupidae","Common name","","9/21/2026","bird","1","Setophaga_striata_EP_IH.csv"
+"uria sp.","uria sp.","higher_rank_expected","needs_review_coarsest_group_only","855Y","Uria","?","","9/21/2026","","",""
+"Vireonid sp.","Vireonid sp.","higher_rank_expected","needs_review_coarsest_group_only","626RC","Vireonidae","Short name","","9/21/2026","bird","1","Melanerpes_uropygialis_JZ_EP.csv; Setophaga_townsendi_JZ_EP.csv"
+"Wading bird sp.","Wading bird sp.","higher_rank_expected","needs_review_coarsest_group_only","V2","Aves","Non-specific","","9/21/2026","bird","1","Dendrocygna_bicolor_EP.csv"
+"Warbler sp.","Warbler sp.","higher_rank_expected","needs_review_coarsest_group_only","3RL","Passeriformes","Not specific (old world)","","9/21/2026","bird","1","Chrysococcyx_cupreus_GD_EP.csv"
+"Waterbird sp.","Waterbird sp.","higher_rank_expected","needs_review_coarsest_group_only","V2","Aves","Non-specific","","9/21/2026","bird","1","athene_cunicularia.csv"
+"Waterfowl sp.","Waterfowl sp.","higher_rank_expected","needs_review_coarsest_group_only","PQ","Anseriformes","Common name","","9/21/2026","bird","1","Antigone_canadensis_EP_IH.csv; aquila_chrysaetos.csv; Fulica_americana_EP_IH.csv; Gavia_immer_EP_IH.csv; Phasianus_colchicus.csv"
+"Woodpecker sp.","Woodpecker sp.","higher_rank_expected","needs_review_coarsest_group_only","625L8","Picidae","Common name","","9/21/2026","bird","1","baeolophus_atricristatus.csv; baeolophus_ridgwayi.csv; Cardinalis_sinuatus_EP_IH.csv; certhia_americana.csv; Chondestes_grammacus_EP_IH.csv; Cinclus_mexicanus_JZ_EP.csv; Contopus_pertinax_EP_IH.csv; Myiarchus_tuberculifer_EP_IH.csv; Myiodynastes_luteiventris_EP_IH.csv; Pitangus_sulphuratus_EP_IH.csv; Poecile_cinctus_EP_CR.csv; Quiscalus_quiscula_JZ_EP.csv; sialia_currucoides.csv; sialia_sialis.csv; sitta_carolinensis.csv; sitta_pusilla.csv; sitta_pygmaea.csv; sturnus_vulgaris.csv; surnia_ulula.csv; Troglodytes_hiemalis_EP_IH.csv; Troglodytes_pacificus_EP_IH.csv; tyto_alba.csv"
+"Wood-warbler sp.","Wood-warbler sp.","higher_rank_expected","needs_review_coarsest_group_only","626BR","Parulidae","Common name","","9/21/2026","bird","1","mniotilta_varia.csv"
+"Wren sp.","Wren sp.","higher_rank_expected","needs_review_coarsest_group_only","626S2","Troglodytidae","Common name","","9/21/2026","bird","1","Rallus_limicola_EP_IH.csv"
+"Acanthoscelides derifieldi","Acanthoscelides derifieldi","full_name","needs_review_rank_mismatch","","","","","12/9/2026","invertebrate","1","Desmanthus_obtusus_MRS - entry.csv"
+"Acari","Acari","higher_rank_expected","needs_manual_id","","","","","12/9/2026","invertebrate","1","Marmosa_zeledoni_JNS.csv"
+"Acarina trombiculidae","Acarina trombiculidae","full_name","needs_review_rank_mismatch","","","","","12/9/2026","invertebrate","1","Peromyscus_nicaraguae_LHP.csv"
+"Aenicteques chapmani","Aenicteques chapmani","full_name","needs_manual_id","","","","","12/9/2026","invertebrate","1","Badister_notatus_TN.csv"
+"African eleusine indica (l.) gaertn.","African eleusine indica (l.) gaertn.","full_name","needs_review_rank_mismatch","","","","","12/9/2026","plant","1","Reithrodontomys_rodriguezi_LHP.csv"
+"Ageratum conyzoides l.","Ageratum conyzoides l.","full_name","needs_review_rank_mismatch","","","","","12/9/2026","plant","1","Reithrodontomys_rodriguezi_LHP.csv"
+"Amblyomma göldii","Amblyomma göldii","full_name","needs_review_rank_mismatch","","","","","12/9/2026","invertebrate","1","Tamandua _mexicana_JMS.csv"
+"Amblyomma geagy","Amblyomma geagy","full_name","needs_review_rank_mismatch","","","","","12/9/2026","invertebrate","1","Tamandua _mexicana_JMS.csv"
+"Amphibia sp.","Amphibia sp.","higher_rank_expected","needs_review_coarsest_group_only","","","","","12/9/2026","amphibian","1","Tamandua _mexicana_JMS.csv"
+"Anaplasma brasiliensis","Anaplasma brasiliensis","full_name","needs_review_rank_mismatch","","","","","12/9/2026","bacteria","1","Tamandua _mexicana_JMS.csv"
+"Androlaelaps circularis","Androlaelaps circularis","full_name","needs_review_rank_mismatch","","","","","12/9/2026","invertebrate","1","Peromyscus_nicaraguae_LHP.csv"
+"Antennophorus foreli","Antennophorus foreli","full_name","needs_review_rank_mismatch","","","","","12/9/2026","invertebrate","1","Badister_notatus_TN.csv"
+"Antennophorus grandis","Antennophorus grandis","full_name","needs_review_rank_mismatch","","","","","12/9/2026","invertebrate","1","Badister_notatus_TN.csv"
+"Antennophorus uhlmanni","Antennophorus uhlmanni","full_name","needs_review_rank_mismatch","","","","","12/9/2026","invertebrate","1","Badister_notatus_TN.csv"
+"Asclepias curassavica l","Asclepias curassavica l","full_name","needs_review_rank_mismatch","","","","","12/9/2026","plant","1","Reithrodontomys_rodriguezi_LHP.csv"
+"Aspidodera lacombeae","Aspidodera lacombeae","full_name","needs_review_rank_mismatch","","","","","12/9/2026","invertebrate","1","Tamandua _mexicana_JMS.csv"
+"Aves sp.","Aves sp.","higher_rank_expected","needs_review_coarsest_group_only","V2","Aves","Correct","","12/9/2026","bird","1","Euphonia_minuta_VS.csv; Tamandua _mexicana_JMS.csv"
+"Aviccenia sp.","Aviccenia sp.","higher_rank_expected","needs_review_coarsest_group_only","","","","","12/9/2026","plant","1","Tamandua _mexicana_JMS.csv"
+"Bacteria sp.","Bacteria sp.","higher_rank_expected","needs_manual_id","","","","","12/9/2026","bacteria","1","Lampetra_Aepyptera_JAH.csv"
+"Blarinobia simplex","Blarinobia simplex","full_name","needs_review_rank_mismatch","","","","","12/9/2026","invertebrate","1","Blarina_carolinensis_TN.csv"
+"Boas taurus","Boas taurus","full_name","needs_review_rank_mismatch","","","","","12/9/2026","mammal","1","Tamandua _mexicana_JMS.csv"
+"Bradypostrongylus panamensis","Bradypostrongylus panamensis","full_name","needs_review_rank_mismatch","","","","","12/9/2026","invertebrate","1","Tamandua _mexicana_JMS.csv"
+"Branta leucopsis x anser indicus","Branta leucopsis x anser indicus","full_name","needs_review_rank_mismatch","VQTKQ","Anser indicus x Branta leucopsis","?","","12/9/2026","bird","1","Branta_leucopsis_GD_EP.csv"
+"Caenostrongylus splendidus","Caenostrongylus splendidus","full_name","needs_review_rank_mismatch","","","","","12/9/2026","invertebrate","1","Tamandua _mexicana_JMS.csv"
+"Candidatus rickettsia amblyommii","Candidatus rickettsia amblyommii","full_name","needs_review_rank_mismatch","","","","","12/9/2026","bacteria","1","Tamandua _mexicana_JMS.csv"
+"Candidatus rickettsia colombianensi","Candidatus rickettsia colombianensi","full_name","needs_review_rank_mismatch","","","","","12/9/2026","bacteria","1","Tamandua _mexicana_JMS.csv"
+"Candidatus rickettsia lanei","Candidatus rickettsia lanei","full_name","needs_review_rank_mismatch","","","","","12/9/2026","bacteria","1","Tamandua _mexicana_JMS.csv"
+"Candidatus rickettsia tarasevichiae","Candidatus rickettsia tarasevichiae","full_name","needs_review_rank_mismatch","","","","","12/9/2026","bacteria","1","Tamandua _mexicana_JMS.csv"
+"Caponotus sp.","Caponotus sp.","higher_rank_expected","needs_manual_id","","","","","12/9/2026","invertebrate","1","Tamandua _mexicana_JMS.csv"
+"Ceboidea sp.","Ceboidea sp.","higher_rank_expected","needs_review_coarsest_group_only","","","","","12/9/2026","mammal","1","Tamandua _mexicana_JMS.csv"
+"Centrarchid","Centrarchid","higher_rank_expected","needs_manual_id","","","","","12/9/2026","fish","1","Pteronotropis_hypselopterus_SEH.csv"
+"Ceratina sp.","Ceratina sp.","higher_rank_expected","needs_manual_id","","","","","12/9/2026","invertebrate","1","Reithrodontomys_rodriguezi_LHP.csv"
+"Chaenius latticolis","Chaenius latticolis","full_name","needs_manual_id","","","","","12/9/2026","invertebrate","1","Amblygnathus_mexicanus_CR.csv"
+"Chlorella sp","Chlorella sp","higher_rank_expected","needs_manual_id","","","","","12/9/2026","algae","1","Lampetra_Aepyptera_JAH.csv"
+"Chrysomellidae sp.","Chrysomellidae sp.","higher_rank_expected","needs_manual_id","","","","","12/9/2026","invertebrate","1","Desmanthus_obtusus_MRS - entry.csv"
+"Chrysopsis pilosa","Chrysopsis pilosa","full_name","needs_review_rank_mismatch","","","","","12/9/2026","plant","1","Collinsonia_tuberosa_MRS - entry.csv"
+"Coccinellid sp.","Coccinellid sp.","higher_rank_expected","needs_manual_id","","","","","12/9/2026","invertebrate","1","Amblygnathus_mexicanus_CR.csv"
+"Coleopterans","Coleopterans","higher_rank_expected","needs_manual_id","","","","","12/9/2026","invertebrate","1","Peromyscus_nicaraguae_LHP.csv"
+"Cosmos bipinnatus cav.","Cosmos bipinnatus cav.","full_name","needs_review_rank_mismatch","","","","","12/9/2026","plant","1","Reithrodontomys_rodriguezi_LHP.csv"
+"Cosmos sulphureus cav.","Cosmos sulphureus cav.","full_name","needs_review_rank_mismatch","","","","","12/9/2026","plant","1","Reithrodontomys_rodriguezi_LHP.csv"
+"Coxiella sp.","Coxiella sp.","higher_rank_expected","needs_manual_id","","","","","12/9/2026","bacteria","1","Tamandua _mexicana_JMS.csv"
+"Cryptometasternum queenslandense","Cryptometasternum queenslandense","full_name","needs_review_rank_mismatch","","","","","12/9/2026","invertebrate","1","Badister_notatus_TN.csv"
+"Curculuonidae sp.","Curculuonidae sp.","higher_rank_expected","needs_manual_id","","","","","12/9/2026","invertebrate","1","Didiplis_diandra_MRS - entry.csv"
+"Cyprinid","Cyprinid","higher_rank_expected","needs_manual_id","","","","","12/9/2026","fish","1","Pteronotropis_hypselopterus_SEH.csv"
+"Dasyprocta paraguayensis","Dasyprocta paraguayensis","full_name","needs_review_rank_mismatch","","","","","12/9/2026","mammal","1","Sylvilagus_gabbi_JNS.csv"
+"Degeneria sp.","Degeneria sp.","higher_rank_expected","needs_manual_id","","","","","12/9/2026","invertebrate","2","Magnolia_pyramidata_JMS.csv"
+"Diatoma sp","Diatoma sp","higher_rank_expected","needs_manual_id","","","","","12/9/2026","algae","1","Lampetra_Aepyptera_JAH.csv"
+"Diptera","Diptera","higher_rank_expected","needs_manual_id","","","","","12/9/2026","invertebrate","1","Micropterus_henshalli_JAH - entry.csv"
+"Diptera sp.","Diptera sp.","higher_rank_expected","needs_manual_id","","","","","12/9/2026","invertebrate","1","Amblygnathus_mexicanus_CR.csv; Anisodactylus_merula_MRS - entry.csv; Blarina_carolinensis_TN.csv"
+"Echinonyssus blarinae","Echinonyssus blarinae","full_name","needs_review_rank_mismatch","","","","","12/9/2026","invertebrate","1","Blarina_carolinensis_TN.csv"
+"Eimeria corticulata","Eimeria corticulata","full_name","needs_review_rank_mismatch","","","","","12/9/2026","protist","1","Tamandua _mexicana_JMS.csv"
+"Eimeria marajoensis","Eimeria marajoensis","full_name","needs_review_rank_mismatch","","","","","12/9/2026","protist","1","Tamandua _mexicana_JMS.csv"
+"Eimeria tamanduae","Eimeria tamanduae","full_name","needs_review_rank_mismatch","","","","","12/9/2026","protist","1","Tamandua _mexicana_JMS.csv"
+"Ephemoptera","Ephemoptera","higher_rank_expected","needs_manual_id","","","","","12/9/2026","invertebrate","1","Micropterus_henshalli_JAH - entry.csv"
+"Eunotia sp a","Eunotia sp a","full_name","needs_review_rank_mismatch","","","","","12/9/2026","algae","1","Lampetra_Aepyptera_JAH.csv"
+"Eunotia sp b","Eunotia sp b","full_name","needs_review_rank_mismatch","","","","","12/9/2026","algae","1","Lampetra_Aepyptera_JAH.csv"
+"Euzercon balzani","Euzercon balzani","full_name","needs_review_rank_mismatch","","","","","12/9/2026","invertebrate","1","Badister_notatus_TN.csv"
+"Euzercon brachys","Euzercon brachys","full_name","needs_review_rank_mismatch","","","","","12/9/2026","invertebrate","1","Badister_notatus_TN.csv"
+"Euzercon dolichos","Euzercon dolichos","full_name","needs_review_rank_mismatch","","","","","12/9/2026","invertebrate","1","Badister_notatus_TN.csv"
+"Euzercon latus","Euzercon latus","full_name","needs_review_rank_mismatch","","","","","12/9/2026","invertebrate","1","Badister_notatus_TN.csv"
+"Filicapitis longicollis","Filicapitis longicollis","full_name","needs_review_rank_mismatch","","","","","12/9/2026","invertebrate","1","Tamandua _mexicana_JMS.csv"
+"Fontesia fontesi","Fontesia fontesi","full_name","needs_review_rank_mismatch","","","","","12/9/2026","invertebrate","1","Tamandua _mexicana_JMS.csv"
+"Fontesia secunda","Fontesia secunda","full_name","needs_review_rank_mismatch","","","","","12/9/2026","invertebrate","1","Tamandua _mexicana_JMS.csv"
+"Frangula alnus mill","Frangula alnus mill","full_name","needs_review_rank_mismatch","","","","","12/9/2026","plant","1","Collinsonia_tuberosa_MRS - entry.csv"
+"Frankia sp.","Frankia sp.","higher_rank_expected","needs_manual_id","","","","","12/9/2026","bacteria","1","Magnolia_pyramidata_JMS.csv"
+"G. laruei","G. laruei","full_name","needs_manual_id","","","","","12/9/2026","invertebrate","1","Moxostoma_carinatum_JAH - entry.csv"
+"Galerucella birmanica","Galerucella birmanica","full_name","needs_review_rank_mismatch","","","","","12/9/2026","invertebrate","1","Didiplis_diandra_MRS - entry.csv"
+"Geocordis punctis","Geocordis punctis","full_name","needs_manual_id","","","","","12/9/2026","invertebrate","1","Amblygnathus_mexicanus_CR.csv"
+"Geocoris punctipes","Geocoris punctipes","full_name","needs_review_rank_mismatch","","","","","12/9/2026","plant","1","Amblygnathus_mexicanus_CR.csv"
+"Graphidiops costalimai","Graphidiops costalimai","full_name","needs_review_rank_mismatch","","","","","12/9/2026","invertebrate","1","Tamandua _mexicana_JMS.csv"
+"Graphidiops inqequalis","Graphidiops inqequalis","full_name","needs_review_rank_mismatch","","","","","12/9/2026","invertebrate","1","Tamandua _mexicana_JMS.csv"
+"Graphidiops major","Graphidiops major","full_name","needs_review_rank_mismatch","","","","","12/9/2026","invertebrate","1","Tamandua _mexicana_JMS.csv"
+"Graphidiops ruschii","Graphidiops ruschii","full_name","needs_review_rank_mismatch","","","","","12/9/2026","invertebrate","1","Tamandua _mexicana_JMS.csv"
+"Haemaphysalis leporispalus","Haemaphysalis leporispalus","full_name","needs_review_rank_mismatch","","","","","12/9/2026","invertebrate","1","Sylvilagus_gabbi_JNS.csv"
+"Hansen's disease","Hansen's disease","full_name","needs_review_rank_mismatch","","","","","12/9/2026","mammal","1","Tamandua _mexicana_JMS.csv"
+"Hirstionyssus alvarezi","Hirstionyssus alvarezi","full_name","needs_review_rank_mismatch","","","","","12/9/2026","invertebrate","1","Peromyscus_nicaraguae_LHP.csv"
+"Isoptera sp.","Isoptera sp.","higher_rank_expected","needs_manual_id","","","","","12/9/2026","invertebrate","1","Blarina_carolinensis_TN.csv; Tamandua _mexicana_JMS.csv"
+"Ixodoidea sp.","Ixodoidea sp.","higher_rank_expected","needs_manual_id","","","","","12/9/2026","invertebrate","1","Tamandua _mexicana_JMS.csv"
+"Junonia coenia nigrosuffusa","Junonia coenia nigrosuffusa","full_name","needs_review_rank_mismatch","","","","","12/9/2026","invertebrate","1","Collinsonia_tuberosa_MRS - entry.csv"
+"L. macrochirus","L. macrochirus","full_name","needs_manual_id","","","","","12/9/2026","fish","1","Pteronotropis_hypselopterus_SEH.csv"
+"Lactobacilli sp.","Lactobacilli sp.","higher_rank_expected","needs_manual_id","","","","","12/9/2026","bacteria","1","Tamandua _mexicana_JMS.csv"
+"Lantana urticifolia mill.","Lantana urticifolia mill.","full_name","needs_review_rank_mismatch","","","","","12/9/2026","plant","1","Reithrodontomys_rodriguezi_LHP.csv"
+"Leishmania amazonensis","Leishmania amazonensis","full_name","needs_review_rank_mismatch","","","","","12/9/2026","protist","1","Tamandua _mexicana_JMS.csv"
+"Leishmania amazonesis","Leishmania amazonesis","full_name","needs_review_rank_mismatch","","","","","12/9/2026","protist","1","Tamandua _mexicana_JMS.csv"
+"Leishmania brazilensis panamensis","Leishmania brazilensis panamensis","full_name","needs_review_rank_mismatch","","","","","12/9/2026","protist","1","Tamandua _mexicana_JMS.csv"
+"Leishmania braziliensis","Leishmania braziliensis","full_name","needs_review_rank_mismatch","","","","","12/9/2026","protist","1","Tamandua _mexicana_JMS.csv"
+"Leishmania braziliensis guyanensis","Leishmania braziliensis guyanensis","full_name","needs_review_rank_mismatch","","","","","12/9/2026","protist","1","Tamandua _mexicana_JMS.csv"
+"Leishmania braziliensis panamensis","Leishmania braziliensis panamensis","full_name","needs_review_rank_mismatch","","","","","12/9/2026","protist","1","Tamandua _mexicana_JMS.csv"
+"Leishmania colombiensis","Leishmania colombiensis","full_name","needs_review_rank_mismatch","","","","","12/9/2026","protist","1","Tamandua _mexicana_JMS.csv"
+"Leishmania equatoriensis","Leishmania equatoriensis","full_name","needs_review_rank_mismatch","","","","","12/9/2026","protist","1","Tamandua _mexicana_JMS.csv"
+"Leishmania herreri","Leishmania herreri","full_name","needs_review_rank_mismatch","","","","","12/9/2026","protist","1","Tamandua _mexicana_JMS.csv"
+"Leishmania infantum","Leishmania infantum","full_name","needs_review_rank_mismatch","","","","","12/9/2026","protist","1","Tamandua _mexicana_JMS.csv"
+"Leishmania mexicana","Leishmania mexicana","full_name","needs_review_rank_mismatch","","","","","12/9/2026","protist","1","Tamandua _mexicana_JMS.csv"
+"Leishmania shawi","Leishmania shawi","full_name","needs_review_rank_mismatch","","","","","12/9/2026","protist","1","Tamandua _mexicana_JMS.csv"
+"Leptospira sp.","Leptospira sp.","higher_rank_expected","needs_manual_id","","","","","12/9/2026","bacteria","1","Tamandua _mexicana_JMS.csv"
+"Lutzomyia trapidoi","Lutzomyia trapidoi","full_name","needs_review_rank_mismatch","","","","","12/9/2026","invertebrate","1","Tamandua _mexicana_JMS.csv"
+"Lythrum salicaria l.","Lythrum salicaria l.","full_name","needs_review_rank_mismatch","","","","","12/9/2026","plant","1","Didiplis_diandra_MRS - entry.csv"
+"M. salmoides","M. salmoides","full_name","needs_manual_id","","","","","12/9/2026","fish","1","Pteronotropis_hypselopterus_SEH.csv"
+"Magnolia macrophylla var. macrophylla","Magnolia macrophylla var. macrophylla","full_name","needs_review_rank_mismatch","","","","","12/9/2026","plant","1","Magnolia_pyramidata_JMS.csv"
+"Mammalia sp.","Mammalia sp.","higher_rank_expected","needs_review_coarsest_group_only","","","","","12/9/2026","mammal","1","Tamandua _mexicana_JMS.csv"
+"Micropterus sp. cf. punctulatus","Micropterus sp. cf. punctulatus","excluded","excluded_manual_review","","","","","12/9/2026","fish","1","Pteronotropis_hypselopterus_SEH.csv"
+"Midichloria sp.","Midichloria sp.","higher_rank_expected","needs_manual_id","","","","","12/9/2026","bacteria","1","Tamandua _mexicana_JMS.csv"
+"Myio chanes sp.","Myio chanes sp.","higher_rank_expected","needs_review_coarsest_group_only","3TJF","Contopus","Old name","","12/9/2026","bird","1","Sylvilagus_gabbi_JNS.csv"
+"Myiochanes cinereus","Myiochanes cinereus","full_name","needs_review_rank_mismatch","XVRY","Contopus cinereus","Old name","","12/9/2026","bird","1","Sylvilagus_gabbi_JNS.csv"
+"Mymecophaga sp.","Mymecophaga sp.","higher_rank_expected","needs_review_coarsest_group_only","","","","","12/9/2026","mammal","1","Tamandua _mexicana_JMS.csv"
+"Myristica sp.","Myristica sp.","higher_rank_expected","needs_manual_id","","","","","12/9/2026","invertebrate","1","Magnolia_pyramidata_JMS.csv"
+"Myrrnecohius fasciatus","Myrrnecohius fasciatus","full_name","needs_review_rank_mismatch","","","","","12/9/2026","mammal","1","Tamandua _mexicana_JMS.csv"
+"Nabidae sp.","Nabidae sp.","higher_rank_expected","needs_review_coarsest_group_only","","","","","12/9/2026","plant","2","Amblygnathus_mexicanus_CR.csv"
+"Nasuina sp.","Nasuina sp.","higher_rank_expected","needs_review_coarsest_group_only","","","","","12/9/2026","mammal","1","Tamandua _mexicana_JMS.csv"
+"Navicula sp","Navicula sp","higher_rank_expected","needs_manual_id","","","","","12/9/2026","algae","1","Lampetra_Aepyptera_JAH.csv"
+"Nitzschia sp","Nitzschia sp","higher_rank_expected","needs_manual_id","","","","","12/9/2026","algae","1","Lampetra_Aepyptera_JAH.csv"
+"Ocrycteropus afer","Ocrycteropus afer","full_name","needs_review_rank_mismatch","","","","","12/9/2026","mammal","1","Tamandua _mexicana_JMS.csv"
+"Opillones sp.","Opillones sp.","higher_rank_expected","needs_manual_id","","","","","12/9/2026","invertebrate","1","Amblygnathus_mexicanus_CR.csv"
+"Orobanche ramosa","Orobanche ramosa","full_name","needs_review_rank_mismatch","","","","","12/9/2026","plant","1","Magnolia_pyramidata_JMS.csv"
+"Otorhynchus sulcatus","Otorhynchus sulcatus","full_name","needs_manual_id","","","","","12/9/2026","invertebrate","1","Magnolia_pyramidata_JMS.csv"
+"Panicum trichoides sw.","Panicum trichoides sw.","full_name","needs_review_rank_mismatch","","","","","12/9/2026","plant","1","Reithrodontomys_rodriguezi_LHP.csv"
+"Papilonoidea","Papilonoidea","higher_rank_expected","needs_manual_id","","","","","12/9/2026","invertebrate","1","Collinsonia_tuberosa_MRS - entry.csv"
+"Passalus interstitialis","Passalus interstitialis","full_name","needs_review_rank_mismatch","","","","","12/9/2026","invertebrate","1","Badister_notatus_TN.csv"
+"Passeroidea sp.","Passeroidea sp.","higher_rank_expected","needs_review_coarsest_group_only","3RL","Passeriformes","Superfamily aggregated to order","","12/9/2026","bird","1","Collinsonia_tuberosa_MRS - entry.csv"
+"Pediococci pentosaceus","Pediococci pentosaceus","full_name","needs_manual_id","","","","","12/9/2026","bacteria","1","Tamandua _mexicana_JMS.csv"
+"Pediococci sp.","Pediococci sp.","higher_rank_expected","needs_manual_id","","","","","12/9/2026","bacteria","1","Tamandua _mexicana_JMS.csv"
+"Peolcites chalcites","Peolcites chalcites","full_name","needs_manual_id","","","","","12/9/2026","invertebrate","1","Amblygnathus_mexicanus_CR.csv"
+"Pleuronectocelaeno austriaca","Pleuronectocelaeno austriaca","full_name","needs_review_rank_mismatch","","","","","12/9/2026","invertebrate","1","Badister_notatus_TN.csv"
+"Pleuronectocelaeno japonica","Pleuronectocelaeno japonica","full_name","needs_review_rank_mismatch","","","","","12/9/2026","invertebrate","1","Badister_notatus_TN.csv"
+"Poelcites sculptus","Poelcites sculptus","full_name","needs_manual_id","","","","","12/9/2026","invertebrate","1","Amblygnathus_mexicanus_CR.csv"
+"Protomyobia blarinae","Protomyobia blarinae","full_name","needs_review_rank_mismatch","","","","","12/9/2026","invertebrate","1","Blarina_carolinensis_TN.csv"
+"Protomyobia panamensis","Protomyobia panamensis","full_name","needs_review_rank_mismatch","","","","","12/9/2026","invertebrate","1","Reithrodontomys_garichensis_LHP.csv"
+"Psoralges libertus","Psoralges libertus","full_name","needs_review_rank_mismatch","","","","","12/9/2026","invertebrate","1","Tamandua _mexicana_JMS.csv"
+"Pteronotropis sp. cf. hypselopterus","Pteronotropis sp. cf. hypselopterus","excluded","excluded_manual_review","","","","","12/9/2026","fish","1","Pteronotropis_hypselopterus_SEH.csv"
+"Reptilia sp.","Reptilia sp.","higher_rank_expected","needs_review_coarsest_group_only","","","","","12/9/2026","reptile","1","Tamandua _mexicana_JMS.csv"
+"Rhinosciurirs laticatiduatus","Rhinosciurirs laticatiduatus","full_name","needs_review_rank_mismatch","","","","","12/9/2026","mammal","1","Tamandua _mexicana_JMS.csv"
+"Salmonella sp.","Salmonella sp.","higher_rank_expected","needs_manual_id","","","","","12/9/2026","bacteria","1","Tamandua _mexicana_JMS.csv"
+"Siphonaptera","Siphonaptera","higher_rank_expected","needs_manual_id","","","","","12/9/2026","invertebrate","1","Marmosa_zeledoni_JNS.csv"
+"Staphylinideae sp.","Staphylinideae sp.","higher_rank_expected","needs_manual_id","","","","","12/9/2026","invertebrate","1","Magnolia_pyramidata_JMS.csv"
+"Streptococcaceae sp,.","Streptococcaceae sp,.","full_name","needs_review_rank_mismatch","","","","","12/9/2026","bacteria","1","Tamandua _mexicana_JMS.csv"
+"Sylvilagus minensis","Sylvilagus minensis","full_name","needs_review_rank_mismatch","","","","","12/9/2026","mammal","1","Sylvilagus_gabbi_JNS.csv"
+"Tachyglossus uculeatus","Tachyglossus uculeatus","full_name","needs_review_rank_mismatch","","","","","12/9/2026","mammal","1","Tamandua _mexicana_JMS.csv"
+"Telegonus cellus","Telegonus cellus","full_name","needs_review_rank_mismatch","","","","","12/9/2026","invertebrate","1","Collinsonia_tuberosa_MRS - entry.csv"
+"Tenebrioniae sp.","Tenebrioniae sp.","higher_rank_expected","needs_manual_id","","","","","12/9/2026","invertebrate","1","Anisodactylus_merula_MRS - entry.csv"
+"Tenneseelum formicum","Tenneseelum formicum","full_name","needs_manual_id","","","","","12/9/2026","invertebrate","1","Amblygnathus_mexicanus_CR.csv"
+"Tervitermes bettonianus","Tervitermes bettonianus","full_name","needs_manual_id","","","","","12/9/2026","invertebrate","1","Tamandua _mexicana_JMS.csv"
+"Trichodiplogynium bipilis","Trichodiplogynium bipilis","full_name","needs_review_rank_mismatch","","","","","12/9/2026","invertebrate","1","Badister_notatus_TN.csv"
+"Trichodiplogynium carlosi","Trichodiplogynium carlosi","full_name","needs_review_rank_mismatch","","","","","12/9/2026","invertebrate","1","Badister_notatus_TN.csv"
+"Trichodiplogynium mesoamericanum","Trichodiplogynium mesoamericanum","full_name","needs_review_rank_mismatch","","","","","12/9/2026","invertebrate","1","Badister_notatus_TN.csv"
+"Trichodiplogynium sadlbergi","Trichodiplogynium sadlbergi","full_name","needs_review_rank_mismatch","","","","","12/9/2026","invertebrate","1","Badister_notatus_TN.csv"
+"Trichomonas aragaoi","Trichomonas aragaoi","full_name","needs_review_rank_mismatch","","","","","12/9/2026","protist","1","Tamandua _mexicana_JMS.csv"
+"Tropaeolum moritzianum klotzsch","Tropaeolum moritzianum klotzsch","full_name","needs_review_rank_mismatch","","","","","12/9/2026","plant","1","Reithrodontomys_rodriguezi_LHP.csv"
+"Trypanosoma legeri","Trypanosoma legeri","full_name","needs_review_rank_mismatch","","","","","12/9/2026","protist","1","Tamandua _mexicana_JMS.csv"
+"Trypanosoma legery","Trypanosoma legery","full_name","needs_review_rank_mismatch","","","","","12/9/2026","protist","1","Tamandua _mexicana_JMS.csv"
+"Vireo virescens vividior","Vireo virescens vividior","full_name","needs_review_rank_mismatch","7L6HJ","Vireo olivaceus vividior�","Old name","","12/9/2026","bird","1","Aimophila_rufescens_LB_LM.csv"
+"Xiphorhynchus iachrymosus","Xiphorhynchus iachrymosus","full_name","needs_review_rank_mismatch","7FX9C","Xiphorhynchus lachrymosus","typo","","12/9/2026","bird","1","Microrhopias_quixensis_AF.csv"
+"Lespedeza striata","Lespedeza striata","full_name","needs_review_rank_mismatch","","","","","12/14/2026","plant","1","Galactia_volubilis_TN.csv"
+"Ambrosia elatior","Ambrosia elatior","full_name","needs_review_rank_mismatch","","","","","12/14/2026","plant","1","Galactia_volubilis_TN.csv"
+"Rubus fruticosus","Rubus fruticosus","full_name","needs_review_rank_mismatch","","","","","12/14/2026","plant","1","Galactia_volubilis_TN.csv"
+"P. longuemareu","P. longuemareu","full_name","needs_review_rank_mismatch","4FQ2C","Phaethornis longuemareus","","","12/14/2026","bird","1","Glaucis_aeneus_LB.csv"
+"Camegiea gigantea","Camegiea gigantea","full_name","needs_review_rank_mismatch","","","","","12/14/2026","plant","1","Glaucis_aeneus_LB.csv"
+"C. raymondii","C. raymondii","full_name","needs_review_rank_mismatch","","","","","12/14/2026","plant","1","Glaucis_aeneus_LB.csv"
+"Arremon kuehnerii","Arremon kuehnerii","full_name","needs_review_rank_mismatch","67T7V","Arremon brunneinucha","unrecognized","","12/14/2026","bird","1","Henicorhina_leucophrys_SEP_CR.csv"
+"Trachycineta bicolor","Trachycineta bicolor","full_name","needs_review_rank_mismatch","54CBB","Tachycineta bicolor","typo","","12/14/2026","bird","1","melanerpes_lewis_IH_EP.csv"
+"Thryothorus pleurostictus acaciarum","Thryothorus pleurostictus acaciarum","full_name","needs_review_rank_mismatch","7L5BS","Thryophilus pleurostictus acaciarum","Old name","","12/14/2026","bird","1","Polioptila_albiloris_SEP_CR.csv"
+"Micropallas graysoni","Micropallas graysoni","full_name","needs_review_rank_mismatch","5JNY3","Micrathene whitneyi graysoni","Old name","","12/14/2026","bird","1","Troglodytes_sissonii_JNS_CR.csv"
+"Pipilo carmani","Pipilo carmani","full_name","needs_review_rank_mismatch","5KGFS","Pipilo maculatus socorroensis","Old name","","12/14/2026","bird","1","Troglodytes_sissonii_JNS_CR.csv"
+"S. sula","S. sula","full_name","needs_review_rank_mismatch","53FBJ","Sula sula","Short name","","12/14/2026","bird","1","Troglodytes_tanneri_OG_CR.csv"
+"Columbigallina talpacoti rufipennis","Columbigallina talpacoti rufipennis","full_name","needs_review_rank_mismatch","5GKFS","Columbina talpacoti rufipennis","typo","","12/14/2026","bird","1","Caryothraustes_poliogaster_OG.csv"
+"E. gouldi","E. gouldi","full_name","needs_review_rank_mismatch","3CMPD","Euphonia gouldi","short name","","12/14/2026","bird","1","Euphonia_gouldi_OG.csv"
+"E. affinis","E. affinis","full_name","needs_review_rank_mismatch","3CMP2","Euphonia affinis","short name","","12/14/2026","bird","1","Euphonia_gouldi_OG.csv"
+"Mimus orpheus","Mimus orpheus","full_name","needs_review_rank_mismatch","5JPYK","Mimus polyglottos orpheus","short name","","12/14/2026","bird","1","Euphonia_gouldi_OG.csv"
+"Dendroica auricapilla","Dendroica auricapilla","full_name","needs_review_rank_mismatch","7L3PL","Setophaga petechia eoa","old name","","12/14/2026","bird","1","Euphonia_gouldi_OG.csv"
+"Vireo caymanensis","Vireo caymanensis","full_name","needs_review_rank_mismatch","5LRYF","Vireo magister caymanensis","Short name","","12/14/2026","bird","1","Euphonia_gouldi_OG.csv"
+"Euetheia olivacea","Euetheia olivacea","full_name","needs_review_rank_mismatch","7BYPJ","Tiaris olivaceus","old name","","12/14/2026","bird","1","Euphonia_gouldi_OG.csv"
+"Centurus caymanensis","Centurus caymanensis","full_name","needs_review_rank_mismatch","5JL9N","Melanerpes superciliaris caymanensis","old name","","12/14/2026","bird","1","Euphonia_gouldi_OG.csv"
+"Columbigallina passerina insularis","Columbigallina passerina insularis","full_name","needs_review_rank_mismatch","5GKF6","Columbina passerina insularis","typo","","12/14/2026","bird","1","Euphonia_gouldi_OG.csv"
+"Contopus vicinus","Contopus vicinus","full_name","needs_review_rank_mismatch","XVSB","Contopus virens","old name","","12/14/2026","bird","1","Euphonia_gouldi_OG.csv"
+"Butorides saturatus","Butorides saturatus","full_name","needs_review_rank_mismatch","NZ6M","Butorides virescens","old name","","12/14/2026","bird","1","Euphonia_gouldi_OG.csv"
+"Centurus santacruzi pauper","Centurus santacruzi pauper","full_name","needs_review_rank_mismatch","7XFJK","Melanerpes santacruzi pauper","old name","","12/14/2026","bird","1","Euphonia_gouldi_OG.csv"
+"Thryothorus maculipectus umbrinus","Thryothorus maculipectus umbrinus","full_name","needs_review_rank_mismatch","5KCTC","Pheugopedius maculipectus umbrinus","old name","","12/14/2026","bird","1","Euphonia_gouldi_OG.csv"
+"Rhynchocyclus cinereiceps","Rhynchocyclus cinereiceps","full_name","needs_review_rank_mismatch","57BJZ","Tolmomyias sulphurescens","old name","","12/14/2026","bird","1","Euphonia_gouldi_OG.csv"
+"Rupornis ruficauda","Rupornis ruficauda","full_name","needs_review_rank_mismatch","4TQN2","Rupornis magnirostris","old name","","12/14/2026","bird","1","Euphonia_gouldi_OG.csv"
+"Chiromachæris candæi","Chiromachæris candæi","full_name","needs_review_rank_mismatch","3XSTS","Manacus candei�","old name","","12/14/2026","bird","1","Euphonia_gouldi_OG.csv"
+"Elainea pagana","Elainea pagana","full_name","needs_review_rank_mismatch","38XGJ","Elaenia flavogaster","old name","","12/14/2026","bird","1","Euphonia_gouldi_OG.csv"
+"Volatinia splendens","Volatinia splendens","full_name","needs_review_rank_mismatch","5LS6V","Volatinia jacarina splendens","old name","","12/14/2026","bird","1","Euphonia_gouldi_OG.csv"
+"Dendrornis eburneirostris","Dendrornis eburneirostris","full_name","needs_review_rank_mismatch","7L8CJ","Xiphorhynchus flavigaster eburneirostris","old name","","12/14/2026","bird","1","Euphonia_gouldi_OG.csv"
+"Rhamphcoænus rufiventris","Rhamphcoænus rufiventris","full_name","needs_review_rank_mismatch","7KPQ6","Ramphocaenus melanurus rufiventris�","typo","","12/14/2026","bird","1","Euphonia_gouldi_OG.csv"
+"Ceophlœus scapularis","Ceophlœus scapularis","full_name","needs_review_rank_mismatch","5GZFQ","Dryocopus lineatus scapularis","old name","","12/14/2026","bird","1","Euphonia_gouldi_OG.csv"
+"Myiozetetes texensis","Myiozetetes texensis","full_name","needs_review_rank_mismatch","CQRV2","Myiozetetes similis texensis","subspecies","","12/14/2026","bird","1","Euphonia_gouldi_OG.csv"
+"Merula grayi","Merula grayi","full_name","needs_review_rank_mismatch","59PLL","Turdus grayi","old name","","12/14/2026","bird","1","Euphonia_gouldi_OG.csv"
+"Troglodytes furvus intermedius","Troglodytes furvus intermedius","full_name","needs_review_rank_mismatch","5LMNL","Troglodytes aedon intermedius","old name","","12/14/2026","bird","1","Euphonia_gouldi_OG.csv"
+"Cyphorhinus lawrencii","Cyphorhinus lawrencii","full_name","needs_review_rank_mismatch","5GS9Z","Cyphorhinus phaeocephalus lawrencii","subspecies","","12/14/2026","bird","1","Euphonia_gouldi_OG.csv"
+"Thanmophilus nævius","Thanmophilus nævius","full_name","needs_review_rank_mismatch","563GS","Thamnophilus ambiguus","old name","","12/14/2026","bird","1","Euphonia_gouldi_OG.csv"
+"Dendroica decora","Dendroica decora","full_name","needs_review_rank_mismatch","5L65L","Setophaga graciae decora","old name","","12/14/2026","bird","1","Euphonia_gouldi_OG.csv"
+"Contopus brachytarsus","Contopus brachytarsus","full_name","needs_review_rank_mismatch","CQ8JS","Contopus bogotensis brachytarsus","subspecies","","12/14/2026","bird","1","Euphonia_gouldi_OG.csv"
+"Phœnicothraupis salvini","Phœnicothraupis salvini","full_name","needs_review_rank_mismatch","VCDPX","Driophlox fuscicauda salvini","old name","","12/14/2026","bird","1","Euphonia_gouldi_OG.csv"
+"Guiraca concreta","Guiraca concreta","full_name","needs_review_rank_mismatch","5GQY8","Cyanoloxia cyanoides concreta","old name","","12/14/2026","bird","1","Euphonia_gouldi_OG.csv"
+"Ramphastos tocard","Ramphastos tocard","full_name","needs_review_rank_mismatch","4RCDW","Ramphastos ambiguus","French name?","","12/14/2026","bird","1","Euphonia_gouldi_OG.csv"
+"Glyphorhynchus cuneatus","Glyphorhynchus cuneatus","full_name","needs_review_rank_mismatch","5HHJ2","Glyphorynchus spirurus cuneatus","Subspecies","","12/14/2026","bird","1","Euphonia_gouldi_OG.csv"
+"Chrysuronia eliciae","Chrysuronia eliciae","full_name","needs_review_rank_mismatch","8KQHG","Chlorestes eliciae","Old name","","12/14/2026","bird","1","Euphonia_gouldi_OG.csv"
+"Phaethornis adolphi","Phaethornis adolphi","full_name","needs_review_rank_mismatch","4FQ2L","Phaethornis striigularis","Old name","","12/14/2026","bird","1","Euphonia_gouldi_OG.csv"
+"Dendrocincla olivacea","Dendrocincla olivacea","full_name","needs_review_rank_mismatch","34PM5","Dendrocincla fuliginosa�","old name","","12/14/2026","bird","1","Euphonia_gouldi_OG.csv"
+"Caica hæmatotis","Caica hæmatotis","full_name","needs_review_rank_mismatch","C3R7J","Pyrilia haematotis","old name","","12/14/2026","bird","1","Euphonia_gouldi_OG.csv"
+"Melospiza mexicana","Melospiza mexicana","full_name","needs_review_rank_mismatch","5JMNY","Melospiza melodia mexicana","subspecies","","12/14/2026","bird","1","Geothlypis_speciosa_LB.csv"
+"Melospiza rivularis","Melospiza rivularis","full_name","needs_review_rank_mismatch","5JMP5","Melospiza melodia rivularis","subspecies","","12/14/2026","bird","1","Geothlypis_speciosa_LB.csv"
+"G. speciosa","G. speciosa","full_name","needs_review_rank_mismatch","3FT5G","Geothlypis speciosa","Short name","","12/14/2026","bird","1","Geothlypis_speciosa_LB.csv"
+"G. trichas","G. trichas","full_name","needs_review_rank_mismatch","3FT5J","Geothlypis trichas","Short name","","12/14/2026","bird","1","Geothlypis_speciosa_LB.csv"
+"G. poliocephala","G. poliocephala","full_name","needs_review_rank_mismatch","3FT5D","Geothlypis poliocephala","Short name","","12/14/2026","bird","1","Geothlypis_speciosa_LB.csv"
+"E. alba","E. alba","full_name","needs_review_rank_mismatch","GCHR","Ardea alba","Short name","","12/14/2026","bird","1","Geothlypis_speciosa_LB.csv"
+"Charadrius vociferans","Charadrius vociferans","full_name","needs_review_rank_mismatch","TMXQ","Charadrius vociferus","Typo","","12/14/2026","bird","1","Geothlypis_speciosa_LB.csv"
+"Z. macroura","Z. macroura","full_name","needs_review_rank_mismatch","5D2BZ","Zenaida macroura","Short name","","12/14/2026","bird","1","Geothlypis_speciosa_LB.csv"
+"Gaucidium palmarum","Gaucidium palmarum","full_name","needs_review_rank_mismatch","3G648","Glaucidium palmarum","typo","","12/14/2026","bird","1","Glaucidium_palmarum_AJ.csv"
+"Polyborus cheriway","Polyborus cheriway","full_name","needs_review_rank_mismatch","9F2RJ","Caracara plancus cheriway","old name","","12/14/2026","bird","1","Peucaea_sumichrasti_LB.csv"
+"Iridoprocne albinea","Iridoprocne albinea","full_name","needs_review_rank_mismatch","54CB9","Tachycineta albilinea","old name","","12/14/2026","bird","1","Peucaea_sumichrasti_LB.csv"
+"Psaltriparus melanotis","Psaltriparus melanotis","full_name","needs_review_rank_mismatch","5KPR6","Psaltriparus minimus melanotis","subspecies","","12/14/2026","bird","1","Peucaea_sumichrasti_LB.csv"
+"Tripsurus pucherani","Tripsurus pucherani","full_name","needs_review_rank_mismatch","3Z72N","Melanerpes pucherani","old name","","12/14/2026","bird","1","Peucaea_sumichrasti_LB.csv"
+"Myrmecocich lasemirufa","Myrmecocich lasemirufa","full_name","needs_review_rank_mismatch","44B87","Monticola semirufus","old name","","12/14/2026","bird","1","Spinus_notatus_SEP.csv"
+"Melanoptila glabrirostris cozumelae","Melanoptila glabrirostris cozumelae","full_name","needs_review_rank_mismatch","3ZB35","Melanoptila glabrirostris","no subspecies","","12/14/2026","bird","1","Vireo_Bairdi_MA.csv"
+"Charadriiform sp.","Charadriiform sp.","higher_rank_expected","needs_review_coarsest_group_only","X3","Charadriiformes","","","12/14/2026","bird","1","Junco_hyemalis_EP_IH.csv"
+"Contingidae sp.","Contingidae sp.","higher_rank_expected","needs_review_coarsest_group_only","8MB","Cotingidae�","","","12/14/2026","bird","1","Setophaga_pitiayumi_EP_IH.csv"
+"Colaptes cafer mexicanoides","Colaptes cafer mexicanoides","full_name","needs_review_rank_mismatch","5GJTL","Colaptes auratus mexicanoides","old name","","12/14/2026","bird","1","Spinus_atriceps_SEP_LM.csv"
+"Thryophilus rutilus","Thryophilus rutilus","full_name","needs_review_rank_mismatch","4G3KL","Pheugopedius rutilus","old name","","12/14/2026","bird","1","Thryophilus_rufalbus_VS_CR.csv"
+"Columbigallina passerina socorroensis","Columbigallina passerina socorroensis","full_name","needs_review_rank_mismatch","5GKFH","Columbina passerina socorroensis","old name","","12/14/2026","bird","1","Troglodytes_sissonii_JNS_CR.csv"
+"Crane sp.","Crane sp.","higher_rank_expected","needs_review_coarsest_group_only","625DG","Gruidae","","","12/14/2026","bird","1","Xema_sabini_EP_IH.csv"
+"Golden-chested tanager","Golden-chested tanager","full_name","needs_review_rank_mismatch","KKD9","Bangsia rothschildi","common name","","12/14/2026","bird","1","Amaurolimnas_concolor_AJ.csv"
+"Thraupis cana diaconus","Thraupis cana diaconus","full_name","needs_review_rank_mismatch","5LJ73","Thraupis episcopus cana","old name","","12/14/2026","bird","1","Arremonops_chloronotus_VS.csv"
+"Caprimulgus vociferus","Caprimulgus vociferus","full_name","needs_review_rank_mismatch","F4NC","Antrostomus vociferus","old name","","12/14/2026","bird","1","Atticora_pileata_ECP.csv"
+"Automolus rubiginosus","Automolus rubiginosus","full_name","needs_review_rank_mismatch","DD9DW","Clibanornis rubiginosus","old name","","12/14/2026","bird","1","Atticora_pileata_ECP.csv"
+"Peristera cinerea","Peristera cinerea","full_name","needs_review_rank_mismatch","VR79","Claravis pretiosa","old name","","12/14/2026","bird","1","Euphonia_gouldi_OG.csv"
+"Columbigallina rufipennis","Columbigallina rufipennis","full_name","needs_review_rank_mismatch","5GKFS","Columbina talpacoti rufipennis","subspecies","","12/14/2026","bird","1","Euphonia_gouldi_OG.csv"
+"Engyptila vinaceiventris","Engyptila vinaceiventris","full_name","needs_review_rank_mismatch","5JBMF","Leptotila cassinii cerviniventris","subspecies","","12/14/2026","bird","1","Euphonia_gouldi_OG.csv"
+"Picolaptes compressus","Picolaptes compressus","full_name","needs_review_rank_mismatch","7K8PN","Lepidocolaptes souleyetii compressus","old name","","12/14/2026","bird","1","Euphonia_gouldi_OG.csv"
+"Tigrisoma excellens","Tigrisoma excellens","full_name","needs_review_rank_mismatch","56W68","Tigrisoma mexicanum","old name","","12/14/2026","bird","1","Euphonia_gouldi_OG.csv"
+"Leucopternis gheisbrechti","Leucopternis gheisbrechti","full_name","needs_review_rank_mismatch","CVMRS","Pseudastur albicollis ghiesbreghti","subspecies","","12/14/2026","bird","1","Euphonia_gouldi_OG.csv"
+"Prionirhynchus carinatus","Prionirhynchus carinatus","full_name","needs_review_rank_mismatch","6F2YM","Electron carinatum","old name","","12/14/2026","bird","1","Euphonia_gouldi_OG.csv"
+"Galbula melanogenia","Galbula melanogenia","full_name","needs_review_rank_mismatch","7K59T","Galbula ruficauda melanogenia","subspecies","","12/14/2026","bird","1","Euphonia_gouldi_OG.csv"
+"A. oratrix","A. oratrix","full_name","needs_review_rank_mismatch","CKF3","Amazona oratrix","Short name","","12/14/2026","bird","1","Eupsittula_canicularis_AJ.csv"
+"Agelaius gubernator","Agelaius gubernator","full_name","needs_review_rank_mismatch","5FFYF","Agelaius phoeniceus gubernator","subspecies","","12/14/2026","bird","1","Geothlypis_speciosa_LB.csv"
+"G. beldingi","G. beldingi","full_name","needs_review_rank_mismatch","3FT57","Geothlypis beldingi","Short name","","12/14/2026","bird","1","Geothlypis_speciosa_LB.csv"
+"Camplyioterus hemileucurcus","Camplyioterus hemileucurcus","full_name","needs_review_rank_mismatch","QHJR","Campylopterus hemileucurus","typo","","12/14/2026","bird","1","Lophornis_brachylophus_MA.csv"
+"C. boucardi","C. boucardi","full_name","needs_review_rank_mismatch","323MF","Crypturellus boucardi","Short name","","12/14/2026","bird","1","Penelopina_nigra_AJ.csv"
+"Pangara rufigula","Pangara rufigula","full_name","needs_review_rank_mismatch","9G835","Ixothraupis rufigula","typo","","12/14/2026","bird","1","Piranga_leucoptera_JNS.csv"
+"P. rufiventris","P. rufiventris","full_name","needs_review_rank_mismatch","C4DN7","Poicephalus rufiventris","Short name","","12/14/2026","bird","1","Spinus_notatus_SEP.csv"
+"Saxicola albofasciatus","Saxicola albofasciatus","full_name","needs_review_rank_mismatch","5L2FT","Saxicola torquatus albofasciatus","subspecies","","12/14/2026","bird","1","Spinus_notatus_SEP.csv"
+"????","????","higher_rank_expected","needs_review_coarsest_group_only",,,,,"2026-12-16","bird",,
+"Nattereri sp.","Nattereri sp.","higher_rank_expected","needs_review_coarsest_group_only",,,,,"2026-12-16","bird",,

@@ -17,6 +17,12 @@
 #                                                  every value against the
 #                                                  permitted interaction list
 #
+#                   The permitted list defaults to interactions.csv, the
+#                   project's interaction vocabulary. A caller can pass a
+#                   wider list through `permitted` to accept extra values for
+#                   one run without putting them in the vocabulary -- see that
+#                   argument, and extra_interactions in 3_clean_data.R.
+#
 #                   Shared contract for every function here (and for the
 #                   column-specific cleaners in clean_data_<column>.R):
 #                     - takes `df`, returns `df` (same rows, same order)
@@ -171,11 +177,18 @@ fix_potential_and_artificial <- function(df) {
 #' @param df harmonized data frame
 #' @param on_invalid "error" or "warning" (see contract in header)
 #' @param corrections data frame with columns "incorrect" and "correct"
+#' @param permitted character vector of accepted interaction values. Defaults
+#'   to interactions.csv, the project's vocabulary. Pass a wider vector to
+#'   accept a value for one run only, without adding it to the vocabulary --
+#'   `c(permitted_interactions$interaction, "co-occurrence")`. Matching is
+#'   exact, so every spelling has to be either in this vector or mapped to one
+#'   of its entries by `corrections`. Compared case-insensitively.
 #' @returns df
 standardize_interactions <- function(
   df,
   on_invalid = c("error", "warning"),
-  corrections
+  corrections,
+  permitted = permitted_interactions$interaction
 ) {
   on_invalid <- match.arg(on_invalid)
 
@@ -188,8 +201,12 @@ standardize_interactions <- function(
   # 3. remove potential/artificial from interactions and add to interaction_confidence
   df <- fix_potential_and_artificial(df)
 
-  # 4. flag anything that isn't a permitted interaction
-  idx <- match(df$interaction, permitted_interactions$interaction)
+  # 4. flag anything that isn't a permitted interaction.
+  # The permitted list is lowercased for the same reason step 2 lowercased the
+  # data: a value that differs only in case is not a different interaction.
+  # This matters most for a value passed in by a caller rather than read from
+  # interactions.csv, which is already lowercase throughout.
+  idx <- match(df$interaction, str_to_lower(permitted))
   rows <- which(is.na(idx))
 
   add_note(

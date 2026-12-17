@@ -18,7 +18,7 @@
 ## comments were added using AI. All code was human-reviewed after refactoring.
 ## =============================================================================
 
-source("./R/L0/_schema_common.R")
+source("./R/L0/1aux_schema_common.R")
 
 schema_map <- read_schema_map()
 

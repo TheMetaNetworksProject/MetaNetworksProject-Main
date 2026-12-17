@@ -101,3 +101,20 @@ presence_df <- build_presence(schema_map)
 write.csv(presence_df, presence_path, row.names = FALSE)
 write.csv(schema_key, schema_key_path, row.names = FALSE)
 write.csv(file_info, file_info_path, row.names = FALSE)
+
+## ---- total rows across the audited files ------------------------------------
+## Flagged files were dropped above, so this counts only the files that made it
+## into 1_files_with_schema.csv. Files that could not be read have nrows = NA
+## and are reported separately rather than counted as zero.
+unreadable <- sum(is.na(file_info$nrows))
+message(
+  "Total data rows across ",
+  sum(!is.na(file_info$nrows)),
+  " audited file(s): ",
+  format(sum(file_info$nrows, na.rm = TRUE), big.mark = ","),
+  if (unreadable) {
+    paste0(" (", unreadable, " unreadable file(s) not counted)")
+  } else {
+    ""
+  }
+)
