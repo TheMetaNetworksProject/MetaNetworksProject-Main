@@ -18,7 +18,9 @@ library(igraph)
 library(ggraph)
 library(cowplot)
 
-inter_NA <- read.csv(here::here("../MetaNetworksProject-Working/L1/avian_metanetwork_canada_ak_conus_avilist2026.csv")) #NA avian interaction data
+source(here::here("./R/L0/_chunk_it.R"))
+
+inter_NA <- load_chunk(here::here("../MetaNetworksProject-Working/L1/avian_metanetwork_canada_ak_conus_avilist2026_wide.csv")) #NA avian interaction data
 
 # --------------------------------------------------------------------
 # Interaction color scheme and ordering
@@ -34,13 +36,13 @@ inter_NA_slim <- inter_NA %>%
   rowwise() %>%
   mutate(
     #Create columns of the species pairs in alphabetical order
-    sp_min = min(taxa1_checklist_id, taxa2_checklist_id),
-    sp_max = max(taxa1_checklist_id, taxa2_checklist_id),
+    sp_min = min(tx1_checklist_id, tx2_checklist_id),
+    sp_max = max(tx1_checklist_id, tx2_checklist_id),
     #Check if order is swapped
-    swapped = taxa1_checklist_id > taxa2_checklist_id,
+    swapped = tx1_checklist_id > tx2_checklist_id,
     #Normalize effects based on alphabetical order
-    eff_min_on_max = if_else(swapped, effect_tx2_on_tx1, effect_tx1_on_tx2),
-    eff_max_on_min = if_else(swapped, effect_tx1_on_tx2, effect_tx2_on_tx1)
+    eff_min_on_max = if_else(swapped, effect_on_tx1, effect_on_tx2),
+    eff_max_on_min = if_else(swapped, effect_on_tx2, effect_on_tx1)
   ) %>%
   ungroup() %>%
   #Remove duplicates based on normalized columns
@@ -82,8 +84,8 @@ checklist <- read.csv(here::here("./docs/master_metanetworks_avilist2026_crosswa
 inter_NA_trim <- inter_NA_slim %>%
   #Keep rows where both taxa1 and taxa2 are subspecies
   filter(
-    taxa1_rank %in% c("species", "subspecies"),
-    taxa2_rank %in% c("species", "subspecies")
+    tx1_rank %in% c("species", "subspecies"),
+    tx2_rank %in% c("species", "subspecies")
   ) %>%
   #Collapse all to species level (simplifying subspecies)
   mutate(
@@ -92,7 +94,7 @@ inter_NA_trim <- inter_NA_slim %>%
   ) %>%
   #reassign the IDs for new level
   select(
-    -taxa1_checklist_id, -taxa2_checklist_id,
+    -tx1_checklist_id, -tx2_checklist_id,
     -taxa1_avibase_id, -taxa2_avibase_id
   ) %>%
   left_join(
@@ -100,7 +102,7 @@ inter_NA_trim <- inter_NA_slim %>%
       select(checklist_name, checklist_id, avibase_id) %>%
       rename(
         taxa1_avilist_name = checklist_name,
-        taxa1_checklist_id = checklist_id,
+        tx1_checklist_id = checklist_id,
         taxa1_avibase_id = avibase_id
       ) %>%
       distinct(),
@@ -111,26 +113,26 @@ inter_NA_trim <- inter_NA_slim %>%
       select(checklist_name, checklist_id, avibase_id) %>%
       rename(
         taxa2_avilist_name = checklist_name,
-        taxa2_checklist_id = checklist_id,
+        tx2_checklist_id = checklist_id,
         taxa2_avibase_id = avibase_id
       ) %>%
       distinct(),
     by = "taxa2_avilist_name"
   ) %>%
   #Remove self interactions
-  filter(taxa1_checklist_id != taxa2_checklist_id)
+  filter(tx1_checklist_id != tx2_checklist_id)
 
 inter_NA_clean <- inter_NA_trim %>%
   rowwise() %>% #This removes duplicate interactions (same sp pair and int type)
   mutate(       #by creating columns of the species pairs in alphabetical order
-    sp_min = min(taxa1_checklist_id, taxa2_checklist_id),
-    sp_max = max(taxa1_checklist_id, taxa2_checklist_id)
+    sp_min = min(tx1_checklist_id, tx2_checklist_id),
+    sp_max = max(tx1_checklist_id, tx2_checklist_id)
   ) %>%
   ungroup() %>%
   distinct(sp_min, sp_max, interaction, .keep_all = TRUE) %>% #removing duplicates
   select(-sp_min, -sp_max) %>% #and deleting the helper columns
   select(taxa1_common, taxa1_avilist_name, taxa2_common, taxa2_avilist_name,
-         taxa1_checklist_id, taxa2_checklist_id, interaction, both_taxa_in_region)
+         tx1_checklist_id, tx2_checklist_id, interaction, both_taxa_in_region)
 
 inter_NA_flip <- inter_NA_clean %>%
   rename(
@@ -138,21 +140,19 @@ inter_NA_flip <- inter_NA_clean %>%
     temp_sp2_com = .data[["taxa1_common"]],
     temp_sp1_avi = .data[["taxa2_avilist_name"]],
     temp_sp2_avi = .data[["taxa1_avilist_name"]],
-    temp_sp1_id = .data[["taxa2_checklist_id"]],
-    temp_sp2_id = .data[["taxa1_checklist_id"]]
+    temp_sp1_id = .data[["tx2_checklist_id"]],
+    temp_sp2_id = .data[["tx1_checklist_id"]]
   ) %>%
   rename(
     taxa1_common = temp_sp1_com,
     taxa2_common = temp_sp2_com,
     taxa1_avilist_name = temp_sp1_avi,
     taxa2_avilist_name = temp_sp2_avi,
-    taxa1_checklist_id = temp_sp1_id,
-    taxa2_checklist_id = temp_sp2_id
+    tx1_checklist_id = temp_sp1_id,
+    tx2_checklist_id = temp_sp2_id
   )
 
 inter_NA_full <- dplyr::union(inter_NA_clean, inter_NA_flip)
-inter_NAONLY_full <- inter_NA_full %>%
-  filter(both_taxa_in_region == TRUE)
 
 taxa_fix <- c(
   "Camptostoma flaviventre" = "Camptostoma obsoletum",
@@ -166,35 +166,26 @@ taxa_fix <- c(
 )
 
 inter_NA_phylo <- inter_NA_full %>%
-  count(checklist_id = taxa1_checklist_id, name = "n_int") %>%
+  count(checklist_id = tx1_checklist_id, name = "n_int") %>%
   left_join(inter_NA_full %>%
-              group_by(taxa1_checklist_id) %>%
+              group_by(tx1_checklist_id) %>%
               summarize(n_type = n_distinct(interaction), .groups = "drop") %>%
-              rename(checklist_id = taxa1_checklist_id),
+              rename(checklist_id = tx1_checklist_id),
             by = "checklist_id") %>%
   left_join(checklist %>%
-              select(checklist_id, checklist_name, checklist_family) %>%
+              select(checklist_id, checklist_name, checklist_common_name, checklist_family) %>%
               distinct(),
             by = "checklist_id") %>%
   mutate(
     checklist_name = recode(checklist_name, !!!taxa_fix, .default = checklist_name)
   )
 
-#same per-species summary, restricted to the North America-only dataset
-inter_NAONLY_phylo <- inter_NAONLY_full %>%
-  count(checklist_id = taxa1_checklist_id, name = "n_int") %>%
-  left_join(inter_NA_full %>%
-              group_by(taxa1_checklist_id) %>%
-              summarize(n_type = n_distinct(interaction), .groups = "drop") %>%
-              rename(checklist_id = taxa1_checklist_id),
-            by = "checklist_id") %>%
-  left_join(checklist %>%
-              select(checklist_id, checklist_name, checklist_family) %>%
-              distinct(),
-            by = "checklist_id") %>%
-  mutate(
-    checklist_name = recode(checklist_name, !!!taxa_fix, .default = checklist_name)
-  )
+#same per-species summary, restricted to the North America (aka focal) species
+NAsp <- checklist %>%
+  filter(established_canada_ak_conus == TRUE)
+
+inter_NAONLY_phylo <- inter_NA_phylo %>%
+  filter(checklist_id %in% NAsp$avibase_id)
 
 
 NA_tree <- extractTree(species = inter_NA_phylo$checklist_name, label_type = "scientific", taxonomy_year = 2025)
@@ -435,8 +426,8 @@ inter_NA_int <- inter_NA_clean %>% #removing "non-interactions"
   left_join(interaction_categories, by = "interaction") %>%
   rowwise() %>% #This removes duplicate interactions (same sp pair and cat type)
   mutate(       #by creating columns of the species pairs in alphabetical order
-    sp_min = min(taxa1_checklist_id, taxa2_checklist_id),
-    sp_max = max(taxa1_checklist_id, taxa2_checklist_id)
+    sp_min = min(tx1_checklist_id, tx2_checklist_id),
+    sp_max = max(tx1_checklist_id, tx2_checklist_id)
   ) %>%
   ungroup() %>%
   distinct(sp_min, sp_max, category, .keep_all = TRUE) %>% #removing duplicates
@@ -460,11 +451,11 @@ get_focal_network_data <- function(data, focal_species) {
   focal_rows <- data %>%
     filter(taxa1_avilist_name == focal_species | taxa2_avilist_name == focal_species)
 
-  network_species <- unique(c(focal_rows$taxa1_checklist_id, focal_rows$taxa2_checklist_id))
+  network_species <- unique(c(focal_rows$tx1_checklist_id, focal_rows$tx2_checklist_id))
 
   data %>%
-    filter(taxa1_checklist_id %in% network_species,
-           taxa2_checklist_id %in% network_species) %>%
+    filter(tx1_checklist_id %in% network_species,
+           tx2_checklist_id %in% network_species) %>%
     mutate(category = as.character(category))
 }
 
@@ -472,7 +463,7 @@ get_focal_network_data <- function(data, focal_species) {
 #`styles` is a data.frame with columns: species, shape, color
 build_network_graph <- function(network_data, focal_species, styles) {
   g <- graph_from_data_frame(
-    d = network_data[, c("taxa1_checklist_id", "taxa2_checklist_id")],
+    d = network_data[, c("tx1_checklist_id", "tx2_checklist_id")],
     vertices = NULL
   )
   E(g)$category <- network_data$category
