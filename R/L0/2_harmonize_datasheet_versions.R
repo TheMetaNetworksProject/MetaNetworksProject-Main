@@ -4,7 +4,10 @@
 #                   Minyoung Lee, Patrick Bills
 # DATA INPUT:       CSV files listed in 1_files_with_schema.csv (path: ./R/L0/1_files_with_schema.csv),
 #                    each tagged with a schema_name (schema_1 through schema_11) identifying which of
-#                    the historical column layouts that file was collected under
+#                    the historical column layouts that file was collected under, and with the version
+#                    of the data sheet that schema represents. Both columns are written by
+#                    1_schema_audit.R; the version originates in schema_versions in
+#                    1aux_schema_common.R.
 # DATA OUTPUT:      2_harmonized_df_with_cooccur.rds: a single, harmonized data frame combining
 #                    every schema (schema_1 through schema_11) into the latest unified column
 #                    structure, with an original_version column recording which meaningful version
@@ -28,18 +31,24 @@
 # NOTE:              "Schemas" represent unique combinations of columns in the MetaNetworks
 #                    CSVs. Sometimes these column combinations were the result of deliberate changes
 #                    in the data sheet and other time, they were accidental misspellings or deletions.
-#                    All schemas are assigned to the appropriate major "version" of the data in the
-#                    this script.
+#                    Which major "version" of the data sheet each schema belongs to is recorded in
+#                    schema_versions in 1aux_schema_common.R.
 #
-#                    schema_registry below is the single source of truth for which schema belongs to
-#                    which version. The same mapping is also annotated by hand in the version row of
-#                    1_schema_cols.xlsx, but that copy is for reading only -- nothing in the pipeline
-#                    reads it, and it can fall out of date.
+#                    schema_versions in 1aux_schema_common.R is the single source of truth for which
+#                    schema belongs to which version. This script keeps no copy of it: it uses the
+#                    version column that 1_schema_audit.R stamped onto each file. The same mapping is
+#                    also annotated by hand in the version row of 1_schema_cols.xlsx, but that copy is
+#                    for reading only -- nothing in the pipeline reads it, and it can fall out of date.
 #
-#                    To add a schema in the future: add one entry to schema_registry with its version
-#                    and any needed column fixes. To add a new version: append it to version_sequence
-#                    and add one function to version_upgraders for the new transition. Nothing else in
-#                    this file needs to change.
+#                    The schema/version crosswalk covers the historical data sheets, where accidental
+#                    column variations produced several schemas per version. Going forward, a CSV whose
+#                    columns match no registered schema is flagged by 1_schema_audit.R and reviewed by
+#                    hand rather than registered automatically. If review decides the change was
+#                    deliberate and should become a new version of the data sheet: number the schema
+#                    with 1b_schema_register.R, add it to schema_versions in 1aux_schema_common.R,
+#                    append the version to version_sequence below, add one function to
+#                    version_upgraders for the new transition, and add an entry to schema_registry if
+#                    the schema needs any column fixes.
 #
 # NOTE:              Original version of this code was manually created, but was refactored and
 #                    comments were added using AI. All code was human-reviewed after refactoring.
@@ -204,15 +213,20 @@ reshape_sources <- function(df, url_cols, notes_cols, id_cols = NULL) {
 
 # ============================================================================
 # SCHEMA REGISTRY
-# Maps every schema_name to the (meaningful) version it represents, plus a
-# `normalize` function that fixes whatever incidental column-naming quirks
-# are specific to that one schema -- bringing it in line with the shared
-# canonical shape for its version. Most schemas need no fixing at all.
+# Holds one `normalize` function per schema_name: the incidental column-naming
+# quirks specific to that one schema, fixed so the file matches the shared
+# canonical shape for its version. Most schemas need no fixing at all and get
+# an identity function.
 #
-# TO ADD A FUTURE SCHEMA: add one entry here. If it's a minor naming variant
-# of an existing version, set normalize to whatever renames/reshapes bring it
-# in line with that version's other schemas. If it represents a genuinely new
-# version, see version_sequence / version_upgraders below instead.
+# Which version each schema belongs to is NOT here. It lives in schema_versions
+# in 1aux_schema_common.R and reaches this script through the version column of
+# 1_files_with_schema.csv.
+#
+# TO ADD A FUTURE SCHEMA: add one entry here, and add the schema to
+# schema_versions in 1aux_schema_common.R. If it's a minor naming variant of an
+# existing version, set normalize to whatever renames/reshapes bring it in line
+# with that version's other schemas. If it represents a genuinely new version,
+# see version_sequence / version_upgraders below as well.
 # ============================================================================
 
 # Shared fix for schema_1, schema_2, schema_4, schema_5, schema_6: rename
@@ -232,11 +246,12 @@ normalize_shared_v1v2_naming <- function(df) {
     concatenate_cols(c("Oldsource", "sourceA_URL"), "sourceA_URL")
 }
 
+# Entries are grouped by version, in the same order as schema_versions in
+# 1aux_schema_common.R, which is why the schema numbers are not in sequence.
 schema_registry <- list(
-  schema_1 = list(version = "v1", normalize = normalize_shared_v1v2_naming),
+  schema_1 = list(normalize = normalize_shared_v1v2_naming),
 
   schema_2 = list(
-    version = "v1",
     normalize = function(df) {
       df |>
         normalize_shared_v1v2_naming() |>
@@ -244,12 +259,11 @@ schema_registry <- list(
     }
   ),
 
-  schema_5 = list(version = "v1", normalize = normalize_shared_v1v2_naming),
+  schema_5 = list(normalize = normalize_shared_v1v2_naming),
 
-  schema_4 = list(version = "v2", normalize = normalize_shared_v1v2_naming),
+  schema_4 = list(normalize = normalize_shared_v1v2_naming),
 
   schema_6 = list(
-    version = "v2",
     normalize = function(df) {
       df |>
         rename(DatabaseSearchURL = GoogleScholarURL) |>
@@ -258,25 +272,22 @@ schema_registry <- list(
   ),
 
   schema_8 = list(
-    version = "v2",
     normalize = function(df) rename(df, breeding_migration = nonbreedingseason)
   ),
 
-  schema_3 = list(version = "v3", normalize = function(df) df),
+  schema_3 = list(normalize = function(df) df),
 
   schema_9 = list(
-    version = "v3",
     normalize = function(df) rename(df, source_citation = Citation)
   ),
 
   schema_10 = list(
-    version = "v3",
     normalize = function(df) mutate(df, source_citation = NA)
   ),
 
-  schema_7 = list(version = "v4", normalize = function(df) df),
+  schema_7 = list(normalize = function(df) df),
 
-  schema_11 = list(version = "v5", normalize = function(df) df)
+  schema_11 = list(normalize = function(df) df)
 )
 
 # ============================================================================
@@ -440,6 +451,10 @@ finalize_harmonized_schema <- function(df, keep_cooccurrence = FALSE) {
 # file:              path to one raw CSV
 # schema_name:       which schema (schema_1, schema_2, ...) this file was
 #                     registered under (see 1b_schema_register.R)
+# version:           the version of the data sheet this file was collected
+#                     under, read from the version column of
+#                     1_files_with_schema.csv (which 1_schema_audit.R fills in
+#                     from schema_versions in 1aux_schema_common.R)
 # schema_registry:   named list, see above
 # version_upgraders: named list, see above
 # version_sequence:  character vector of versions oldest to newest, see above
@@ -459,6 +474,8 @@ finalize_harmonized_schema <- function(df, keep_cooccurrence = FALSE) {
 harmonize_datasheet <- function(
   file,
   schema_name,
+  version,
+  focal_species_name,
   schema_registry,
   version_upgraders,
   version_sequence,
@@ -468,8 +485,8 @@ harmonize_datasheet <- function(
     stop(sprintf(
       paste(
         "Schema '%s' (file: %s) is not registered in schema_registry.",
-        "Add an entry for it -- with its native version and any column",
-        "fixes it needs -- before harmonizing this file."
+        "Add an entry for it -- with any column fixes it needs, or an identity",
+        "function if it needs none -- before harmonizing this file."
       ),
       schema_name,
       file
@@ -477,13 +494,21 @@ harmonize_datasheet <- function(
   }
 
   schema_def <- schema_registry[[schema_name]]
-  native_version <- schema_def$version
 
-  if (!native_version %in% version_sequence) {
+  # A blank version means the schema is missing from schema_versions in
+  # 1aux_schema_common.R; anything else here means the two have diverged.
+  if (!version %in% version_sequence) {
     stop(sprintf(
-      "Schema '%s' is registered with version '%s', which is not present in version_sequence (%s).",
+      paste(
+        "File '%s' (schema '%s') is stamped with version '%s', which is not in",
+        "version_sequence (%s). Add the schema to schema_versions in",
+        "1aux_schema_common.R and re-run 1_schema_audit.R, or, if this is a",
+        "genuinely new version, add it to version_sequence and give it an",
+        "upgrader."
+      ),
+      basename(file),
       schema_name,
-      native_version,
+      version,
       paste(version_sequence, collapse = ", ")
     ))
   }
@@ -493,7 +518,8 @@ harmonize_datasheet <- function(
   out <- read.csv(file, colClasses = "character") |>
     mutate(
       source_file = basename(file),
-      original_version = native_version,
+      original_version = version,
+      focal_species_name = .env$focal_species_name,
       source_row = row_number() + 1L
     )
 
@@ -505,7 +531,7 @@ harmonize_datasheet <- function(
 
   # 3. Walk the version chain from this file's native version up to the
   #    newest version, applying each transition's real (meaningful) change.
-  from_index <- match(native_version, version_sequence)
+  from_index <- match(version, version_sequence)
   if (from_index < length(version_sequence)) {
     for (v in version_sequence[from_index:(length(version_sequence) - 1)]) {
       out <- version_upgraders[[v]](out)
@@ -538,8 +564,9 @@ harmonize_datasheet <- function(
     data = out,
     counts = data.frame(
       source_file = basename(file),
+      focal_species_name = focal_species_name,
       schema_name = schema_name,
-      version = native_version,
+      version = version,
       n_raw_rows = n_raw_rows,
       n_rows_after_upgrade = n_rows_after_upgrade,
       rows_added_by_reshape = n_rows_after_upgrade - n_raw_rows,
@@ -550,7 +577,9 @@ harmonize_datasheet <- function(
   )
 }
 
-# Harmonize every file listed in file_info and combine the results.
+# Harmonize every file listed in file_info and combine the results. file_info
+# must carry the file, schema_name and version columns written by
+# 1_schema_audit.R.
 # Uses dplyr::bind_rows() (rather than base rbind()) so this doesn't depend
 # on every file ending up with identical columns in identical order -- any
 # column missing for a given file is simply filled with NA in the combined
@@ -569,10 +598,12 @@ harmonize_all_datasheets <- function(
   keep_cooccurrence = FALSE
 ) {
   results <- file_info |>
-    purrr::pmap(function(file, schema_name, ...) {
+    purrr::pmap(function(file, schema_name, version, focal_species_name, ...) {
       harmonize_datasheet(
         file,
         schema_name,
+        version,
+        focal_species_name = focal_species_name,
         schema_registry,
         version_upgraders,
         version_sequence,
@@ -625,7 +656,8 @@ chunk_it(
 # ============================================================================
 # ROWS PER DATA SHEET VERSION
 # How many rows each version of the data sheet contributed, and what the
-# harmonization steps did to them. Versions come from schema_registry, so this
+# harmonization steps did to them. The versions are the ones each file was
+# actually harmonized as, carried back from harmonize_datasheet(), so this
 # summary cannot drift out of step with the harmonization itself.
 # ============================================================================
 
@@ -665,8 +697,8 @@ message(sprintf(
   if (keep_cooccurrence) "kept" else "dropped"
 ))
 
-write.csv(
-  version_summary,
-  "./R/L0/2_rows_per_version.csv",
-  row.names = FALSE
-)
+# write.csv(
+#   version_summary,
+#   "./R/L0/2_rows_per_version.csv",
+#   row.names = FALSE
+# )
