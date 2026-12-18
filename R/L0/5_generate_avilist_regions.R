@@ -515,26 +515,18 @@ write.csv(
   na = ""
 )
 
-# Regional species MetaNetworks has never recorded.
-#
-# established_<region> rather than the plain occurrence flag, so a species
-# listed only as rare, accidental, extinct or extirpated in EVERY component
-# checklist is left out, while one that is established in any single component
-# is kept. Resident in Canada and accidental in Alaska is kept; accidental in
-# all three is not.
-#
-# To list every regional species regardless of status, swap the established_
-# line for the occurrence flag:
-#   .data[[extract_region]],
-cac_filtered <- cac_crosswalk |>
+# Focal species list for Canada, Alaska, and CONUS
+
+cac_focal_species_list <- avilist_with_regions |>
   filter(
     checklist_rank == "species",
-    .data[[paste0("established_", extract_region)]],
-    is.na(raw_name)
+    .data[[paste0("established_", extract_region)]]
   )
 
-write.csv(
-  cac_filtered,
-  "./R/L0/missing_cac_species_avilist_2026.csv",
-  row.names = FALSE
-)
+# ADD MANUALLY EXCLUDED SPECIES LIST HERE....
+
+# write.csv(
+#   cac_filtered,
+#   "./R/L0/missing_cac_species_avilist_2026.csv",
+#   row.names = FALSE
+# )
