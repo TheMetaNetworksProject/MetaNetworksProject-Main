@@ -6,7 +6,9 @@
 #                   1_schema_metadata.csv (frozen schema key; numbering is never reassigned)
 # DATA OUTPUT:      1_schema_cols.csv (presence/absence matrix of columns by file)
 #                   1_schema_metadata.csv (schema key; numbering frozen, metadata refreshed)
-#                   1_files_with_schema.csv (per-file details; flagged files are not listed)
+#                   1_files_with_schema.csv (per-file details, including the focal taxa name
+#                   parsed from the file name and the data sheet version of the file's schema;
+#                   flagged files are not listed)
 #                   <taxa_flagged>/flagged_file_metadata.csv (appended or created if any files
 #                   are flagged)
 # DATE:             Created Fall 2026.
@@ -20,11 +22,17 @@
 # NOTES:            "Schemas" represent unique combinations of columns in the MetaNetworks CSVs.
 #                   Sometimes these column combinations were the result of deliberate changes in
 #                   the data sheet, and other times they were accidental misspellings or
-#                   deletions. All schemas are assigned to the appropriate major "version" of the
-#                   data in 2_harmonize_datasheet_versions.R.
-#                   To recognize a new, unregistered set of columns (i.e., a new version of the
-#                   data sheet), run 1b_schema_register.R and update
+#                   deletions. Which major "version" of the data sheet each schema belongs to is
+#                   recorded in schema_versions in 1aux_schema_common.R, and applied in
 #                   2_harmonize_datasheet_versions.R.
+#                   Every column combination in the historical data has already been registered
+#                   and crosswalked to a version. A file whose columns do not match any of them
+#                   is an aberration and is flagged here for review, never registered
+#                   automatically. If review decides the change was deliberate and should become
+#                   a new version of the data sheet: run 1b_schema_register.R to number the
+#                   schema, add it to schema_versions in 1aux_schema_common.R, and add the new
+#                   version to version_sequence, version_upgraders and (if the schema needs
+#                   column fixes) schema_registry in 2_harmonize_datasheet_versions.R.
 #                   This code was created with assistance from an LLM. All outputs were
 #                   human-reviewed and tested to verify.
 
@@ -64,10 +72,11 @@ if (length(unknown)) {
     error = paste0(
       "File does not match any registered schema (columns: ",
       bad_schemas,
-      "). If this should be a recognized schema, run 1b_schema_register.R ",
-      "and modify 2_harmonize_datasheet_versions.R to update the datasheet ",
-      "to the newest schema/version, then move the file back to ",
-      "taxa_to_check and re-run 1_schema_audit.R."
+      "). If review decides this should be a recognized schema, run ",
+      "1b_schema_register.R to number it, add it to schema_versions in ",
+      "1aux_schema_common.R, and modify 2_harmonize_datasheet_versions.R to ",
+      "upgrade the datasheet to the newest version, then move the file back ",
+      "to taxa_to_check and re-run 1_schema_audit.R."
     ),
     stringsAsFactors = FALSE
   )
@@ -94,6 +103,11 @@ if (length(unknown)) {
 ## ---- assign frozen names, refresh metadata, write ---------------------------
 file_info$schema_name <- schema_map[file_info$schema] # NA schema stays NA
 valid$schema_name <- schema_map[valid$schema]
+
+# Stamp each file with the version of the data sheet its schema belongs to. A schema missing from
+# schema_versions leaves this blank, and the harmonization script stops on it
+# by name.
+file_info$version <- schema_versions[file_info$schema_name]
 
 schema_key <- build_schema_key(valid, schema_map) # numbering frozen; metadata refreshed
 presence_df <- build_presence(schema_map)

@@ -12,8 +12,11 @@
 ## NOTE: "Schemas" represent unique combinations of columns in the MetaNetworks
 ## CSVs. Sometimes these column combinations were the result of deliberate changes
 ## in the data sheet and other time, they were accidental misspellings or deletions.
-## All schemas are assigned to the appropriate major "version" of the data in the
-## script 2_harmonize_datasheet_versions.R.
+## Which major "version" of the data sheet each schema belongs to is recorded in
+## schema_versions in 1aux_schema_common.R, and applied in
+## 2_harmonize_datasheet_versions.R. A schema numbered here is not usable until
+## it has been added there: the audit stamps a blank version on its files, and
+## the harmonization script stops on them by name.
 ## NOTE: Original version of this code was manually created, but was refactored and
 ## comments were added using AI. All code was human-reviewed after refactoring.
 ## =============================================================================

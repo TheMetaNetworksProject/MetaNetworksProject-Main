@@ -8,8 +8,8 @@
 ## NOTE: "Schemas" represent unique combinations of columns in the MetaNetworks
 ## CSVs. Sometimes these column combinations were the result of deliberate changes
 ## in the data sheet and other time, they were accidental misspellings or deletions.
-## All schemas are assigned to the appropriate major "version" of the data in the
-## script 2_harmonize_datasheet_versions.R.
+## Which major "version" of the data sheet each schema belongs to is recorded in
+## schema_versions below, and applied in 2_harmonize_datasheet_versions.R.
 ## NOTE: This code was created with assistance from an LLM. All outputs were
 ## human-reviewed and tested to verify outputs.
 ## =============================================================================
@@ -30,6 +30,36 @@ schema_sep <- " | " # separator used to serialise a column set into one string
 presence_path <- "./R/L0/1_schema_cols.csv"
 schema_key_path <- "./R/L0/1_schema_metadata.csv"
 file_info_path <- "./R/L0/1_files_with_schema.csv"
+
+## ---- schema -> data sheet version ------------------------------------------
+## Which major version of the data sheet each schema belongs to. Several schemas
+## map to the same version because the historical CSVs picked up accidental
+## column variations -- misspellings, deleted columns -- within a single version
+## of the sheet; this is the crosswalk that was worked out by hand for those
+## files. 1_schema_audit.R uses it to stamp a version onto every file in
+## 1_files_with_schema.csv, and 2_harmonize_datasheet_versions.R harmonizes from
+## that stamp rather than keeping a copy of this mapping.
+##
+## This grows only when a new version of the data sheet is deliberately
+## released. An unrecognized combination of columns is flagged by the audit for
+## review, never added here automatically.
+schema_versions <- c(
+  schema_1 = "v1",
+  schema_2 = "v1",
+  schema_5 = "v1",
+
+  schema_4 = "v2",
+  schema_6 = "v2",
+  schema_8 = "v2",
+
+  schema_3 = "v3",
+  schema_9 = "v3",
+  schema_10 = "v3",
+
+  schema_7 = "v4",
+
+  schema_11 = "v5"
+)
 
 ## ---- discover CSVs ---------------------------------------------------------
 spp_files <- list.files(
@@ -175,6 +205,43 @@ latest_commit_map <- setNames(
   vapply(csv_files, to_rel, character(1))
 )
 
+## ---- convert file names into list of focal taxa names -----------------------------
+# Convert file names to scientific names.
+#   file_names: character vector of file names or full paths
+# Returns a character vector the same length as file_names.
+filename_to_scientific_name <- function(file_names) {
+  # Drop the folder path and the .csv extension, leaving just the name itself.
+  stem <- tools::file_path_sans_ext(basename(file_names))
+
+  # Split each name into its parts wherever there is an underscore or whitespace.
+  # Runs of separators are treated as one, so stray extra spaces do not create empty parts.
+  parts <- strsplit(trimws(stem), "[_[:space:]]+")
+
+  vapply(
+    parts,
+    function(tokens) {
+      # Remove any empty strings left by a leading separator.
+      tokens <- tokens[nzchar(tokens)]
+
+      # Remove trailing recorder initials, one at a time from the end, e.g. "..._VS_LM".
+      # Stop at two parts so the genus and epithet are always kept.
+      while (
+        length(tokens) > 2 && grepl("^[A-Z]{2,4}$", tokens[length(tokens)])
+      ) {
+        tokens <- tokens[-length(tokens)]
+      }
+
+      # Standardise capitalisation: genus capitalised, epithet(s) lower case.
+      tokens <- tolower(tokens)
+      substr(tokens[1], 1, 1) <- toupper(substr(tokens[1], 1, 1))
+
+      paste(tokens, collapse = " ")
+    },
+    character(1)
+  )
+}
+
+
 ## ---- per-file schema + row count + commit info -----------------------------
 file_info <- do.call(
   rbind,
@@ -186,6 +253,7 @@ file_info <- do.call(
       schema = if (all(is.na(cols))) NA else paste(cols, collapse = schema_sep),
       ncols = if (all(is.na(cols))) NA else length(cols),
       nrows = stats$nrows,
+      focal_species_name = filename_to_scientific_name(csv_files[i]),
       has_content = stats$has_content,
       latest_commit = latest_commit_map[[to_rel(csv_files[i])]] %||%
         NA_character_,
