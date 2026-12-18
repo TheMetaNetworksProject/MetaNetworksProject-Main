@@ -66,6 +66,8 @@ cross <- read.csv(
 ) |>
   filter(raw_name != "")
 
+gbif_cross <- read.csv("docs/master_metanetworks_gbif_crosswalk.csv")
+
 full_df <- load_chunk(
   "../MetaNetworksProject-Working/L0/complete_harmonized_metanetwork_with_cooccur.csv"
 )
