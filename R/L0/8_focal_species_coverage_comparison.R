@@ -255,7 +255,8 @@ taxon_attributes <- cross |>
     status_alaska,
     status_conus,
     canada_ak_conus,
-    established_canada_ak_conus
+    established_canada_ak_conus,
+    manually_excluded
   ) |>
   distinct()
 
@@ -299,7 +300,8 @@ csv_by_taxon <- files_csv |>
 target_ids <- taxon_attributes |>
   filter(
     checklist_rank == "species",
-    coalesce(established_canada_ak_conus, FALSE)
+    coalesce(established_canada_ak_conus, FALSE),
+    !coalesce(manually_excluded, FALSE)
   ) |>
   pull(checklist_id)
 

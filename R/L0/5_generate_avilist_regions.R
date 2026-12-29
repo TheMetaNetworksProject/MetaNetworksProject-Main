@@ -9,12 +9,16 @@
 #                   (3) ./docs/master_metanetworks_avilist2026_crosswalk.csv --
 #                       the published MetaNetworks -> AviList v2026 crosswalk,
 #                       one row per MetaNetworks name.
+#                   (4) ./R/L0/5_manually_excluded_from_avibase.csv -- a hand-
+#                       maintained list of AviList scientific names that are not
+#                       to be treated as focal taxa, whatever the regional
+#                       checklists say about them. See MANUAL EXCLUSIONS below.
 # DATA OUTPUT:      ./docs/master_metanetworks_avilist2026_crosswalk_with_regions.csv
 #                     -- the crosswalk's published columns plus one logical
-#                     occurrence column per region, its status_ companion, and
-#                     IUCN_Red_List_Category. One row per AviList taxon at any
-#                     rank, in any region or none, including taxa with no
-#                     MetaNetworks record.
+#                     occurrence column per region, its status_ companion,
+#                     IUCN_Red_List_Category, and the manually_excluded flag.
+#                     One row per AviList taxon at any rank, in any region or
+#                     none, including taxa with no MetaNetworks record.
 #                   ./docs/master_metanetworks_avilist2026_crosswalk_canada_ak_conus.csv
 #                     -- the same, restricted to one region. Occurrence columns
 #                     include canada_ak_conus, assembled from the Canada,
@@ -25,7 +29,7 @@
 #                     Species listed only as rare, accidental, extinct or
 #                     extirpated in all three are left out.
 # DATE:             initiated: 10 December 2026; updated for AviList v2026
-#                   14 December 2026
+#                   14 December 2026; manual exclusions added 29 December 2026
 # OVERVIEW:         Flags each AviList v2026 taxon by whether it occurs in each
 #                   region of interest, then attaches the crosswalk.
 #
@@ -73,6 +77,27 @@
 #                   status strings wins, because no combined status string is
 #                   built. The three status_ columns are kept as they are, so
 #                   any established_ flag can be checked against them.
+#
+#                   MANUAL EXCLUSIONS: some species are established in the
+#                   region but are still not taxa the project intends to collect
+#                   data for. Those are listed by scientific name in
+#                   5_manually_excluded_from_avibase.csv and get
+#                   manually_excluded = TRUE here.
+#                   The exclusion is a separate column rather than an edit to
+#                   the established_ flags, because the two record different
+#                   things: established_ is what the Avibase checklists say
+#                   about the species, and manually_excluded is a decision the
+#                   project made about it. Overwriting the first with the second
+#                   would leave a flag that contradicts the status_ columns it
+#                   was computed from, and there would be no way to tell a
+#                   species that was excluded on purpose from one the checklists
+#                   never listed.
+#                   So the focal species list below filters on both, while
+#                   anything auditing the checklists reads established_ alone.
+#                   Exclusions are matched on the binomial, so a subspecies
+#                   inherits its parent species' exclusion in the same way it
+#                   inherits that species' regional flags. Genus rows and above
+#                   stay NA, since the list only ever names species.
 #
 #                   RANKS: the regional checklists are species-level. Species
 #                   rows are flagged directly and subspecies rows inherit their
@@ -135,6 +160,10 @@
 #                   split_alternative_names, ...) are carried through, and stay
 #                   NA on taxa MetaNetworks has no record of, since there is no
 #                   record there to be ambiguous about.
+#                   A name in the manual exclusion list that matches no AviList
+#                   species does nothing and is not reported. If the list is
+#                   edited often, consider checking it against species_flags$
+#                   flag_key before the exclusion block below.
 
 library(dplyr)
 library(purrr)
@@ -218,6 +247,19 @@ if (!"checklist_cornell_code" %in% names(crosswalk)) {
     call. = FALSE
   )
 }
+
+# Species the project has decided not to treat as focal taxa, listed by AviList
+# scientific name. Hand-maintained, read here so the decision travels with the
+# crosswalk instead of being applied separately by each consumer.
+# The names are squished so that stray double spaces in the file still match.
+# If the name column in the CSV is called something other than checklist_name,
+# change it on the manual_removals$ line below and nowhere else.
+manual_removals <- read.csv(
+  "./R/L0/5_manually_excluded_from_avibase.csv",
+  na.strings = c("NA", "")
+)
+
+manually_excluded_names <- str_squish(manual_removals$ScientificName)
 
 # Region registry. Adding a region means adding one row here.
 #   region_code - region label as Avibase presents it
@@ -381,10 +423,26 @@ if (!extract_region %in% region_cols) {
   )
 }
 
+
+# ---- Manual exclusions ------------------------------------------------------
+
+# Mark the species listed in 5_manually_excluded_from_avibase.csv. This records
+# a project decision and leaves the checklist evidence alone: the established_
+# flags above still say what Avibase reports, and the focal species list at the
+# bottom filters on both columns together. See MANUAL EXCLUSIONS in the header.
+#
+# The flag sits on species_flags rather than on the AviList table so that it
+# travels with the regional flags: subspecies rows read their parent species'
+# row from this table further down, and so inherit the exclusion for free.
+species_flags$manually_excluded <- species_flags$flag_key %in%
+  manually_excluded_names
+
 # Genus-rank truth table, keyed on the genus name: TRUE where any species of
 # the genus occurs in the region. Emptied when the switch is off, so genus rows
 # find no match and keep the NA that every rank above species carries. No
-# status_ columns -- a genus spans many statuses, so bind_rows leaves them NA.
+# status_ columns -- a genus spans many statuses, so bind_rows leaves them NA,
+# and no manually_excluded either: exclusions are only ever listed at species
+# rank, so there is nothing to carry up to a genus.
 genus_flags <- species_flags |>
   mutate(flag_key = word(flag_key, 1)) |>
   group_by(flag_key) |>
@@ -469,12 +527,15 @@ regional_crosswalk <- avilist_with_regions |>
     ),
     checklist_species = coalesce(checklist_species, parent_name)
   ) |>
+  # manually_excluded is NA above species rank. The exclusion list names
+  # species, so there is nothing to assess on a genus, family or order row.
   select(
     any_of(names(crosswalk)),
     IUCN_Red_List_Category,
     all_of(region_cols),
     all_of(established_cols),
-    all_of(status_cols)
+    all_of(status_cols),
+    manually_excluded
   )
 
 write.csv(
@@ -492,6 +553,10 @@ write.csv(
 # unassessable rank is not evidence of occurrence.
 # .data[[extract_region]] rather than a bare column name, so the region is set
 # once in Inputs instead of being spelled out several times down here.
+#
+# manually_excluded is kept but not filtered on, so this file stays a record of
+# the region rather than of the collection plan. The focal species list below is
+# where the exclusions are applied.
 #
 # The status_ columns are kept whichever region is extracted. They are what
 # the established_ flags were computed from, so keeping them is what makes
@@ -515,15 +580,18 @@ write.csv(
   na = ""
 )
 
-# Focal species list for Canada, Alaska, and CONUS
-
+# Focal species list for Canada, Alaska, and CONUS: every AviList species
+# established in the region that has not been manually excluded. This is the
+# list the data paper's coverage is measured against.
+# Taxon_rank, not checklist_rank -- this table carries the AviList workbook's
+# own columns, renamed in Inputs; checklist_rank is only added further up when
+# the crosswalk is attached.
 cac_focal_species_list <- avilist_with_regions |>
   filter(
-    checklist_rank == "species",
-    .data[[paste0("established_", extract_region)]]
+    tolower(Taxon_rank) == "species",
+    .data[[paste0("established_", extract_region)]],
+    !manually_excluded
   )
-
-# ADD MANUALLY EXCLUDED SPECIES LIST HERE....
 
 # write.csv(
 #   cac_filtered,

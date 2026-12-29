@@ -1,6 +1,7 @@
 Resolution,Description,Notes,...4
 class,Taxonomic rank consisting of a group of related orders,NA,NA
 subclass,Taxonomic rank that falls between class and order,added 10/1/2026,NA
+superorder,Taxonomic rank that falls between class and order,added 12/17/2026,NA
 order,Taxonomic rank consisting of a group of related families,NA,NA
 suborder,Taxonomic rank that falls between order and family,NA,NA
 infraorder,Taxonomic rank that is a subdivision of a suborder,NA,NA

@@ -3,23 +3,25 @@
 # AUTHORS:          Kelly Kapsar, Phoebe Zarnetske, Lucas Mansfield, Jenna Baljunas,
 #                   Minyoung Lee, Patrick Bills
 # COLLABORATORS:
-# DATA INPUT:       master_metanetworks_avilist_crosswalk_with_regions.csv - crosswalk (CSV)
-#                     linking every resolvable MetaNetworks name to its AviList v2025 taxon,
-#                     with a canada_ak_conus occurrence flag, produced by
+# DATA INPUT:       master_metanetworks_avilist2026_crosswalk_with_regions.csv - crosswalk
+#                     (CSV) linking every resolvable MetaNetworks name to its AviList
+#                     v2026 taxon, with an established_canada_ak_conus occurrence flag
+#                     and a manually_excluded flag, produced by
 #                     5_generate_avilist_regions.R
 #                   complete_harmonized_metanetwork.csv - cleaned, harmonized interaction
 #                     records (CSV) produced by 3_clean_data.R
 # DATA OUTPUT:      na_interactions - in-memory data frame of bird-bird interactions in which
 #                     at least one taxon occurs in Canada/Alaska/CONUS, carrying both the
-#                     verbatim and AviList v2025 names, and a reduced column set
-# DATE:             initiated: 11 December 2026
+#                     verbatim and AviList v2026 names, and a reduced column set
+# DATE:             initiated: 11 December 2026; manual exclusions folded into the
+#                   regional flag 29 December 2026
 # OVERVIEW:         Builds the North American subset of the avian interaction database.
 #                   Steps:
 #                   (1) read the crosswalk and the harmonized interaction records;
 #                   (2) keep bird-bird records from datasheet versions v1-v3;
 #                   (3) keep only the interaction sub-types defined in the project's interaction
 #                   definitions table;
-#                   (4) add AviList v2025 scientific and common names, rank, identifiers
+#                   (4) add AviList v2026 scientific and common names, rank, identifiers
 #                   and regional flag to each taxon alongside its verbatim names;
 #                   (5) drop records in which either taxon has no AviList taxon;
 #                   (6) keep interactions with at least one taxon occurring in the region;
@@ -44,6 +46,15 @@
 #                   taxa1_checklist_id/taxa2_checklist_id are populated at every rank;
 #                   the Avibase IDs are NA above species, which is why the checklist IDs are
 #                   carried as well.
+#                   REGIONAL FLAG: tx1_in_region/tx2_in_region are not the crosswalk's
+#                   established_canada_ak_conus column on its own. A species on the
+#                   project's manual exclusion list counts as NOT in the region here,
+#                   because excluding it is a statement that it is not a regional taxon
+#                   for this dataset's purposes. The two columns are combined once, in
+#                   cross_sub below, so the definition is written in one place.
+#                   This means an interaction whose only regional partner was an excluded
+#                   species is dropped from the dataset entirely, and both_taxa_in_region
+#                   is FALSE wherever an excluded species is one of the pair.
 #                   Regional flags are NA above species rank unless
 #                   ascribe_regions_to_genus_ranks was set in 5_generate_avilist_regions.R,
 #                   in which case genus rows are flagged too. An NA flag never keeps a record
@@ -57,10 +68,12 @@ source("./R/L0/_chunk_it.R") # For saving output files in chunks
 # ---- Inputs ------------------------------------------------------------------
 
 # Crosswalk: raw_name is the verbatim MetaNetworks name, checklist_name is its
-# AviList v2025 name, canada_ak_conus flags whether the taxon occurs in the
-# Canada/Alaska/CONUS region. Rows with an empty raw_name are AviList taxa that
-# never appear in the metanetwork; there are tens of thousands of them and they
-# share that empty key, so they are dropped before the joins below.
+# AviList v2026 name, established_canada_ak_conus flags whether the taxon occurs
+# in the Canada/Alaska/CONUS region, and manually_excluded flags the species the
+# project has decided not to treat as regional taxa. Rows with an empty raw_name
+# are AviList taxa that never appear in the metanetwork; there are tens of
+# thousands of them and they share that empty key, so they are dropped before
+# the joins below.
 cross <- read.csv(
   "./docs/master_metanetworks_avilist2026_crosswalk_with_regions.csv"
 ) |>
@@ -114,6 +127,13 @@ interaction_types <- c(
 # ---- Attach AviList taxonomy -------------------------------------------------
 
 # Crosswalk fields carried onto each taxon.
+#
+# in_region is the regional flag this script uses throughout: established in the
+# region AND not on the manual exclusion list. See REGIONAL FLAG in the header.
+# coalesce() is needed because manually_excluded is NA above species rank, and a
+# bare TRUE & !NA would turn a populated regional flag into NA. Treating an
+# unassessed rank as "not excluded" leaves the established_ flag to speak for
+# itself, so the NA semantics the header describes still hold.
 cross_sub <- cross |>
   select(
     raw_name,
@@ -123,8 +143,14 @@ cross_sub <- cross |>
     checklist_rank,
     checklist_id,
     avibase_id,
-    established_canada_ak_conus
-  )
+    established_canada_ak_conus,
+    manually_excluded
+  ) |>
+  mutate(
+    in_region = established_canada_ak_conus &
+      !coalesce(manually_excluded, FALSE)
+  ) |>
+  select(-established_canada_ak_conus, -manually_excluded)
 
 # Join the crosswalk once per taxon position, matching on the verbatim name.
 df_av <- df |>
@@ -139,7 +165,7 @@ df_av <- df |>
         tx1_rank = checklist_rank,
         tx1_checklist_id = checklist_id,
         tx1_avibase_id = avibase_id,
-        tx1_in_region = established_canada_ak_conus
+        tx1_in_region = in_region
       ),
     by = "taxa1_scientific"
   ) |>
@@ -153,7 +179,7 @@ df_av <- df |>
         tx2_rank = checklist_rank,
         tx2_checklist_id = checklist_id,
         tx2_avibase_id = avibase_id,
-        tx2_in_region = established_canada_ak_conus
+        tx2_in_region = in_region
       ),
     by = "taxa2_scientific"
   )
@@ -166,7 +192,8 @@ na_interactions <- df_av |>
   # checklist_id and never reached the regional crosswalk. A record missing half
   # its harmonized taxonomy cannot be published against AviList.
   filter(!is.na(tx1_name), !is.na(tx2_name)) |>
-  # Retain an interaction if either partner occurs in Canada/Alaska/CONUS.
+  # Retain an interaction if either partner occurs in Canada/Alaska/CONUS and is
+  # not manually excluded.
   filter(tx1_in_region | tx2_in_region) |>
   mutate(both_taxa_in_region = tx1_in_region & tx2_in_region)
 

@@ -481,3 +481,10 @@ Unknown,Unknown,higher_rank_expected,needs_review_coarsest_group_only,NO_MATCH,N
 Antwren sp.,Antwren sp.,higher_rank_expected,needs_review_coarsest_group_only,H5C,Thamnophilidae,common name,,12/18/2026,bird,1,setophaga_castanea.csv
 Bubuculus ibis,Bubuculus ibis,full_name,needs_review_rank_mismatch,CPZZL,Ardea ibis,,,12/18/2026,bird,1,setophaga_castanea.csv
 Hylophilus minor,Hylophilus minor,full_name,needs_review_rank_mismatch,7K7HL,Hylophilus decurtatus minor,,,12/18/2026,bird,1,setophaga_castanea.csv
+Cistothorus paludicola,Cistothorus paludicola,full_name,needs_review_rank_mismatch,5GGZ4,,split,,12/29/2026,bird,1,Cistothorus_paludicola_LM.csv; Cistothorus_palustris_LM.csv
+Puffinus aravis,Puffinus aravis,full_name,needs_review_rank_mismatch,D5KCG,,typo,,12/29/2026,bird,1,Phaethon_lepturus_LM.csv
+Tringa inornata,Tringa inornata,full_name,needs_review_rank_mismatch,5LM3S,,split,,12/29/2026,bird,1,Numenius_hudsonicus_LM.csv; Tringa_inornata_LM.csv; Tringa_semipalmata_LM.csv
+Anser sp. (domestic type),Anser sp. (domestic type),full_name,needs_review_rank_mismatch,X5D,,broad,,12/29/2026,bird,1,Branta_canadensis_v3_datasheet_PLZ.csv
+Oceanites tethys,Oceanites tethys,full_name,needs_review_rank_mismatch,DD8SV,,,,12/29/2026,bird,1,Hydrobates_castro_LM.csv
+Urdoides affinis,Urdoides affinis,full_name,needs_review_rank_mismatch,LVWBX,,typo,,12/29/2026,bird,1,Pycnonotus_cafer_LM.csv
+Circus approximus,Circus approximus,full_name,needs_review_rank_mismatch,VG7V,,typo,,12/29/2026,bird,1,Pycnonotus_cafer_LM.csv
