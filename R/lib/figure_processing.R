@@ -663,8 +663,8 @@ get_focal_network_data <- function(data, focal_species) {
 build_network_graph <- function(network_data, focal_species, styles) {
   g <- graph_from_data_frame(
     d = network_data[, c(
-      "taxa1_avilist_checklist_id",
-      "taxa2_avilist_checklist_id"
+      "taxa1_avilist_scientific_name",
+      "taxa2_avilist_scientific_name"
     )],
     vertices = NULL
   )

@@ -32,7 +32,7 @@ library(jsonlite)
 library(auk)
 library(magick)
 
-source("./R/L0/_chunk_it.R")
+source(here::here("./R/L0/_chunk_it.R"))
 
 inter_NA <- load_chunk(here::here("../MetaNetworksProject-Working/L1/avian_metanetwork_canada_ak_conus_avilist2026_wide.csv")) #NA avian interaction data
 ```
@@ -585,7 +585,10 @@ get_focal_network_data <- function(data, focal_species) {
 #`styles` is a data.frame with columns: species, shape, color
 build_network_graph <- function(network_data, focal_species, styles) {
   g <- graph_from_data_frame(
-    d = network_data[, c("taxa1_avilist_checklist_id", "taxa2_avilist_checklist_id")],
+    d = network_data[, c(
+      "taxa1_avilist_scientific_name",   
+      "taxa2_avilist_scientific_name"   
+    )],
     vertices = NULL
   )
   E(g)$category <- network_data$category

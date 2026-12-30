@@ -2248,8 +2248,9 @@ vertical-align: -.125em;
 <span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(auk)</span>
 <span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(magick)</span>
 <span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>inter_NA <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(here<span class="sc">::</span><span class="fu">here</span>(<span class="st">&quot;../MetaNetworksProject-Working/L1/avian_metanetwork_canada_ak_conus_avilist2026.csv&quot;</span>)) </span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="co">#NA avian interaction data</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(here<span class="sc">::</span><span class="fu">here</span>(<span class="st">&quot;./R/L0/_chunk_it.R&quot;</span>))</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>inter_NA <span class="ot">&lt;-</span> <span class="fu">load_chunk</span>(here<span class="sc">::</span><span class="fu">here</span>(<span class="st">&quot;../MetaNetworksProject-Working/L1/avian_metanetwork_canada_ak_conus_avilist2026_wide.csv&quot;</span>)) <span class="co">#NA avian interaction data</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The distribution figure (Fig. 2) and example networks (Fig. 4) both employ a mutual color scheme and order of interactions. This is defined in the <code>interaction_categories_and_colors.R</code> script and called here:</p>
 <div class="cell">
@@ -2259,15 +2260,18 @@ vertical-align: -.125em;
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(inter_NA[<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>,<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>  X   taxa1_common taxa1_avilist_common taxa1_scientific taxa1_avilist_name
-1 1 Common Redpoll              Redpoll Acanthis flammea   Acanthis flammea
-2 2 Common Redpoll              Redpoll Acanthis flammea   Acanthis flammea
-  taxa1_cornell_code taxa1_rank taxa1_checklist_id taxa1_avibase_id
-1            redpol1    species   avibase-B6C8DDB2 avibase-B6C8DDB2
-2            redpol1    species   avibase-B6C8DDB2 avibase-B6C8DDB2
-   taxa2_common
-1 Hoary Redpoll
-2 Hoary Redpoll</code></pre>
+<pre><code>  taxa1_metanetworks_scientific_name taxa1_metanetworks_common_name taxa1_group
+1                   Acanthis flammea                 Common Redpoll        bird
+2                   Acanthis flammea                 Common Redpoll        bird
+  taxa1_gbif_scientific_name taxa1_gbif_rank taxa1_gbif_usage_key
+1           Acanthis flammea         SPECIES                 8TTP
+2           Acanthis flammea         SPECIES                 8TTP
+  taxa2_metanetworks_scientific_name taxa2_metanetworks_common_name taxa2_group
+1                Acanthis hornemanni                  Hoary Redpoll        bird
+2                Acanthis hornemanni                  Hoary Redpoll        bird
+  taxa2_gbif_scientific_name
+1        Acanthis hornemanni
+2        Acanthis hornemanni</code></pre>
 </div>
 </div>
 <p>These are functionally the same, and only differ by their text excerpts!</p>
@@ -2277,24 +2281,26 @@ vertical-align: -.125em;
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rowwise</span>() <span class="sc">%&gt;%</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">#Create columns of the species pairs in alphabetical order</span></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">sp_min =</span> <span class="fu">min</span>(taxa1_checklist_id, taxa2_checklist_id),</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">sp_max =</span> <span class="fu">max</span>(taxa1_checklist_id, taxa2_checklist_id),</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">sp_min =</span> <span class="fu">min</span>(taxa1_avilist_checklist_id, taxa2_avilist_checklist_id),</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">sp_max =</span> <span class="fu">max</span>(taxa1_avilist_checklist_id, taxa2_avilist_checklist_id),</span>
 <span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="co">#Check if order is swapped</span></span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">swapped =</span> taxa1_checklist_id <span class="sc">&gt;</span> taxa2_checklist_id,</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="co">#Normalize effects based on alphabetical order</span></span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">eff_min_on_max =</span> <span class="fu">if_else</span>(swapped, effect_tx2_on_tx1, effect_tx1_on_tx2),</span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">eff_max_on_min =</span> <span class="fu">if_else</span>(swapped, effect_tx1_on_tx2, effect_tx2_on_tx1)</span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>  <span class="co">#Remove duplicates based on normalized columns</span></span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">distinct</span>(sp_min, sp_max, interaction, eff_min_on_max, eff_max_on_min,</span>
-<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>           <span class="at">.keep_all =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>  <span class="co">#Delete the helper columns</span></span>
-<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>sp_min, <span class="sc">-</span>sp_max, <span class="sc">-</span>swapped, <span class="sc">-</span>eff_min_on_max, <span class="sc">-</span>eff_max_on_min)</span>
-<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a><span class="fu">message</span>(<span class="st">&quot;We removed &quot;</span>, <span class="fu">nrow</span>(inter_NA) <span class="sc">-</span> <span class="fu">nrow</span>(inter_NA_slim), <span class="st">&quot; duplicate rows!&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">swapped =</span> taxa1_avilist_checklist_id <span class="sc">&gt;</span> taxa2_avilist_checklist_id,</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="co">#Normalize effects based on alphabetical order. In the wide dataset</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    <span class="co">#effect_on_tx2 is the effect taxa1 has ON taxa2, and effect_on_tx1 is the</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="co">#effect taxa2 has ON taxa1 -- the column is named for the taxon acted upon.</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">eff_min_on_max =</span> <span class="fu">if_else</span>(swapped, effect_on_tx1, effect_on_tx2),</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">eff_max_on_min =</span> <span class="fu">if_else</span>(swapped, effect_on_tx2, effect_on_tx1)</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>  <span class="co">#Remove duplicates based on normalized columns</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">distinct</span>(sp_min, sp_max, interaction, eff_min_on_max, eff_max_on_min,</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>           <span class="at">.keep_all =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>  <span class="co">#Delete the helper columns</span></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>sp_min, <span class="sc">-</span>sp_max, <span class="sc">-</span>swapped, <span class="sc">-</span>eff_min_on_max, <span class="sc">-</span>eff_max_on_min)</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a><span class="fu">message</span>(<span class="st">&quot;We removed &quot;</span>, <span class="fu">nrow</span>(inter_NA) <span class="sc">-</span> <span class="fu">nrow</span>(inter_NA_slim), <span class="st">&quot; duplicate rows!&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
-<pre><code>We removed 10054 duplicate rows!</code></pre>
+<pre><code>We removed 8000 duplicate rows!</code></pre>
 </div>
 </div>
 <section id="distribution-of-interactions-by-type-figure-2" class="level2">
@@ -2323,12 +2329,12 @@ vertical-align: -.125em;
 <span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(type_summ_total)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>        interaction     category category_color total unique
-1         predation      Trophic        #D55E00  6921   5025
-2           mobbing      Mobbing        #CC79A7  1107    977
-3       competition  Competition        #0072B2  4322   2831
-4      facilitation Facilitation        #009E73  2005   1340
-5  communal nesting Facilitation        #009E73  1275    807
-6 communal roosting Facilitation        #009E73   923    677</code></pre>
+1         predation      Trophic        #D55E00  6815   4941
+2           mobbing      Mobbing        #CC79A7  1027    913
+3       competition  Competition        #0072B2  4266   2800
+4      facilitation Facilitation        #009E73  1933   1265
+5  communal nesting Facilitation        #009E73  1295    829
+6 communal roosting Facilitation        #009E73   898    645</code></pre>
 </div>
 </div>
 <p>Now, we can plot the distribution figure!</p>
@@ -2338,53 +2344,66 @@ vertical-align: -.125em;
 <p>For both the phylogeny figure (Fig. 3) and network figure (Fig. 4), we do some further processing. Firstly, we remove non-specific taxa (unidentified species and hybrids) which won’t map to tips on the phylogenetic tree. The same can be said for subspecies, so we generalize subspecies back to their species level identification. This causes some “self interactions” where a species reacts with its subspecies, so those are removed as well.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co">#load in avilist checklist for attaching families and IDs</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>checklist <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(here<span class="sc">::</span><span class="fu">here</span>(<span class="st">&quot;./docs/master_metanetworks_avilist2026_crosswalk_with_regions.csv&quot;</span>))</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>inter_NA_trim <span class="ot">&lt;-</span> inter_NA_slim <span class="sc">%&gt;%</span></span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  <span class="co">#Keep rows where both taxa1 and taxa2 are subspecies</span></span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(</span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    taxa1_rank <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;species&quot;</span>, <span class="st">&quot;subspecies&quot;</span>),</span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    taxa2_rank <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;species&quot;</span>, <span class="st">&quot;subspecies&quot;</span>)</span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
-<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>  <span class="co">#Collapse all to species level (simplifying subspecies)</span></span>
-<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">taxa1_avilist_name =</span> <span class="fu">word</span>(taxa1_avilist_name, <span class="dv">1</span>, <span class="dv">2</span>),</span>
-<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">taxa2_avilist_name =</span> <span class="fu">word</span>(taxa2_avilist_name, <span class="dv">1</span>, <span class="dv">2</span>)</span>
-<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
-<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>  <span class="co">#reassign the IDs for new level</span></span>
-<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(</span>
-<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>    <span class="sc">-</span>taxa1_checklist_id, <span class="sc">-</span>taxa2_checklist_id,</span>
-<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>    <span class="sc">-</span>taxa1_avibase_id, <span class="sc">-</span>taxa2_avibase_id</span>
-<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
-<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(</span>
-<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>    checklist <span class="sc">%&gt;%</span></span>
-<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>      <span class="fu">select</span>(checklist_name, checklist_id, avibase_id) <span class="sc">%&gt;%</span></span>
-<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>      <span class="fu">rename</span>(</span>
-<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>        <span class="at">taxa1_avilist_name =</span> checklist_name,</span>
-<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>        <span class="at">taxa1_checklist_id =</span> checklist_id,</span>
-<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a>        <span class="at">taxa1_avibase_id =</span> avibase_id</span>
-<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a>      ) <span class="sc">%&gt;%</span></span>
-<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a>      <span class="fu">distinct</span>(),</span>
-<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a>    <span class="at">by =</span> <span class="st">&quot;taxa1_avilist_name&quot;</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&quot;&quot; is read as NA so that the crosswalk&#39;s blank cells (family above family rank,</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="co">#common name above species, Avibase ID above species) behave as missing data.</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="co">#Without this, plot_phylo_combined&#39;s filter(!is.na(checklist_family)) lets the</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="co">#blank-family rows through and draws a ring segment for them.</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>checklist <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  here<span class="sc">::</span><span class="fu">here</span>(<span class="st">&quot;./docs/master_metanetworks_avilist2026_crosswalk_with_regions.csv&quot;</span>),</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">na.strings =</span> <span class="fu">c</span>(<span class="st">&quot;NA&quot;</span>, <span class="st">&quot;&quot;</span>)</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>inter_NA_trim <span class="ot">&lt;-</span> inter_NA_slim <span class="sc">%&gt;%</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>  <span class="co">#Drop anything that is not a species or a subspecies (genera, families,</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>  <span class="co">#orders, hybrids and unidentified taxa have no tip on the tree)</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>    taxa1_avilist_rank <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;species&quot;</span>, <span class="st">&quot;subspecies&quot;</span>),</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>    taxa2_avilist_rank <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;species&quot;</span>, <span class="st">&quot;subspecies&quot;</span>)</span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>  <span class="co">#Collapse all to species level (simplifying subspecies)</span></span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">taxa1_avilist_scientific_name =</span> <span class="fu">word</span>(taxa1_avilist_scientific_name, <span class="dv">1</span>, <span class="dv">2</span>),</span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">taxa2_avilist_scientific_name =</span> <span class="fu">word</span>(taxa2_avilist_scientific_name, <span class="dv">1</span>, <span class="dv">2</span>)</span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>  <span class="co">#reassign the IDs and the common name for the new level. The common name has</span></span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>  <span class="co">#to be refreshed too: a row collapsed from a subspecies still carries the</span></span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>  <span class="co">#subspecies&#39; common name, which AviList leaves blank below species rank.</span></span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(</span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a>    <span class="sc">-</span>taxa1_avilist_checklist_id, <span class="sc">-</span>taxa2_avilist_checklist_id,</span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a>    <span class="sc">-</span>taxa1_avilist_avibase_id, <span class="sc">-</span>taxa2_avilist_avibase_id,</span>
+<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a>    <span class="sc">-</span>taxa1_avilist_common_name, <span class="sc">-</span>taxa2_avilist_common_name</span>
 <span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
 <span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(</span>
 <span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a>    checklist <span class="sc">%&gt;%</span></span>
-<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a>      <span class="fu">select</span>(checklist_name, checklist_id, avibase_id) <span class="sc">%&gt;%</span></span>
+<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a>      <span class="fu">select</span>(checklist_name, checklist_common_name, checklist_id, avibase_id) <span class="sc">%&gt;%</span></span>
 <span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a>      <span class="fu">rename</span>(</span>
-<span id="cb9-36"><a href="#cb9-36" aria-hidden="true" tabindex="-1"></a>        <span class="at">taxa2_avilist_name =</span> checklist_name,</span>
-<span id="cb9-37"><a href="#cb9-37" aria-hidden="true" tabindex="-1"></a>        <span class="at">taxa2_checklist_id =</span> checklist_id,</span>
-<span id="cb9-38"><a href="#cb9-38" aria-hidden="true" tabindex="-1"></a>        <span class="at">taxa2_avibase_id =</span> avibase_id</span>
-<span id="cb9-39"><a href="#cb9-39" aria-hidden="true" tabindex="-1"></a>      ) <span class="sc">%&gt;%</span></span>
-<span id="cb9-40"><a href="#cb9-40" aria-hidden="true" tabindex="-1"></a>      <span class="fu">distinct</span>(),</span>
-<span id="cb9-41"><a href="#cb9-41" aria-hidden="true" tabindex="-1"></a>    <span class="at">by =</span> <span class="st">&quot;taxa2_avilist_name&quot;</span></span>
-<span id="cb9-42"><a href="#cb9-42" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
-<span id="cb9-43"><a href="#cb9-43" aria-hidden="true" tabindex="-1"></a>  <span class="co">#Remove self interactions</span></span>
-<span id="cb9-44"><a href="#cb9-44" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(taxa1_checklist_id <span class="sc">!=</span> taxa2_checklist_id)</span>
-<span id="cb9-45"><a href="#cb9-45" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-46"><a href="#cb9-46" aria-hidden="true" tabindex="-1"></a><span class="fu">message</span>(<span class="st">&quot;After initial trimming, the data contains &quot;</span>, <span class="fu">nrow</span>(inter_NA_trim), <span class="st">&quot; rows&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb9-36"><a href="#cb9-36" aria-hidden="true" tabindex="-1"></a>        <span class="at">taxa1_avilist_scientific_name =</span> checklist_name,</span>
+<span id="cb9-37"><a href="#cb9-37" aria-hidden="true" tabindex="-1"></a>        <span class="at">taxa1_avilist_common_name =</span> checklist_common_name,</span>
+<span id="cb9-38"><a href="#cb9-38" aria-hidden="true" tabindex="-1"></a>        <span class="at">taxa1_avilist_checklist_id =</span> checklist_id,</span>
+<span id="cb9-39"><a href="#cb9-39" aria-hidden="true" tabindex="-1"></a>        <span class="at">taxa1_avilist_avibase_id =</span> avibase_id</span>
+<span id="cb9-40"><a href="#cb9-40" aria-hidden="true" tabindex="-1"></a>      ) <span class="sc">%&gt;%</span></span>
+<span id="cb9-41"><a href="#cb9-41" aria-hidden="true" tabindex="-1"></a>      <span class="fu">distinct</span>(),</span>
+<span id="cb9-42"><a href="#cb9-42" aria-hidden="true" tabindex="-1"></a>    <span class="at">by =</span> <span class="st">&quot;taxa1_avilist_scientific_name&quot;</span></span>
+<span id="cb9-43"><a href="#cb9-43" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb9-44"><a href="#cb9-44" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(</span>
+<span id="cb9-45"><a href="#cb9-45" aria-hidden="true" tabindex="-1"></a>    checklist <span class="sc">%&gt;%</span></span>
+<span id="cb9-46"><a href="#cb9-46" aria-hidden="true" tabindex="-1"></a>      <span class="fu">select</span>(checklist_name, checklist_common_name, checklist_id, avibase_id) <span class="sc">%&gt;%</span></span>
+<span id="cb9-47"><a href="#cb9-47" aria-hidden="true" tabindex="-1"></a>      <span class="fu">rename</span>(</span>
+<span id="cb9-48"><a href="#cb9-48" aria-hidden="true" tabindex="-1"></a>        <span class="at">taxa2_avilist_scientific_name =</span> checklist_name,</span>
+<span id="cb9-49"><a href="#cb9-49" aria-hidden="true" tabindex="-1"></a>        <span class="at">taxa2_avilist_common_name =</span> checklist_common_name,</span>
+<span id="cb9-50"><a href="#cb9-50" aria-hidden="true" tabindex="-1"></a>        <span class="at">taxa2_avilist_checklist_id =</span> checklist_id,</span>
+<span id="cb9-51"><a href="#cb9-51" aria-hidden="true" tabindex="-1"></a>        <span class="at">taxa2_avilist_avibase_id =</span> avibase_id</span>
+<span id="cb9-52"><a href="#cb9-52" aria-hidden="true" tabindex="-1"></a>      ) <span class="sc">%&gt;%</span></span>
+<span id="cb9-53"><a href="#cb9-53" aria-hidden="true" tabindex="-1"></a>      <span class="fu">distinct</span>(),</span>
+<span id="cb9-54"><a href="#cb9-54" aria-hidden="true" tabindex="-1"></a>    <span class="at">by =</span> <span class="st">&quot;taxa2_avilist_scientific_name&quot;</span></span>
+<span id="cb9-55"><a href="#cb9-55" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb9-56"><a href="#cb9-56" aria-hidden="true" tabindex="-1"></a>  <span class="co">#Remove self interactions</span></span>
+<span id="cb9-57"><a href="#cb9-57" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(taxa1_avilist_checklist_id <span class="sc">!=</span> taxa2_avilist_checklist_id)</span>
+<span id="cb9-58"><a href="#cb9-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-59"><a href="#cb9-59" aria-hidden="true" tabindex="-1"></a><span class="fu">message</span>(<span class="st">&quot;After initial trimming, the data contains &quot;</span>, <span class="fu">nrow</span>(inter_NA_trim), <span class="st">&quot; rows&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
-<pre><code>After initial trimming, the data contains 24536 rows</code></pre>
+<pre><code>After initial trimming, the data contains 17344 rows</code></pre>
 </div>
 </div>
 <p>We will also repeat the slimming step, as collapsing the subspecies to their larger species creates new duplicate rows (same species pair and interaction type). For example, <code>Acanthis flammea hornemanni/exilipes</code> is converted to <code>Acanthis flammea</code>, which may cause new duplicated interactions, where a species had separate interactions with both the species and subspecies.</p>
@@ -2392,18 +2411,18 @@ vertical-align: -.125em;
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>inter_NA_clean <span class="ot">&lt;-</span> inter_NA_trim <span class="sc">%&gt;%</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rowwise</span>() <span class="sc">%&gt;%</span> <span class="co">#This removes duplicate interactions (same sp pair and int type)</span></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(       <span class="co">#by creating columns of the species pairs in alphabetical order</span></span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">sp_min =</span> <span class="fu">min</span>(taxa1_checklist_id, taxa2_checklist_id),</span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">sp_max =</span> <span class="fu">max</span>(taxa1_checklist_id, taxa2_checklist_id)</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">sp_min =</span> <span class="fu">min</span>(taxa1_avilist_checklist_id, taxa2_avilist_checklist_id),</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">sp_max =</span> <span class="fu">max</span>(taxa1_avilist_checklist_id, taxa2_avilist_checklist_id)</span>
 <span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
 <span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>() <span class="sc">%&gt;%</span></span>
 <span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">distinct</span>(sp_min, sp_max, interaction, <span class="at">.keep_all =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span> <span class="co">#removing duplicates</span></span>
 <span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>sp_min, <span class="sc">-</span>sp_max) <span class="sc">%&gt;%</span> <span class="co">#and deleting the helper columns</span></span>
-<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(taxa1_common, taxa1_avilist_name, taxa2_common, taxa2_avilist_name,</span>
-<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>         taxa1_checklist_id, taxa2_checklist_id, interaction, both_taxa_in_region)</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(taxa1_avilist_common_name, taxa1_avilist_scientific_name, taxa2_avilist_common_name, taxa2_avilist_scientific_name,</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>         taxa1_avilist_checklist_id, taxa2_avilist_checklist_id, interaction, both_taxa_focal)</span>
 <span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a><span class="fu">message</span>(<span class="st">&quot;We removed &quot;</span>, <span class="fu">nrow</span>(inter_NA_trim) <span class="sc">-</span> <span class="fu">nrow</span>(inter_NA_clean), <span class="st">&quot; new duplicates caused by subspecies collapse&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
-<pre><code>We removed 475 new duplicates caused by subspecies collapse</code></pre>
+<pre><code>We removed 429 new duplicates caused by subspecies collapse</code></pre>
 </div>
 </div>
 <p>Currently, our data is formatted like this:</p>
@@ -2446,20 +2465,20 @@ vertical-align: -.125em;
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>inter_NA_flip <span class="ot">&lt;-</span> inter_NA_clean <span class="sc">%&gt;%</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">temp_sp1_com =</span> .data[[<span class="st">&quot;taxa2_common&quot;</span>]],</span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">temp_sp2_com =</span> .data[[<span class="st">&quot;taxa1_common&quot;</span>]],</span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">temp_sp1_avi =</span> .data[[<span class="st">&quot;taxa2_avilist_name&quot;</span>]],</span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">temp_sp2_avi =</span> .data[[<span class="st">&quot;taxa1_avilist_name&quot;</span>]],</span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">temp_sp1_id =</span> .data[[<span class="st">&quot;taxa2_checklist_id&quot;</span>]],</span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">temp_sp2_id =</span> .data[[<span class="st">&quot;taxa1_checklist_id&quot;</span>]]</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">temp_sp1_com =</span> .data[[<span class="st">&quot;taxa2_avilist_common_name&quot;</span>]],</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">temp_sp2_com =</span> .data[[<span class="st">&quot;taxa1_avilist_common_name&quot;</span>]],</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">temp_sp1_avi =</span> .data[[<span class="st">&quot;taxa2_avilist_scientific_name&quot;</span>]],</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">temp_sp2_avi =</span> .data[[<span class="st">&quot;taxa1_avilist_scientific_name&quot;</span>]],</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">temp_sp1_id =</span> .data[[<span class="st">&quot;taxa2_avilist_checklist_id&quot;</span>]],</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">temp_sp2_id =</span> .data[[<span class="st">&quot;taxa1_avilist_checklist_id&quot;</span>]]</span>
 <span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
 <span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(</span>
-<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">taxa1_common =</span> temp_sp1_com,</span>
-<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">taxa2_common =</span> temp_sp2_com,</span>
-<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">taxa1_avilist_name =</span> temp_sp1_avi,</span>
-<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">taxa2_avilist_name =</span> temp_sp2_avi,</span>
-<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">taxa1_checklist_id =</span> temp_sp1_id,</span>
-<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">taxa2_checklist_id =</span> temp_sp2_id</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">taxa1_avilist_common_name =</span> temp_sp1_com,</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">taxa2_avilist_common_name =</span> temp_sp2_com,</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">taxa1_avilist_scientific_name =</span> temp_sp1_avi,</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">taxa2_avilist_scientific_name =</span> temp_sp2_avi,</span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">taxa1_avilist_checklist_id =</span> temp_sp1_id,</span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">taxa2_avilist_checklist_id =</span> temp_sp2_id</span>
 <span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>  )</span>
 <span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a>inter_NA_full <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">union</span>(inter_NA_clean, inter_NA_flip)</span>
@@ -2477,47 +2496,54 @@ vertical-align: -.125em;
 <span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Nannus troglodytes&quot;</span> <span class="ot">=</span> <span class="st">&quot;Troglodytes troglodytes&quot;</span>,</span>
 <span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Pica nuttallii&quot;</span> <span class="ot">=</span> <span class="st">&quot;Pica nuttalli&quot;</span>,</span>
 <span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Ramphocelus bresilia&quot;</span> <span class="ot">=</span> <span class="st">&quot;Ramphocelus bresilius&quot;</span>,</span>
-<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Schoeniclus schoeniclus&quot;</span> <span class="ot">=</span> <span class="st">&quot;Emberiza schoeniclus&quot;</span></span>
-<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>inter_NA_phylo <span class="ot">&lt;-</span> inter_NA_full <span class="sc">%&gt;%</span></span>
-<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(<span class="at">checklist_id =</span> taxa1_checklist_id, <span class="at">name =</span> <span class="st">&quot;n_int&quot;</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(inter_NA_full <span class="sc">%&gt;%</span></span>
-<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>              <span class="fu">group_by</span>(taxa1_checklist_id) <span class="sc">%&gt;%</span></span>
-<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>              <span class="fu">summarize</span>(<span class="at">n_type =</span> <span class="fu">n_distinct</span>(interaction), <span class="at">.groups =</span> <span class="st">&quot;drop&quot;</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a>              <span class="fu">rename</span>(<span class="at">checklist_id =</span> taxa1_checklist_id),</span>
-<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>            <span class="at">by =</span> <span class="st">&quot;checklist_id&quot;</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(checklist <span class="sc">%&gt;%</span></span>
-<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a>              <span class="fu">select</span>(checklist_id, checklist_name, checklist_family) <span class="sc">%&gt;%</span></span>
-<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a>              <span class="fu">distinct</span>(),</span>
-<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a>            <span class="at">by =</span> <span class="st">&quot;checklist_id&quot;</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb14-24"><a href="#cb14-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb14-25"><a href="#cb14-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">checklist_name =</span> <span class="fu">recode</span>(checklist_name, <span class="sc">!!!</span>taxa_fix, <span class="at">.default =</span> checklist_name)</span>
-<span id="cb14-26"><a href="#cb14-26" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb14-27"><a href="#cb14-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-28"><a href="#cb14-28" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(inter_NA_phylo)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Schoeniclus schoeniclus&quot;</span> <span class="ot">=</span> <span class="st">&quot;Emberiza schoeniclus&quot;</span>, </span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Cistothorus paludicola&quot;</span> <span class="ot">=</span> <span class="st">&quot;Cistothorus palustris&quot;</span>,</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Tringa inornata&quot;</span> <span class="ot">=</span> <span class="st">&quot;Tringa semipalmata&quot;</span></span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>   )</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>inter_NA_phylo <span class="ot">&lt;-</span> inter_NA_full <span class="sc">%&gt;%</span></span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(<span class="at">checklist_id =</span> taxa1_avilist_checklist_id, <span class="at">name =</span> <span class="st">&quot;n_int&quot;</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(inter_NA_full <span class="sc">%&gt;%</span></span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a>              <span class="fu">group_by</span>(taxa1_avilist_checklist_id) <span class="sc">%&gt;%</span></span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>              <span class="fu">summarize</span>(<span class="at">n_type =</span> <span class="fu">n_distinct</span>(interaction), <span class="at">.groups =</span> <span class="st">&quot;drop&quot;</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a>              <span class="fu">rename</span>(<span class="at">checklist_id =</span> taxa1_avilist_checklist_id),</span>
+<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a>            <span class="at">by =</span> <span class="st">&quot;checklist_id&quot;</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(checklist <span class="sc">%&gt;%</span></span>
+<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a>              <span class="fu">select</span>(checklist_id, checklist_name, checklist_common_name,</span>
+<span id="cb14-24"><a href="#cb14-24" aria-hidden="true" tabindex="-1"></a>                     checklist_family) <span class="sc">%&gt;%</span></span>
+<span id="cb14-25"><a href="#cb14-25" aria-hidden="true" tabindex="-1"></a>              <span class="fu">distinct</span>(),</span>
+<span id="cb14-26"><a href="#cb14-26" aria-hidden="true" tabindex="-1"></a>            <span class="at">by =</span> <span class="st">&quot;checklist_id&quot;</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb14-27"><a href="#cb14-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb14-28"><a href="#cb14-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">checklist_name =</span> <span class="fu">recode</span>(checklist_name, <span class="sc">!!!</span>taxa_fix, <span class="at">.default =</span> checklist_name)</span>
+<span id="cb14-29"><a href="#cb14-29" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb14-30"><a href="#cb14-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-31"><a href="#cb14-31" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(inter_NA_phylo)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 6 × 5
-  checklist_id     n_int n_type checklist_name     checklist_family
-  &lt;chr&gt;            &lt;int&gt;  &lt;int&gt; &lt;chr&gt;              &lt;chr&gt;           
-1 avibase-000482C9   150      6 Icterus spurius    Icteridae       
-2 avibase-00124D98    81     11 Zenaida macroura   Columbidae      
-3 avibase-00635FF9    82      9 Dryocopus pileatus Picidae         
-4 avibase-00DA9D91    87     12 Larus canus        Laridae         
-5 avibase-00E090F8     2      1 Fregata aquila     Fregatidae      
-6 avibase-01060BFD    83      6 Calidris mauri     Scolopacidae    </code></pre>
+<pre><code># A tibble: 6 × 6
+  checklist_id     n_int n_type checklist_name     checklist_common_name
+  &lt;chr&gt;            &lt;int&gt;  &lt;int&gt; &lt;chr&gt;              &lt;chr&gt;                
+1 avibase-000482C9    24      6 Icterus spurius    Orchard Oriole       
+2 avibase-00124D98    92     12 Zenaida macroura   Mourning Dove        
+3 avibase-00635FF9    81      9 Dryocopus pileatus Pileated Woodpecker  
+4 avibase-00DA9D91    96     13 Larus canus        Common Gull          
+5 avibase-00E090F8     3      1 Fregata aquila     Ascension Frigatebird
+6 avibase-01060BFD    87      8 Calidris mauri     Western Sandpiper    
+# ℹ 1 more variable: checklist_family &lt;chr&gt;</code></pre>
 </div>
 </div>
-<p>We repeat create a second dataset filtered to only the North American species, for which we performed a full search.</p>
+<p>We create a second dataset filtered to the focal species list, the species for which we performed a full search.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co">#same per-species summary, restricted to the North America (aka focal) species</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co">#same per-species summary, restricted to the focal species</span></span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>NAsp <span class="ot">&lt;-</span> checklist <span class="sc">%&gt;%</span></span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(established_canada_ak_conus <span class="sc">==</span> <span class="cn">TRUE</span>)</span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>inter_NAONLY_phylo <span class="ot">&lt;-</span> inter_NA_phylo <span class="sc">%&gt;%</span></span>
-<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(checklist_id <span class="sc">%in%</span> NAsp<span class="sc">$</span>avibase_id)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="co">#The focal species list written by 6_generate_focal_species_list.R, rather than</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="co">#the crosswalk&#39;s regional flag on its own. The focal list also drops the species</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="co">#on the project&#39;s manual exclusion list, so this figure covers exactly the</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="co">#species the dataset was built around.</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>focal_species <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(here<span class="sc">::</span><span class="fu">here</span>(<span class="st">&quot;./R/L0/6_focal_species.csv&quot;</span>))</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>inter_NAONLY_phylo <span class="ot">&lt;-</span> inter_NA_phylo <span class="sc">%&gt;%</span></span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(checklist_id <span class="sc">%in%</span> focal_species<span class="sc">$</span>checklist_id)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Now we can use <code>clootl</code> to extract a phylogenetic tree. We need to remove the underscores from the species names temporarily to search with <code>clootl</code>, but these are left in the <code>inter_NA_working</code> dataframe to match with the tip labels later.</p>
 <div class="cell">
@@ -2776,8 +2802,8 @@ vertical-align: -.125em;
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(interaction_categories, <span class="at">by =</span> <span class="st">&quot;interaction&quot;</span>) <span class="sc">%&gt;%</span></span>
 <span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rowwise</span>() <span class="sc">%&gt;%</span> <span class="co">#This removes duplicate interactions (same sp pair and cat type)</span></span>
 <span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(       <span class="co">#by creating columns of the species pairs in alphabetical order</span></span>
-<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">sp_min =</span> <span class="fu">min</span>(taxa1_checklist_id, taxa2_checklist_id),</span>
-<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">sp_max =</span> <span class="fu">max</span>(taxa1_checklist_id, taxa2_checklist_id)</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">sp_min =</span> <span class="fu">min</span>(taxa1_avilist_checklist_id, taxa2_avilist_checklist_id),</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">sp_max =</span> <span class="fu">max</span>(taxa1_avilist_checklist_id, taxa2_avilist_checklist_id)</span>
 <span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
 <span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>() <span class="sc">%&gt;%</span></span>
 <span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">distinct</span>(sp_min, sp_max, category, <span class="at">.keep_all =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span> <span class="co">#removing duplicates</span></span>
@@ -2797,13 +2823,13 @@ vertical-align: -.125em;
 <span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a><span class="co">#among the species it interacts with</span></span>
 <span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a>get_focal_network_data <span class="ot">&lt;-</span> <span class="cf">function</span>(data, focal_species) {</span>
 <span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a>  focal_rows <span class="ot">&lt;-</span> data <span class="sc">%&gt;%</span></span>
-<span id="cb24-13"><a href="#cb24-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(taxa1_avilist_name <span class="sc">==</span> focal_species <span class="sc">|</span> taxa2_avilist_name <span class="sc">==</span> focal_species)</span>
+<span id="cb24-13"><a href="#cb24-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(taxa1_avilist_scientific_name <span class="sc">==</span> focal_species <span class="sc">|</span> taxa2_avilist_scientific_name <span class="sc">==</span> focal_species)</span>
 <span id="cb24-14"><a href="#cb24-14" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb24-15"><a href="#cb24-15" aria-hidden="true" tabindex="-1"></a>  network_species <span class="ot">&lt;-</span> <span class="fu">unique</span>(<span class="fu">c</span>(focal_rows<span class="sc">$</span>taxa1_checklist_id, focal_rows<span class="sc">$</span>taxa2_checklist_id))</span>
+<span id="cb24-15"><a href="#cb24-15" aria-hidden="true" tabindex="-1"></a>  network_species <span class="ot">&lt;-</span> <span class="fu">unique</span>(<span class="fu">c</span>(focal_rows<span class="sc">$</span>taxa1_avilist_checklist_id, focal_rows<span class="sc">$</span>taxa2_avilist_checklist_id))</span>
 <span id="cb24-16"><a href="#cb24-16" aria-hidden="true" tabindex="-1"></a>  </span>
 <span id="cb24-17"><a href="#cb24-17" aria-hidden="true" tabindex="-1"></a>  data <span class="sc">%&gt;%</span></span>
-<span id="cb24-18"><a href="#cb24-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(taxa1_checklist_id <span class="sc">%in%</span> network_species,</span>
-<span id="cb24-19"><a href="#cb24-19" aria-hidden="true" tabindex="-1"></a>           taxa2_checklist_id <span class="sc">%in%</span> network_species) <span class="sc">%&gt;%</span></span>
+<span id="cb24-18"><a href="#cb24-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(taxa1_avilist_checklist_id <span class="sc">%in%</span> network_species,</span>
+<span id="cb24-19"><a href="#cb24-19" aria-hidden="true" tabindex="-1"></a>           taxa2_avilist_checklist_id <span class="sc">%in%</span> network_species) <span class="sc">%&gt;%</span></span>
 <span id="cb24-20"><a href="#cb24-20" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">category =</span> <span class="fu">as.character</span>(category))</span>
 <span id="cb24-21"><a href="#cb24-21" aria-hidden="true" tabindex="-1"></a>}</span>
 <span id="cb24-22"><a href="#cb24-22" aria-hidden="true" tabindex="-1"></a></span>
@@ -2811,59 +2837,62 @@ vertical-align: -.125em;
 <span id="cb24-24"><a href="#cb24-24" aria-hidden="true" tabindex="-1"></a><span class="co">#`styles` is a data.frame with columns: species, shape, color</span></span>
 <span id="cb24-25"><a href="#cb24-25" aria-hidden="true" tabindex="-1"></a>build_network_graph <span class="ot">&lt;-</span> <span class="cf">function</span>(network_data, focal_species, styles) {</span>
 <span id="cb24-26"><a href="#cb24-26" aria-hidden="true" tabindex="-1"></a>  g <span class="ot">&lt;-</span> <span class="fu">graph_from_data_frame</span>(</span>
-<span id="cb24-27"><a href="#cb24-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">d =</span> network_data[, <span class="fu">c</span>(<span class="st">&quot;taxa1_checklist_id&quot;</span>, <span class="st">&quot;taxa2_checklist_id&quot;</span>)],</span>
-<span id="cb24-28"><a href="#cb24-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">vertices =</span> <span class="cn">NULL</span></span>
-<span id="cb24-29"><a href="#cb24-29" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb24-30"><a href="#cb24-30" aria-hidden="true" tabindex="-1"></a>  <span class="fu">E</span>(g)<span class="sc">$</span>category <span class="ot">&lt;-</span> network_data<span class="sc">$</span>category</span>
-<span id="cb24-31"><a href="#cb24-31" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb24-32"><a href="#cb24-32" aria-hidden="true" tabindex="-1"></a>  nm <span class="ot">&lt;-</span> <span class="fu">V</span>(g)<span class="sc">$</span>name</span>
-<span id="cb24-33"><a href="#cb24-33" aria-hidden="true" tabindex="-1"></a>  idx <span class="ot">&lt;-</span> <span class="fu">match</span>(nm, styles<span class="sc">$</span>species)</span>
-<span id="cb24-34"><a href="#cb24-34" aria-hidden="true" tabindex="-1"></a>  is_styled <span class="ot">&lt;-</span> <span class="sc">!</span><span class="fu">is.na</span>(idx)</span>
-<span id="cb24-35"><a href="#cb24-35" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb24-36"><a href="#cb24-36" aria-hidden="true" tabindex="-1"></a>  <span class="fu">V</span>(g)<span class="sc">$</span>node_shape <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(is_styled, styles<span class="sc">$</span>shape[idx], <span class="dv">21</span>)</span>
-<span id="cb24-37"><a href="#cb24-37" aria-hidden="true" tabindex="-1"></a>  <span class="fu">V</span>(g)<span class="sc">$</span>node_fill  <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(is_styled, styles<span class="sc">$</span>color[idx], <span class="st">&quot;white&quot;</span>)</span>
-<span id="cb24-38"><a href="#cb24-38" aria-hidden="true" tabindex="-1"></a>  <span class="fu">V</span>(g)<span class="sc">$</span>node_type  <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">case_when</span>(</span>
-<span id="cb24-39"><a href="#cb24-39" aria-hidden="true" tabindex="-1"></a>    nm <span class="sc">==</span> focal_species <span class="sc">~</span> <span class="st">&quot;focal&quot;</span>,</span>
-<span id="cb24-40"><a href="#cb24-40" aria-hidden="true" tabindex="-1"></a>    is_styled           <span class="sc">~</span> <span class="st">&quot;other_focal&quot;</span>,</span>
-<span id="cb24-41"><a href="#cb24-41" aria-hidden="true" tabindex="-1"></a>    <span class="cn">TRUE</span>                <span class="sc">~</span> <span class="st">&quot;regular&quot;</span></span>
-<span id="cb24-42"><a href="#cb24-42" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb24-43"><a href="#cb24-43" aria-hidden="true" tabindex="-1"></a>  g</span>
-<span id="cb24-44"><a href="#cb24-44" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb24-45"><a href="#cb24-45" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-46"><a href="#cb24-46" aria-hidden="true" tabindex="-1"></a><span class="co">#Edges colored by category (curved/fanned if curve_edges = TRUE)</span></span>
-<span id="cb24-47"><a href="#cb24-47" aria-hidden="true" tabindex="-1"></a>add_category_edges <span class="ot">&lt;-</span> <span class="cf">function</span>(plot, curve_edges, edge_width, edge_alpha) {</span>
-<span id="cb24-48"><a href="#cb24-48" aria-hidden="true" tabindex="-1"></a>  pal <span class="ot">&lt;-</span> <span class="fu">get_category_palette</span>()</span>
-<span id="cb24-49"><a href="#cb24-49" aria-hidden="true" tabindex="-1"></a>  edge_layer <span class="ot">&lt;-</span> <span class="cf">if</span> (curve_edges) {</span>
-<span id="cb24-50"><a href="#cb24-50" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_edge_fan</span>(<span class="fu">aes</span>(<span class="at">color =</span> category), <span class="at">strength =</span> <span class="fl">0.75</span>,</span>
-<span id="cb24-51"><a href="#cb24-51" aria-hidden="true" tabindex="-1"></a>                  <span class="at">width =</span> edge_width, <span class="at">alpha =</span> edge_alpha)</span>
-<span id="cb24-52"><a href="#cb24-52" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">else</span> {</span>
-<span id="cb24-53"><a href="#cb24-53" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_edge_link</span>(<span class="fu">aes</span>(<span class="at">color =</span> category),</span>
-<span id="cb24-54"><a href="#cb24-54" aria-hidden="true" tabindex="-1"></a>                   <span class="at">width =</span> edge_width, <span class="at">alpha =</span> edge_alpha)</span>
-<span id="cb24-55"><a href="#cb24-55" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb24-56"><a href="#cb24-56" aria-hidden="true" tabindex="-1"></a>  plot <span class="sc">+</span> edge_layer <span class="sc">+</span></span>
-<span id="cb24-57"><a href="#cb24-57" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_edge_color_manual</span>(<span class="at">values =</span> <span class="fu">unname</span>(pal),</span>
-<span id="cb24-58"><a href="#cb24-58" aria-hidden="true" tabindex="-1"></a>                            <span class="at">limits =</span> <span class="fu">names</span>(pal),</span>
-<span id="cb24-59"><a href="#cb24-59" aria-hidden="true" tabindex="-1"></a>                            <span class="at">breaks =</span> <span class="fu">names</span>(pal))</span>
-<span id="cb24-60"><a href="#cb24-60" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb24-61"><a href="#cb24-61" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-62"><a href="#cb24-62" aria-hidden="true" tabindex="-1"></a><span class="co">#Focal, other-focal, and regular nodes</span></span>
-<span id="cb24-63"><a href="#cb24-63" aria-hidden="true" tabindex="-1"></a>add_network_nodes <span class="ot">&lt;-</span> <span class="cf">function</span>(plot, focal_node_size, node_size,</span>
-<span id="cb24-64"><a href="#cb24-64" aria-hidden="true" tabindex="-1"></a>                              node_stroke, focal_node_stroke) {</span>
-<span id="cb24-65"><a href="#cb24-65" aria-hidden="true" tabindex="-1"></a>  plot <span class="sc">+</span></span>
-<span id="cb24-66"><a href="#cb24-66" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_node_point</span>(<span class="at">data =</span> <span class="cf">function</span>(x) x[x<span class="sc">$</span>node_type <span class="sc">==</span> <span class="st">&quot;regular&quot;</span>, ],</span>
-<span id="cb24-67"><a href="#cb24-67" aria-hidden="true" tabindex="-1"></a>                    <span class="at">shape =</span> <span class="dv">21</span>, <span class="at">color =</span> <span class="st">&quot;black&quot;</span>, <span class="at">fill =</span> <span class="st">&quot;white&quot;</span>,</span>
-<span id="cb24-68"><a href="#cb24-68" aria-hidden="true" tabindex="-1"></a>                    <span class="at">size =</span> node_size, <span class="at">stroke =</span> node_stroke) <span class="sc">+</span></span>
-<span id="cb24-69"><a href="#cb24-69" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_node_point</span>(<span class="at">data =</span> <span class="cf">function</span>(x) x[x<span class="sc">$</span>node_type <span class="sc">==</span> <span class="st">&quot;other_focal&quot;</span>, ],</span>
-<span id="cb24-70"><a href="#cb24-70" aria-hidden="true" tabindex="-1"></a>                    <span class="fu">aes</span>(<span class="at">shape =</span> node_shape, <span class="at">fill =</span> node_fill),</span>
-<span id="cb24-71"><a href="#cb24-71" aria-hidden="true" tabindex="-1"></a>                    <span class="at">color =</span> <span class="st">&quot;black&quot;</span>, <span class="at">size =</span> focal_node_size <span class="sc">*</span> <span class="fl">0.8</span>,</span>
-<span id="cb24-72"><a href="#cb24-72" aria-hidden="true" tabindex="-1"></a>                    <span class="at">stroke =</span> node_stroke) <span class="sc">+</span></span>
-<span id="cb24-73"><a href="#cb24-73" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_node_point</span>(<span class="at">data =</span> <span class="cf">function</span>(x) x[x<span class="sc">$</span>node_type <span class="sc">==</span> <span class="st">&quot;focal&quot;</span>, ],</span>
-<span id="cb24-74"><a href="#cb24-74" aria-hidden="true" tabindex="-1"></a>                    <span class="fu">aes</span>(<span class="at">shape =</span> node_shape, <span class="at">fill =</span> node_fill),</span>
-<span id="cb24-75"><a href="#cb24-75" aria-hidden="true" tabindex="-1"></a>                    <span class="at">color =</span> <span class="st">&quot;black&quot;</span>, <span class="at">size =</span> focal_node_size,</span>
-<span id="cb24-76"><a href="#cb24-76" aria-hidden="true" tabindex="-1"></a>                    <span class="at">stroke =</span> focal_node_stroke) <span class="sc">+</span></span>
-<span id="cb24-77"><a href="#cb24-77" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_shape_identity</span>() <span class="sc">+</span></span>
-<span id="cb24-78"><a href="#cb24-78" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_fill_identity</span>()</span>
-<span id="cb24-79"><a href="#cb24-79" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb24-27"><a href="#cb24-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">d =</span> network_data[, <span class="fu">c</span>(</span>
+<span id="cb24-28"><a href="#cb24-28" aria-hidden="true" tabindex="-1"></a>      <span class="st">&quot;taxa1_avilist_scientific_name&quot;</span>,   </span>
+<span id="cb24-29"><a href="#cb24-29" aria-hidden="true" tabindex="-1"></a>      <span class="st">&quot;taxa2_avilist_scientific_name&quot;</span>   </span>
+<span id="cb24-30"><a href="#cb24-30" aria-hidden="true" tabindex="-1"></a>    )],</span>
+<span id="cb24-31"><a href="#cb24-31" aria-hidden="true" tabindex="-1"></a>    <span class="at">vertices =</span> <span class="cn">NULL</span></span>
+<span id="cb24-32"><a href="#cb24-32" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb24-33"><a href="#cb24-33" aria-hidden="true" tabindex="-1"></a>  <span class="fu">E</span>(g)<span class="sc">$</span>category <span class="ot">&lt;-</span> network_data<span class="sc">$</span>category</span>
+<span id="cb24-34"><a href="#cb24-34" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb24-35"><a href="#cb24-35" aria-hidden="true" tabindex="-1"></a>  nm <span class="ot">&lt;-</span> <span class="fu">V</span>(g)<span class="sc">$</span>name</span>
+<span id="cb24-36"><a href="#cb24-36" aria-hidden="true" tabindex="-1"></a>  idx <span class="ot">&lt;-</span> <span class="fu">match</span>(nm, styles<span class="sc">$</span>species)</span>
+<span id="cb24-37"><a href="#cb24-37" aria-hidden="true" tabindex="-1"></a>  is_styled <span class="ot">&lt;-</span> <span class="sc">!</span><span class="fu">is.na</span>(idx)</span>
+<span id="cb24-38"><a href="#cb24-38" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb24-39"><a href="#cb24-39" aria-hidden="true" tabindex="-1"></a>  <span class="fu">V</span>(g)<span class="sc">$</span>node_shape <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(is_styled, styles<span class="sc">$</span>shape[idx], <span class="dv">21</span>)</span>
+<span id="cb24-40"><a href="#cb24-40" aria-hidden="true" tabindex="-1"></a>  <span class="fu">V</span>(g)<span class="sc">$</span>node_fill  <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(is_styled, styles<span class="sc">$</span>color[idx], <span class="st">&quot;white&quot;</span>)</span>
+<span id="cb24-41"><a href="#cb24-41" aria-hidden="true" tabindex="-1"></a>  <span class="fu">V</span>(g)<span class="sc">$</span>node_type  <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">case_when</span>(</span>
+<span id="cb24-42"><a href="#cb24-42" aria-hidden="true" tabindex="-1"></a>    nm <span class="sc">==</span> focal_species <span class="sc">~</span> <span class="st">&quot;focal&quot;</span>,</span>
+<span id="cb24-43"><a href="#cb24-43" aria-hidden="true" tabindex="-1"></a>    is_styled           <span class="sc">~</span> <span class="st">&quot;other_focal&quot;</span>,</span>
+<span id="cb24-44"><a href="#cb24-44" aria-hidden="true" tabindex="-1"></a>    <span class="cn">TRUE</span>                <span class="sc">~</span> <span class="st">&quot;regular&quot;</span></span>
+<span id="cb24-45"><a href="#cb24-45" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb24-46"><a href="#cb24-46" aria-hidden="true" tabindex="-1"></a>  g</span>
+<span id="cb24-47"><a href="#cb24-47" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb24-48"><a href="#cb24-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-49"><a href="#cb24-49" aria-hidden="true" tabindex="-1"></a><span class="co">#Edges colored by category (curved/fanned if curve_edges = TRUE)</span></span>
+<span id="cb24-50"><a href="#cb24-50" aria-hidden="true" tabindex="-1"></a>add_category_edges <span class="ot">&lt;-</span> <span class="cf">function</span>(plot, curve_edges, edge_width, edge_alpha) {</span>
+<span id="cb24-51"><a href="#cb24-51" aria-hidden="true" tabindex="-1"></a>  pal <span class="ot">&lt;-</span> <span class="fu">get_category_palette</span>()</span>
+<span id="cb24-52"><a href="#cb24-52" aria-hidden="true" tabindex="-1"></a>  edge_layer <span class="ot">&lt;-</span> <span class="cf">if</span> (curve_edges) {</span>
+<span id="cb24-53"><a href="#cb24-53" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_edge_fan</span>(<span class="fu">aes</span>(<span class="at">color =</span> category), <span class="at">strength =</span> <span class="fl">0.75</span>,</span>
+<span id="cb24-54"><a href="#cb24-54" aria-hidden="true" tabindex="-1"></a>                  <span class="at">width =</span> edge_width, <span class="at">alpha =</span> edge_alpha)</span>
+<span id="cb24-55"><a href="#cb24-55" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">else</span> {</span>
+<span id="cb24-56"><a href="#cb24-56" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_edge_link</span>(<span class="fu">aes</span>(<span class="at">color =</span> category),</span>
+<span id="cb24-57"><a href="#cb24-57" aria-hidden="true" tabindex="-1"></a>                   <span class="at">width =</span> edge_width, <span class="at">alpha =</span> edge_alpha)</span>
+<span id="cb24-58"><a href="#cb24-58" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb24-59"><a href="#cb24-59" aria-hidden="true" tabindex="-1"></a>  plot <span class="sc">+</span> edge_layer <span class="sc">+</span></span>
+<span id="cb24-60"><a href="#cb24-60" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_edge_color_manual</span>(<span class="at">values =</span> <span class="fu">unname</span>(pal),</span>
+<span id="cb24-61"><a href="#cb24-61" aria-hidden="true" tabindex="-1"></a>                            <span class="at">limits =</span> <span class="fu">names</span>(pal),</span>
+<span id="cb24-62"><a href="#cb24-62" aria-hidden="true" tabindex="-1"></a>                            <span class="at">breaks =</span> <span class="fu">names</span>(pal))</span>
+<span id="cb24-63"><a href="#cb24-63" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb24-64"><a href="#cb24-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-65"><a href="#cb24-65" aria-hidden="true" tabindex="-1"></a><span class="co">#Focal, other-focal, and regular nodes</span></span>
+<span id="cb24-66"><a href="#cb24-66" aria-hidden="true" tabindex="-1"></a>add_network_nodes <span class="ot">&lt;-</span> <span class="cf">function</span>(plot, focal_node_size, node_size,</span>
+<span id="cb24-67"><a href="#cb24-67" aria-hidden="true" tabindex="-1"></a>                              node_stroke, focal_node_stroke) {</span>
+<span id="cb24-68"><a href="#cb24-68" aria-hidden="true" tabindex="-1"></a>  plot <span class="sc">+</span></span>
+<span id="cb24-69"><a href="#cb24-69" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_node_point</span>(<span class="at">data =</span> <span class="cf">function</span>(x) x[x<span class="sc">$</span>node_type <span class="sc">==</span> <span class="st">&quot;regular&quot;</span>, ],</span>
+<span id="cb24-70"><a href="#cb24-70" aria-hidden="true" tabindex="-1"></a>                    <span class="at">shape =</span> <span class="dv">21</span>, <span class="at">color =</span> <span class="st">&quot;black&quot;</span>, <span class="at">fill =</span> <span class="st">&quot;white&quot;</span>,</span>
+<span id="cb24-71"><a href="#cb24-71" aria-hidden="true" tabindex="-1"></a>                    <span class="at">size =</span> node_size, <span class="at">stroke =</span> node_stroke) <span class="sc">+</span></span>
+<span id="cb24-72"><a href="#cb24-72" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_node_point</span>(<span class="at">data =</span> <span class="cf">function</span>(x) x[x<span class="sc">$</span>node_type <span class="sc">==</span> <span class="st">&quot;other_focal&quot;</span>, ],</span>
+<span id="cb24-73"><a href="#cb24-73" aria-hidden="true" tabindex="-1"></a>                    <span class="fu">aes</span>(<span class="at">shape =</span> node_shape, <span class="at">fill =</span> node_fill),</span>
+<span id="cb24-74"><a href="#cb24-74" aria-hidden="true" tabindex="-1"></a>                    <span class="at">color =</span> <span class="st">&quot;black&quot;</span>, <span class="at">size =</span> focal_node_size <span class="sc">*</span> <span class="fl">0.8</span>,</span>
+<span id="cb24-75"><a href="#cb24-75" aria-hidden="true" tabindex="-1"></a>                    <span class="at">stroke =</span> node_stroke) <span class="sc">+</span></span>
+<span id="cb24-76"><a href="#cb24-76" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_node_point</span>(<span class="at">data =</span> <span class="cf">function</span>(x) x[x<span class="sc">$</span>node_type <span class="sc">==</span> <span class="st">&quot;focal&quot;</span>, ],</span>
+<span id="cb24-77"><a href="#cb24-77" aria-hidden="true" tabindex="-1"></a>                    <span class="fu">aes</span>(<span class="at">shape =</span> node_shape, <span class="at">fill =</span> node_fill),</span>
+<span id="cb24-78"><a href="#cb24-78" aria-hidden="true" tabindex="-1"></a>                    <span class="at">color =</span> <span class="st">&quot;black&quot;</span>, <span class="at">size =</span> focal_node_size,</span>
+<span id="cb24-79"><a href="#cb24-79" aria-hidden="true" tabindex="-1"></a>                    <span class="at">stroke =</span> focal_node_stroke) <span class="sc">+</span></span>
+<span id="cb24-80"><a href="#cb24-80" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_shape_identity</span>() <span class="sc">+</span></span>
+<span id="cb24-81"><a href="#cb24-81" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_fill_identity</span>()</span>
+<span id="cb24-82"><a href="#cb24-82" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Now we can plot! We provide two functions. the first plots a network for a single species, showing all of it’s interacting species and the interactions between them.</p>
 <div class="cell">
