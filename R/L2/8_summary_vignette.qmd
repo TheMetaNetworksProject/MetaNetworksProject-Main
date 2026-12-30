@@ -28,6 +28,10 @@ checklist <- read.csv(
   na.strings = c("NA", "")
 )
 
+#The focal species list from 6_generate_focal_species_list.R: one row per focal
+#species, no subspecies.
+focal_species <- read.csv(here::here("./R/L0/6_focal_species.csv"))
+
 
 #### TAXA TABLE ####
 
@@ -54,17 +58,28 @@ spp <- bind_rows(
 
 num_total_taxa <- nrow(spp)
 
-total_cac_taxa <- sum(spp$focal)
+#Focal species that appear in the dataset. Species rank only: a subspecies of a
+#focal species counts as focal when an interaction is being kept or dropped, but
+#it is not a focal taxon in its own right.
+total_cac_taxa <- sum(spp$focal & spp$checklist_rank == "species")
 
+#Everything else in the dataset: non-focal taxa at any rank, plus the subspecies
+#of focal species.
 num_non_cac_taxa <- num_total_taxa - total_cac_taxa
+
+#The collection gap: focal species that contributed no interactions at all, so
+#they appear on the focal species list but nowhere in the dataset. Counted
+#against the list rather than against the dataset, which is why it is not part
+#of the partition above. 8_focal_species_coverage_avilist_datapapers.csv splits
+#this number by cause: no sheet submitted, sheet submitted but empty, or sheet
+#whose records did not survive the pipeline.
+num_focal_no_intxns <- nrow(focal_species) - total_cac_taxa
 
 
 #### SPECIES COUNTS ####
 
 #Removing hybrids, genera, subspecies and unidentified
 total_spp <- sum(spp$checklist_rank == "species")
-
-total_spp_cac <- sum(spp$checklist_rank == "species" & spp$focal)
 
 
 #### GENUS/FAMILY LEVEL COUNTS ####
@@ -154,15 +169,17 @@ entry_changes_pct <- round(sum(!is.na(df$entry_changes))/length(df$entry_changes
 
 - Number of focal taxa: `r total_cac_taxa`
 
-- Number of additional non-focal taxa: `r num_non_cac_taxa`
+- Number of additional taxa (non-focal taxa, and subspecies of focal species): `r num_non_cac_taxa`
 
 ### Species-level summary
 
 - Number of species (total): `r total_spp`
 
-- Number of North American species: `r total_spp_cac`
+- Number of focal species: `r total_cac_taxa`
 
-- Number of additional species: `r total_spp - total_spp_cac`
+- Number of focal species with no interactions in the dataset: `r num_focal_no_intxns`
+
+- Number of additional species: `r total_spp - total_cac_taxa`
 
 - Percent of world's bird spp (out of 11,145 spp): `r round(total_spp/11145*100, 2)`%
 
@@ -287,7 +304,7 @@ ggplot(type_summ_total, aes(x = interaction, y = total, fill = interaction)) +
   ylab("") +
   coord_flip() +
   scale_y_continuous(expand = expansion(mult = c(0.05, 0.25)))
-ggsave(here::here("data/L2/figs/distro.png"), dpi = 600, width = 16, height = 10, bg = "white")
+#ggsave(here::here("data/L2/figs/distro.png"), dpi = 600, width = 16, height = 10, bg = "white")
 ```
 
 ### Per-species Interactions Figure
@@ -306,7 +323,7 @@ ggplot(inter_NAONLY_phylo, aes(x = reorder(checklist_id, -n_int), y = n_int)) +
   xlab("Focal Species") +
   ylab("Number of Interactions") +
   scale_y_continuous(expand = expansion(mult = c(0, 0.05)))
-ggsave(here::here("data/L2/figs/n_int_by_species.png"), dpi = 600, width = 16, height = 10, bg = "white")
+#ggsave(here::here("data/L2/figs/n_int_by_species.png"), dpi = 600, width = 16, height = 10, bg = "white")
 
 inter_NAONLY_phylo %>%
   arrange(desc(n_int)) %>%
@@ -315,6 +332,9 @@ inter_NAONLY_phylo %>%
   print(n = 20)
 
 ```
+
+
+
 
 ### Interaction Phylogeny Figure
 
@@ -326,17 +346,17 @@ This figure represents the richness of unique interactions for each family, focu
 #temporary taxonomy fix
 
 plot_phylo_combined(NAONLY_tree, inter_NAONLY_phylo, value_col = "n_int", legend_ticks = c(10, 25, 50, 75), scale_trans = "sqrt")
-ggsave(here::here("data/L2/figs/phylo.png"), dpi = 600, width = 18, height = 10, bg = "white")
+#ggsave(here::here("data/L2/figs/phylo.png"), dpi = 600, width = 18, height = 10, bg = "white")
 ```
 
 The following two figures are supplements. The first is the same as the phylogeny above, but with all families labelled. The second represents the entire dataset, including non-focal interacting species.
 
 ```{r, fig.width=16, fig.height=20, out.width="100%"}
 plot_phylo_combined(NAONLY_tree, inter_NAONLY_phylo, value_col = "n_int", legend_ticks = c(10, 25, 50, 75), scale_trans = "sqrt", number_all = TRUE, label_dist = 0.15, label_size = 8, key_text_size = 5)
-ggsave(here::here("data/L2/figs/phylosupp1.png"), dpi = 600, width = 18, height = 20, bg = "white")
+#ggsave(here::here("data/L2/figs/phylosupp1.png"), dpi = 600, width = 18, height = 20, bg = "white")
 
 plot_phylo_combined(NA_tree, inter_NA_phylo, value_col = "n_int", legend_ticks = c(5, 10, 25, 50), scale_trans = "sqrt", number_all = TRUE,  label_dist = 0.23, label_size = 6, key_text_size = 5)
-ggsave(here::here("data/L2/figs/phylosupp2.png"), dpi = 600, width = 18, height = 20, bg = "white")
+#ggsave(here::here("data/L2/figs/phylosupp2.png"), dpi = 600, width = 18, height = 20, bg = "white")
 ```
 
 ### Interaction Network Figure
@@ -355,5 +375,5 @@ This function creates an interaction web for multiple species!
 set.seed(55)
 create_combined_network(inter_NA_int, c("Baeolophus inornatus", "Dryobates nuttallii", "Glaucidium gnoma"), curve_edges = T)
 
-ggsave(here::here("data/L2/figs/network.png"), dpi = 600, width = 20, height = 15, bg = "white")
+#ggsave(here::here("data/L2/figs/network.png"), dpi = 600, width = 20, height = 15, bg = "white")
 ```
