@@ -1,34 +1,39 @@
-# TITLE:            8_focal_species_coverage.R
+# TITLE:            8_focal_species_coverage_comparison.R
 # PROJECT:          The MetaNetworks Project
 # AUTHORS:          Kelly Kapsar, Phoebe Zarnetske, Lucas Mansfield, Jenna Baljunas,
 #                   Minyoung Lee, Patrick Bills
 # COLLABORATORS:
-# DATA INPUT:       (1) ./docs/master_metanetworks_avilist2026_crosswalk_with_regions.csv
+# DATA INPUT:       (1) ./R/L0/6_focal_species.csv -- the focal species list, one row
+#                       per species, from 6_generate_focal_species_list.R. It IS the
+#                       target list; this script no longer derives one of its own.
+#                   (2) ./R/L0/6_focal_files.csv -- every submitted data sheet resolved
+#                       to an AviList taxon, from the same script.
+#                   (3) ./docs/master_metanetworks_avilist2026_crosswalk_with_regions.csv
 #                       -- AviList v2026 taxa with regional flags, per-region status
-#                       strings and IUCN category.
-#                   (2) ../MetaNetworksProject-Working/L1/amn_cac_breeding.csv -- the OLD
+#                       strings and IUCN category. Read UNFILTERED, for the taxon
+#                       attributes reported below and for the name lookup.
+#                   (4) ../MetaNetworksProject-Working/L1/amn_cac_breeding.csv -- the OLD
 #                       metanetwork, as submitted in January. Its entry_file column names
 #                       the L0 CSV each row came from.
-#                   (3) ../MetaNetworksProject-Working/L1/avian_metanetwork_canada_ak_conus_avilist2026_wide.csv
+#                   (5) ../MetaNetworksProject-Working/L1/avian_metanetwork_canada_ak_conus_avilist2026_wide.csv
 #                       -- the NEW metanetwork (chunked). source_file does the same.
-#                   (4) ./R/L0/1_files_with_schema.csv -- submitted CSVs and row counts.
-#                   (5) ./docs/master_metanetworks_avilist2026_crosswalk.csv -- the
+#                   (6) ./R/L0/1_files_with_schema.csv -- submitted CSVs and row counts.
+#                   (7) ./docs/master_metanetworks_avilist2026_crosswalk.csv -- the
 #                       crosswalk BEFORE the regional join, the only file still holding
 #                       names the checklist hop could not resolve.
-#                   (6) ./docs/master_metanetworks_gbif_crosswalk.csv -- read UNFILTERED,
+#                   (8) ./docs/master_metanetworks_gbif_crosswalk.csv -- read UNFILTERED,
 #                       for taxa_group. The only input that knows about non-birds.
-# DATA OUTPUT:      (1) ./R/L0/8_focal_species_coverage.csv -- THE MAIN TABLE, one row
-#                       per AviList taxon in the regional target list, the old data paper,
-#                       the new data paper, or the submitted sheets.
-#                   (2) ./R/L0/8_focal_files_resolved.csv -- one row per data sheet file
-#                       name, with the taxon it resolves to. Audit trail behind (1).
-#                   (3) ./R/L0/8_focal_files_unresolved.csv -- file names resolving to no
+# DATA OUTPUT:      (1) ./R/L0/8_focal_species_coverage_avilist_datapapers.csv -- THE MAIN
+#                       TABLE, one row per AviList taxon in the focal species list, the old
+#                       data paper, the new data paper, or the submitted sheets.
+#                   (2) ./R/L0/8_focal_files_unresolved.csv -- file names resolving to no
 #                       AviList taxon, with a diagnosed `reason` and needs_review flag.
-# DATE:             initiated: 18 December 2026
+# DATE:             initiated: 18 December 2026; focal species list generation moved out to
+#                   6_generate_focal_species_list.R on 30 December 2026
 # OVERVIEW:         Puts three lists of focal species side by side, so the data paper's
 #                   inclusion rules can be tested as filters on one spreadsheet:
 #
-#                     in_target     AviList species established in Canada/Alaska/CONUS
+#                     in_target     a focal species, per 6_focal_species.csv
 #                     in_old_paper  had a data sheet in the January submission
 #                     in_new_paper  has a data sheet in the current dataset
 #
@@ -45,11 +50,12 @@
 #                   same rule over all three sources -- the old metanetwork has no
 #                   focal_species_name column to read, so parsing it one way and the new
 #                   set another would make a parser disagreement look like a dropped
-#                   species. checklist_id is the join key, as the only identifier
-#                   populated at every rank and stable across AviList releases.
+#                   species. That shared parser now lives in _focal_species_names.R.
+#                   checklist_id is the join key, as the only identifier populated at
+#                   every rank and stable across AviList releases.
 #
 #                   Collection has since expanded past North American birds. Non-birds
-#                   land in output (3) as "not_a_bird"; out-of-region birds resolve
+#                   land in output (2) as "not_a_bird"; out-of-region birds resolve
 #                   normally and sit in output (1) with in_target = FALSE. Neither is an
 #                   error; the second set is where the paper's regional scope is decided.
 #
@@ -57,10 +63,12 @@
 #                   filters on output (1) -- see the end of the Queries section. Does NOT
 #                   replace 7_data_paper_forensics.R, which compares the same two datasets
 #                   by rows per file rather than by species.
-# REQUIRES:         1_schema_audit.R, 5_generate_avilist_regions.R and
-#                   6_subset_data_for_avian_data_paper.R must all have run.
-#                   ./R/L0/_chunk_it.R for load_chunk(). dplyr, stringr.
-# NOTES:            The crosswalk is read UNFILTERED, unlike in script 6: rows with a
+# REQUIRES:         1_schema_audit.R, 5_generate_avilist_regions.R,
+#                   6_generate_focal_species_list.R and
+#                   7_subset_data_for_avian_data_paper.R must all have run.
+#                   ./R/L0/_chunk_it.R for load_chunk().
+#                   ./R/L0/_focal_species_names.R for the file name parser. dplyr, stringr.
+# NOTES:            The crosswalk is read UNFILTERED, unlike in script 7: rows with a
 #                   blank raw_name are AviList taxa MetaNetworks has never recorded, and
 #                   those rows are the point of this audit.
 #
@@ -73,8 +81,16 @@ library(dplyr)
 library(stringr)
 
 source("./R/L0/_chunk_it.R")
+source("./R/L0/_focal_avian_species_names.R")
 
 # ---- Inputs ------------------------------------------------------------------
+
+focal_species <- read.csv(
+  "./R/L0/6_focal_species.csv",
+  na.strings = c("NA", "")
+)
+
+focal_files <- read.csv("./R/L0/6_focal_files.csv", na.strings = c("NA", ""))
 
 # na.strings covers the "" that write.csv(na = "") leaves behind -- see NOTES.
 cross <- read.csv(
@@ -106,17 +122,8 @@ files_submitted <- read.csv("./R/L0/1_files_with_schema.csv")
 # "Gaviiformes" the loons.
 seabird_orders <- c("Phaethontiformes", "Suliformes", "Procellariiformes")
 
-# Which columns a focal species name may appear under in the crosswalk.
-#   raw_name             the MetaNetworks name as entered
-#   query_name           the cleaned string the GBIF hop sent
-#   final_canonicalName  the GBIF-accepted name
-#   checklist_name       the AviList v2026 name itself
-#
-# All four are searched because the focal species list was never built from one
-# source. checklist_name matters most for the v2026 genus reassignments: a name
-# resolved by Avibase ID -- the Emberiza -> Schoeniclus, Troglodytes -> Nannus,
-# Basileuterus -> Euthlypis set -- has an AviList name that appears in none of the
-# other three columns, by definition.
+# Which columns a focal species name may appear under in the crosswalk. The same
+# four columns script 6 searches; see that script for why all four are needed.
 focal_name_cols <- c(
   "raw_name",
   "query_name",
@@ -128,62 +135,6 @@ focal_name_cols <- c(
 gbif_name_cols <- c("raw_name", "query_name", "final_canonicalName")
 
 # ---- Name resolution ---------------------------------------------------------
-
-#' Stack several name columns of a crosswalk into one long two-column lookup, so
-#' a single join finds a name wherever in the crosswalk it happens to sit.
-#' Returns one row per distinct (name, value) pair; blanks in either are dropped.
-stack_name_cols <- function(df, name_cols, value_col) {
-  stacked <- do.call(
-    rbind,
-    lapply(name_cols, function(col) {
-      data.frame(
-        lookup_name = df[[col]],
-        value = df[[value_col]],
-        stringsAsFactors = FALSE
-      )
-    })
-  )
-
-  stacked |>
-    filter(!is.na(lookup_name), !is.na(value)) |>
-    distinct()
-}
-
-#' Turn data sheet file names into the taxon names they were compiled for.
-#'
-#' Sheets are named genus_species, usually with the recorder's initials appended:
-#' "corvus_corax_KK.csv" becomes "Corvus corax". Everything after the second word
-#' is dropped, because focal species are always at species rank -- a third word is
-#' a qualifier, never part of the name. A file name with fewer than two words
-#' yields NA, resolves to nothing, and is reported in 8_focal_files_unresolved.csv
-#' rather than guessed at.
-filename_to_name <- function(files) {
-  files |>
-    basename() |>
-    tools::file_path_sans_ext() |>
-    gsub(pattern = "_", replacement = " ") |>
-    str_squish() |>
-    str_to_sentence() |>
-    word(1, 2)
-}
-
-#' Resolve a vector of data sheet file paths to AviList taxa. One row per file
-#' name; a name that matches no taxon keeps its row with checklist_id NA, and a
-#' name that matches two taxa produces two rows.
-resolve_files <- function(files, name_lookup) {
-  data.frame(
-    source_file = basename(files),
-    focal_name_from_file = filename_to_name(files),
-    stringsAsFactors = FALSE
-  ) |>
-    distinct() |>
-    left_join(
-      name_lookup,
-      by = c("focal_name_from_file" = "lookup_name"),
-      relationship = "many-to-many"
-    ) |>
-    rename(checklist_id = value)
-}
 
 name_lookup <- stack_name_cols(cross, focal_name_cols, "checklist_id")
 
@@ -211,13 +162,16 @@ method_lookup <- stack_name_cols(
 
 # ---- Resolve each source's file names ----------------------------------------
 
+# The two data papers still have to be parsed here: they record file names, not
+# taxa, and the January set may contain sheets that no longer exist.
 files_old <- resolve_files(unique(df_old$entry_file), name_lookup) |>
   mutate(source = "old_paper")
 
 files_new <- resolve_files(unique(df_new$source_file), name_lookup) |>
   mutate(source = "new_paper")
 
-# The submitted sheets carry their own row count, which is what separates a
+# The submitted sheets were already resolved by script 6, so they are read rather
+# than parsed again. They carry their own row count, which is what separates a
 # species that was evaluated and found to have no interactions (an empty sheet)
 # from one whose records were dropped further down the pipeline. nrows is NA for
 # a file 1_schema_audit.R could not read. 1_files_with_schema.csv also carries the
@@ -226,7 +180,8 @@ submitted_rows <- files_submitted |>
   transmute(source_file = basename(file), nrows) |>
   distinct()
 
-files_csv <- resolve_files(unique(files_submitted$file), name_lookup) |>
+files_csv <- focal_files |>
+  select(source_file, focal_name_from_file, checklist_id) |>
   left_join(submitted_rows, by = "source_file") |>
   mutate(source = "submitted_csv")
 
@@ -240,7 +195,7 @@ files_resolved <- bind_rows(files_old, files_new, files_csv)
 # identical across those rows and distinct() simply collapses them.
 #
 # Rank is NOT filtered. A sheet compiled at genus level ("Buteo sp.") should stay
-# visible; the species-level target list is built from in_target below instead.
+# visible; the species-level focal list is read from script 6 below instead.
 taxon_attributes <- cross |>
   select(
     checklist_id,
@@ -292,21 +247,13 @@ csv_by_taxon <- files_csv |>
     .groups = "drop"
   )
 
-# Every AviList species established in Canada/Alaska/CONUS: the species the paper
-# arguably should cover. established_ rather than the plain occurrence flag,
-# matching 5_generate_avilist_regions.R -- a species listed only as rare,
-# accidental, extinct or extirpated in all three component checklists is not a
-# collection target.
-target_ids <- taxon_attributes |>
-  filter(
-    checklist_rank == "species",
-    coalesce(established_canada_ak_conus, FALSE),
-    !coalesce(manually_excluded, FALSE)
-  ) |>
-  pull(checklist_id)
+# The focal species list, as script 6 defined it: AviList species established in
+# Canada/Alaska/CONUS and not manually excluded. 6_focal_species.csv is already
+# one row per species, so there is nothing to filter here.
+target_ids <- focal_species$checklist_id
 
-# The union of all four sources. A taxon enters the table if it is a regional
-# target, or has a sheet in either dataset, or has a sheet submitted at all.
+# The union of all four sources. A taxon enters the table if it is a focal
+# species, or has a sheet in either dataset, or has a sheet submitted at all.
 comparison_ids <- unique(c(
   target_ids,
   old_by_taxon$checklist_id,
@@ -341,7 +288,7 @@ focal_coverage <- taxon_attributes |>
     ),
     # A one-word summary of how the two datasets differ for this species, so the
     # common questions are a count of this column rather than separate filters.
-    # It describes the two datasets only; whether the species is a regional target
+    # It describes the two datasets only; whether the species is a focal species
     # and whether a sheet has been submitted are in_target and has_focal_csv.
     change = case_when(
       in_old_paper & in_new_paper ~ "kept",
@@ -392,7 +339,7 @@ focal_coverage <- taxon_attributes |>
 #   not_a_bird
 #     The GBIF crosswalk gives it a non-bird taxa_group. Expected and correct: the
 #     AviList crosswalk is built from bird rows only, so there is no taxon to
-#     resolve to, and a non-bird cannot be in the regional target list.
+#     resolve to, and a non-bird cannot be a focal species.
 #     FIX: none. This is the script working.
 #
 #   needs_manual_match
@@ -401,7 +348,7 @@ focal_coverage <- taxon_attributes |>
 #     FIX: add a row to 4_checklist_manual_matches.csv with checklist_source
 #     "avilist_2026", fill manual_checklist_id or manual_checklist_name (or
 #     "NO_MATCH"), then re-run step 4 onward of 4b_reconcile_avilist_versions.R,
-#     then script 5, then this script.
+#     then scripts 5, 6 and 7, then this script.
 #
 #   name_not_in_pipeline
 #     The name appears nowhere in the GBIF crosswalk under either reading of the
@@ -439,13 +386,6 @@ write.csv(
   row.names = FALSE,
   na = ""
 )
-
-# write.csv(
-#   files_resolved,
-#   "./R/L0/8_focal_files_resolved.csv",
-#   row.names = FALSE,
-#   na = ""
-# )
 
 write.csv(
   files_unresolved,
@@ -502,11 +442,11 @@ focal_coverage |>
   arrange(desc(n))
 
 # What changed between the two datasets, split by whether the species is a
-# regional target.
+# focal species.
 count(focal_coverage, change, in_target)
 
 # DROPPED: in the January submission, not in the current dataset. The in_target
-# split is the important one -- a dropped species that is still a regional target
+# split is the important one -- a dropped species that is still a focal species
 # is a regression to investigate, a dropped species that is not was presumably
 # removed on purpose.
 focal_coverage |>
@@ -538,9 +478,9 @@ focal_coverage |>
   ) |>
   arrange(desc(in_target), checklist_order, checklist_name)
 
-# WHAT BECAME OF THE COLLECTION EFFORT, across the whole target list. This is the
-# count that says how much of the gap is real uncollected work and how much is
-# already-done work that did not survive the pipeline.
+# WHAT BECAME OF THE COLLECTION EFFORT, across the whole focal species list. This
+# is the count that says how much of the gap is real uncollected work and how much
+# is already-done work that did not survive the pipeline.
 focal_coverage |>
   filter(in_target) |>
   count(csv_outcome, is_seabird)
@@ -563,8 +503,9 @@ focal_coverage |>
 
 # SHEET HAS RECORDS BUT NONE REACHED THE DATASET. A pipeline question, not a
 # collection one: the records were dropped by 3_clean_data.R, excluded by the
-# interaction-type or bird-bird filters in 6_subset_data_for_avian_data_paper.R,
-# or lost because no partner taxon resolved. csv_n_rows is how much is at stake.
+# interaction-type filter in 7_subset_data_for_avian_data_paper.R, lost because
+# no partner taxon resolved, or dropped because no taxon in them was focal.
+# csv_n_rows is how much is at stake.
 focal_coverage |>
   filter(
     in_target,
@@ -580,7 +521,7 @@ focal_coverage |>
   ) |>
   arrange(desc(csv_n_rows))
 
-# STILL TO COLLECT: regional targets with no sheet submitted at all.
+# STILL TO COLLECT: focal species with no sheet submitted at all.
 focal_coverage |>
   filter(in_target, csv_outcome == "no sheet submitted") |>
   select(
@@ -596,16 +537,17 @@ focal_coverage |>
   ) |>
   arrange(checklist_order, checklist_family, checklist_name)
 
-# Sheets compiled for a species that is not a regional target -- the reach of the
-# dataset beyond Canada/Alaska/CONUS. Not an error; the database is not regional.
+# Sheets compiled for a species that is not a focal species -- the reach of the
+# database beyond Canada/Alaska/CONUS. Not an error; the database is not regional,
+# and since script 7 these sheets no longer enter the data paper dataset.
 focal_coverage |>
-  filter(!in_target, in_new_paper) |>
+  filter(!in_target, has_focal_csv) |>
   count(checklist_order, is_seabird, sort = TRUE)
 
-# CANDIDATE INCLUSION CRITERIA. How large the target list is under each rule and
-# how much collection each would still require. n_to_collect counts only species
-# with no sheet at all, so a species already evaluated and found empty is not
-# counted as outstanding work. Add a rule by adding a row.
+# CANDIDATE INCLUSION CRITERIA. How large the focal species list is under each
+# rule and how much collection each would still require. n_to_collect counts only
+# species with no sheet at all, so a species already evaluated and found empty is
+# not counted as outstanding work. Add a rule by adding a row.
 summarise_rule <- function(df, rule) {
   df |>
     summarise(
@@ -640,7 +582,7 @@ bind_rows(
     summarise_rule("established, IUCN threatened")
 )
 
-# Target coverage by IUCN category and by seabird status, for the same decision.
+# Focal coverage by IUCN category and by seabird status, for the same decision.
 focal_coverage |>
   filter(in_target) |>
   count(IUCN_Red_List_Category, in_new_paper)

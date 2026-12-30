@@ -1,0 +1,755 @@
+"checklist_id","checklist_name","checklist_common_name","n_files_csv","files_csv","has_focal_csv"
+"avibase-B6C8DDB2","Acanthis flammea","Redpoll",1,"acanthis_flammea.csv",TRUE
+"avibase-3B024163","Accipiter striatus","Sharp-shinned Hawk",1,"accipiter_striatus.csv",TRUE
+"avibase-F23A2F38","Acridotheres tristis","Common Myna",1,"Acridotheres_tristis_AH_EP.csv",TRUE
+"avibase-0D88C072","Actitis macularius","Spotted Sandpiper",1,"Actitis_macularius_EP_IH.csv",TRUE
+"avibase-D05FFEF7","Aechmophorus clarkii","Clark's Grebe",1,"Aechmophorus_clarkii_IH_EP.csv",TRUE
+"avibase-C6E1197B","Aechmophorus occidentalis","Western Grebe",1,"Aechmophorus_occidentalis_IH_EP.csv",TRUE
+"avibase-26BA25EF","Aegolius acadicus","Northern Saw-whet Owl",1,"aegolius_acadicus.csv",TRUE
+"avibase-8AB4EAF6","Aegolius funereus","Boreal Owl",1,"aegolius_funereus.csv",TRUE
+"avibase-B401C2DD","Aeronautes saxatalis","White-throated Swift",1,"Aeronautes_saxatalis_EP_IH.csv",TRUE
+"avibase-3DC4EBB8","Aethia cristatella","Crested Auklet",1,"Aethia_cristatella_IH_EP.csv",TRUE
+"avibase-2B46719D","Aethia psittacula","Parakeet Auklet",1,"Aethia_psittacula_IH_EP.csv",TRUE
+"avibase-044509DA","Aethia pusilla","Least Auklet",1,"Aethia_pusilla_IH_EP.csv",TRUE
+"avibase-E3893615","Aethia pygmaea","Whiskered Auklet",1,"Aethia_pygmaea_CR_PLZ.csv",TRUE
+"avibase-31C03CB8","Agapornis roseicollis","Rosy-faced Lovebird",1,"Agapornis_roseicollis_LM.csv",TRUE
+"avibase-C86D078E","Agelaius phoeniceus","Red-winged Blackbird",2,"agelaius_phoeniceus.csv; Agelaius_phoeniceus_LM.csv",TRUE
+"avibase-80285D5C","Agelaius tricolor","Tricolored Blackbird",1,"Agelaius_tricolor_EP_IH.csv",TRUE
+"avibase-7784B060","Aimophila ruficeps","Rufous-crowned Sparrow",1,"Aimophila_ruficeps_EP_IH.csv",TRUE
+"avibase-E1714A09","Aix galericulata","Mandarin Duck",1,"Aix_galericulata_LM.csv",TRUE
+"avibase-27B2749A","Aix sponsa","Wood Duck",1,"aix_sponsa.csv",TRUE
+"avibase-ED2AC04E","Alauda arvensis","Eurasian Skylark",1,"Alauda_arvensis_EP_IH.csv",TRUE
+"avibase-64F4DD81","Alca torda","Razorbill",1,"Alca_torda_CR_EP.csv",TRUE
+"avibase-87CBEBF7","Alectoris chukar","Chukar Partridge",1,"Alectoris_chukar.csv",TRUE
+"avibase-B0932D89","Alle alle","Little Auk",1,"Alle_alle_IH_CR_EP.csv",TRUE
+"avibase-DA2F24E3","Alopochen aegyptiaca","Egyptian Goose",1,"Alopochen_aegyptiaca_AH_EP.csv",TRUE
+"avibase-26A37098","Amazilia rutila","Cinnamon Hummingbird",2,"Amazilia_ rutila_AJ.csv; Amazilia_rutila_CR_EP.csv",TRUE
+"avibase-76D9954B","Amazilia yucatanensis","Buff-bellied Hummingbird",1,"Amazilia_yucatanensis_EP_IH.csv",TRUE
+"avibase-56EC9CA9","Amazona autumnalis","Red-lored Amazon",1,"Amazona_autumnalis_MA.csv",TRUE
+"avibase-66C32CC9","Amazona finschi","Lilac-crowned Amazon",1,"Amazona_finschi_CR.csv",TRUE
+"avibase-B1595124","Amazona viridigenalis","Red-crowned Amazon",1,"Amazona_viridigenalis_EP_IH.csv",TRUE
+"avibase-5BFFE091","Ammodramus savannarum","Grasshopper Sparrow",1,"Ammodramus_savannarum_CR_EP.csv",TRUE
+"avibase-79C9C8C4","Ammospiza caudacuta","Saltmarsh Sparrow",1,"ammospiza_caudacuta_EP_IH.csv",TRUE
+"avibase-B656B15D","Ammospiza leconteii","LeConte's Sparrow",1,"Ammospiza_leconteii_AH_EP.csv",TRUE
+"avibase-0F81304F","Ammospiza maritima","Seaside Sparrow",1,"Ammospiza_maritima_EP_IH.csv",TRUE
+"avibase-727D994F","Ammospiza nelsoni","Nelson's Sparrow",1,"Ammospiza_nelsoni_EP_IH.csv",TRUE
+"avibase-A0F29F1E","Amphispiza bilineata","Black-throated Sparrow",1,"Amphispiza_bilineata_LM.csv",TRUE
+"avibase-8C954D4E","Amphispizopsis quinquestriata","Five-striped Sparrow",1,"Amphispizopsis_quinquestriata_AF.csv",TRUE
+"avibase-03D0649C","Anarhynchus collaris","Collared Plover",1,"Anarhynchus_collaris_AJ_IH.csv",TRUE
+"avibase-66DA1FB3","Anarhynchus mongolus","Siberian Sand Plover",1,"Anarhynchus_mongolus_LM.csv",TRUE
+"avibase-1FFFEF4E","Anarhynchus montanus","Mountain Plover",1,"Anarhynchus_montanus_EP_IH.csv",TRUE
+"avibase-F012ED4B","Anarhynchus nivosus","Snowy Plover",1,"Anarhynchus_nivosus_EP_IH.csv",TRUE
+"avibase-654D660C","Anarhynchus wilsonia","Wilson's Plover",1,"charadrius_wilsonia.csv",TRUE
+"avibase-56CCA717","Anas acuta","Northern Pintail",2,"anas_acuta.csv; Anas_acuta_v3_datasheet_PLZ.csv",TRUE
+"avibase-BC6C3CCE","Anas crecca","Green-winged Teal",1,"anas_crecca.csv",TRUE
+"avibase-42CF45FE","Anas diazi","Mexican Duck",1,"Anas_diazi_CR_EP.csv",TRUE
+"avibase-697B933E","Anas fulvigula","Mottled Duck",1,"Anas_fulvigula_IH_EP.csv",TRUE
+"avibase-85625D75","Anas platyrhynchos","Mallard",1,"anas_platyrhynchos.csv",TRUE
+"avibase-C732CB10","Anas rubripes","American Black Duck",1,"Anas_rubripes_EP.csv",TRUE
+"avibase-FBDAE86A","Anhinga anhinga","Anhinga",1,"Anhinga_anhinga_IH_EP.csv",TRUE
+"avibase-C67DCF31","Anous minutus","Black Noddy",1,"Anous_minutus_CR.csv",TRUE
+"avibase-A070171E","Anous stolidus","Brown Noddy",1,"Anous_stolidus_GD.csv",TRUE
+"avibase-466E9077","Anser albifrons","Greater White-fronted Goose",1,"Anser_albifrons_EP_GD.csv",TRUE
+"avibase-D3A260BC","Anser caerulescens","Snow Goose",1,"Anser_caerulescens_EP_IH.csv",TRUE
+"avibase-1E6F0F8D","Anser canagicus","Emperor Goose",1,"Anser_canagicus_IH_EP.csv",TRUE
+"avibase-7A24F57F","Anser rossii","Ross's Goose",1,"Anser_rossii_AH_EP.csv",TRUE
+"avibase-319D044A","Anthus cervinus","Red-throated Pipit",1,"Anthus_cervinus_IH_EP.csv",TRUE
+"avibase-CDA2E56B","Anthus rubescens","American Pipit",1,"Anthus_rubescens_EP_IH.csv",TRUE
+"avibase-BF380B5D","Anthus spragueii","Sprague's Pipit",1,"Anthus_spragueii_AH_EP.csv",TRUE
+"avibase-E196D6F9","Antigone canadensis","Sandhill Crane",1,"Antigone_canadensis_EP_IH.csv",TRUE
+"avibase-CED2468C","Antrostomus arizonae","Mexican Whip-poor-will",1,"Antrostomus_arizonae_CR_EP.csv",TRUE
+"avibase-8D3E8871","Antrostomus carolinensis","Chuck-will's-widow",1,"Antrostomus_carolinensis_GD_EP.csv",TRUE
+"avibase-C0F335B7","Antrostomus ridgwayi","Buff-collared Nightjar",1,"Antrostomus_ridgwayi_AF.csv",TRUE
+"avibase-1A09655B","Antrostomus vociferus","Eastern Whip-poor-will",1,"Antrostomus_vociferus_EP_IH.csv",TRUE
+"avibase-151C2B3F","Aphelocoma californica","California Scrub Jay",1,"aphelocoma_californica.csv",TRUE
+"avibase-D78D24B9","Aphelocoma coerulescens","Florida Scrub Jay",1,"aphelocoma_coerulescens.csv",TRUE
+"avibase-0B136C63","Aphelocoma insularis","Island Scrub Jay",1,"Aphelocoma_insularis_EP_IH.csv",TRUE
+"avibase-56B8CE7A","Aphelocoma wollweberi","Mexican Jay",1,"aphelocoma_wollweberi.csv",TRUE
+"avibase-EC9E9745","Aphelocoma woodhouseii","Woodhouse's Scrub Jay",1,"Aphelocoma_woodhouseii_EP_IH.csv",TRUE
+"avibase-5F8E7CA8","Aquila chrysaetos","Golden Eagle",1,"aquila_chrysaetos.csv",TRUE
+"avibase-5D864313","Aramus guarauna","Limpkin",1,"Aramus_guarauna_EP_IH.csv",TRUE
+"avibase-8B85CB2C","Aratinga nenday","Nanday Parakeet",1,"Aratinga_nenday_CR_EP.csv",TRUE
+"avibase-4BB4F257","Archilochus alexandri","Black-chinned Hummingbird",1,"Archilochus_alexandri_EP_IH.csv",TRUE
+"avibase-DEC3D8D0","Archilochus colubris","Ruby-throated Hummingbird",1,"archilochus_colubris.csv",TRUE
+"avibase-49D9148A","Ardea alba","Great Egret",1,"Ardea_alba_EP_IH.csv",TRUE
+"avibase-93694BB5","Ardea herodias","Great Blue Heron",1,"ardea_herodias.csv",TRUE
+"avibase-AB1CB216","Ardea ibis","Western Cattle Egret",1,"Bubulcus_ibis_EP_IH.csv",TRUE
+"avibase-83F9C058","Ardenna bulleri","Buller's Shearwater",1,"Ardenna_bulleri_LM.csv",TRUE
+"avibase-08F22F84","Ardenna carneipes","Flesh-footed Shearwater",1,"Ardenna_carneipes_LM.csv",TRUE
+"avibase-9A77D2B0","Ardenna creatopus","Pink-footed Shearwater",1,"Ardenna_creatopus_LM.csv",TRUE
+"avibase-8B879DFA","Ardenna gravis","Great Shearwater",1,"Ardenna_gravis_LM.csv",TRUE
+"avibase-1725B07D","Ardenna grisea","Sooty Shearwater",1,"Ardenna_grisea_LM.csv",TRUE
+"avibase-E94A7272","Ardenna pacifica","Wedge-tailed Shearwater",1,"Ardenna_pacifica_AF.csv",TRUE
+"avibase-60825BF6","Ardenna tenuirostris","Short-tailed Shearwater",1,"Ardenna_tenuirostris_LM.csv",TRUE
+"avibase-DC3050A9","Arenaria interpres","Ruddy Turnstone",1,"Arenaria_interpres_EP_IH.csv",TRUE
+"avibase-0413ED30","Arenaria melanocephala","Black Turnstone",1,"Arenaria_melanocephala_CR_EP.csv",TRUE
+"avibase-EF18C1EC","Arremonops rufivirgatus","Olive Sparrow",1,"Arremonops_rufivirgatus_AH_EP.csv",TRUE
+"avibase-87878948","Artemisiospiza belli","Bell's Sparrow",1,"Artemisiospiza_belli_CR_EP.csv",TRUE
+"avibase-55572EBE","Artemisiospiza nevadensis","Sagebrush Sparrow",1,"Artemisiospiza_nevadensis_CR_EP.csv",TRUE
+"avibase-8F123A11","Asio flammeus","Short-eared Owl",1,"asio_flammeus_JZ_PLZ.csv",TRUE
+"avibase-FC4D40D2","Asio otus","Long-eared Owl",1,"Asio_otus_EP_IH.csv",TRUE
+"avibase-C1EAF183","Asio stygius","Stygian Owl",1,"Asio_stygius_GD.csv",TRUE
+"avibase-AE5956D5","Astur atricapillus","American Goshawk",1,"accipiter_atricapillus_CR.csv",TRUE
+"avibase-EB98812F","Astur cooperii","Cooper's Hawk",1,"accipiter_cooperii.csv",TRUE
+"avibase-B9EE9676","Athene cunicularia","Burrowing Owl",1,"athene_cunicularia.csv",TRUE
+"avibase-A5EFA84D","Auriparus flaviceps","Verdin",1,"Auriparus_flaviceps_EP_IH.csv",TRUE
+"avibase-50566E50","Aythya affinis","Lesser Scaup",1,"Aythya_affinis_JZ_EP.csv",TRUE
+"avibase-3072CC16","Aythya americana","Redhead",1,"aythya_americana.csv",TRUE
+"avibase-0783A7EA","Aythya collaris","Ring-necked Duck",1,"Aythya_collaris_IH_EP.csv",TRUE
+"avibase-67CEA1C1","Aythya fuligula","Tufted Duck",1,"Aythya_fuligula_GD_EP.csv",TRUE
+"avibase-25C94A8F","Aythya marila","Greater Scaup",1,"aythya_marila.csv",TRUE
+"avibase-1929E1E1","Aythya valisineria","Canvasback",1,"aythya_valisineria.csv",TRUE
+"avibase-66698D9B","Baeolophus atricristatus","Black-crested Titmouse",1,"baeolophus_atricristatus.csv",TRUE
+"avibase-B488AB70","Baeolophus bicolor","Tufted Titmouse",1,"baeolophus_bicolor.csv",TRUE
+"avibase-715D4DDE","Baeolophus inornatus","Oak Titmouse",1,"baeolophus_inornatus.csv",TRUE
+"avibase-E366AB90","Baeolophus ridgwayi","Juniper Titmouse",1,"baeolophus_ridgwayi.csv",TRUE
+"avibase-4CB87DBB","Baeolophus wollweberi","Bridled Titmouse",1,"baeolophus_wollweberi.csv",TRUE
+"avibase-BF1DA86E","Bartramia longicauda","Upland Sandpiper",1,"Bartramia_longicauda_EP_IH.csv",TRUE
+"avibase-D49E0B95","Basilinna leucotis","White-eared Hummingbird",1,"Basilinna_leucotis_MA.csv",TRUE
+"avibase-9437D635","Bombycilla cedrorum","Cedar Waxwing",1,"bombycilla_cedrorum.csv",TRUE
+"avibase-AEF821EC","Bombycilla garrulus","Bohemian Waxwing",1,"Bombycilla_garrulus_IH_EP.csv",TRUE
+"avibase-6D2B5CDA","Bonasa umbellus","Ruffed Grouse",1,"Bonasa_umbellus.csv",TRUE
+"avibase-0B361ED8","Botaurus exilis","Least Bittern",1,"Ixobrychus_exilis_EP_IH.csv",TRUE
+"avibase-13E9F9B4","Botaurus lentiginosus","American Bittern",1,"Botaurus_lentiginosus_CR_EP.csv",TRUE
+"avibase-7AD855E2","Brachyramphus brevirostris","Kittlitz's Murrelet",1,"Brachyramphus_brevirostris_CR_EP.csv",TRUE
+"avibase-31557374","Brachyramphus marmoratus","Marbled Murrelet",1,"Brachyramphus_marmoratus_EP_IH.csv",TRUE
+"avibase-3E04020B","Branta bernicla","Brant Goose",1,"Branta_bernicla_EP.csv",TRUE
+"avibase-B59E1863","Branta canadensis","Canada Goose",1,"Branta_canadensis_v3_datasheet_PLZ.csv",TRUE
+"avibase-60214D49","Branta hutchinsii","Cackling Goose",1,"Branta_hutchinsii_IH_EP.csv",TRUE
+"avibase-3163ED86","Branta leucopsis","Barnacle Goose",1,"Branta_leucopsis_GD_EP.csv",TRUE
+"avibase-EDB18078","Branta sandvicensis","Nene",1,"Branta_sandvicensis_CR_EP.csv",TRUE
+"avibase-1FEC3F95","Brotogeris chiriri","Yellow-chevroned Parakeet",1,"Brotogeris_chiriri_CR_EP.csv",TRUE
+"avibase-B42BCB40","Brotogeris versicolurus","White-winged Parakeet",1,"Brotogeris_versicolurus_LM.csv",TRUE
+"avibase-5B23B360","Bubo scandiacus","Snowy Owl",2,"Bubo_scandiacus_IH_EP.csv; nyctea_scandiaca.csv",TRUE
+"avibase-AC8B8FC6","Bubo virginianus","Great Horned Owl",1,"bubo_virginianus.csv",TRUE
+"avibase-FB738385","Bucephala albeola","Bufflehead",1,"bucephala_albeola.csv",TRUE
+"avibase-68EA281A","Bucephala clangula","Common Goldeneye",1,"bucephala_clangula.csv",TRUE
+"avibase-9456DEDF","Bucephala islandica","Barrow's Goldeneye",1,"bucephala_islandica.csv",TRUE
+"avibase-597D7DD6","Buteo albonotatus","Zone-tailed Hawk",1,"buteo_albonotatus.csv",TRUE
+"avibase-81463CC0","Buteo brachyurus","Short-tailed Hawk",1,"buteo_brachyurus.csv",TRUE
+"avibase-536A5157","Buteo jamaicensis","Red-tailed Hawk",1,"buteo_jamaicensis.csv",TRUE
+"avibase-90B13ACF","Buteo lagopus","Rough-legged Buzzard",1,"Buteo_lagopus_EP_IH.csv",TRUE
+"avibase-EA4D6C0B","Buteo lineatus","Red-shouldered Hawk",1,"buteo_lineatus.csv",TRUE
+"avibase-943AA4FB","Buteo plagiatus","Grey Hawk",1,"Buteo_plagiatus_EP_IH.csv",TRUE
+"avibase-79F3C681","Buteo platypterus","Broad-winged Hawk",1,"buteo_platypterus.csv",TRUE
+"avibase-BA9191BC","Buteo regalis","Ferruginous Hawk",1,"Buteo_regalis_EP_IH.csv",TRUE
+"avibase-DE473F42","Buteo swainsoni","Swainson's Hawk",1,"buteo_swainsoni.csv",TRUE
+"avibase-97FDBB06","Buteogallus anthracinus","Common Black Hawk",1,"Buteogallus_anthracinus_EP_IH.csv",TRUE
+"avibase-86D45B8F","Butorides virescens","Green Heron",1,"Butorides_virescens_EP_IH.csv",TRUE
+"avibase-8DE14046","Cairina moschata","Muscovy Duck",1,"Cairina_moschata_IH_EP.csv",TRUE
+"avibase-938C5572","Calamospiza melanocorys","Lark Bunting",1,"Calamospiza_melanocorys_EP_IH.csv",TRUE
+"avibase-3534E4CE","Calcarius lapponicus","Lapland Longspur",1,"Calcarius_lapponicus_EP_IH.csv",TRUE
+"avibase-B64C1B1D","Calcarius ornatus","Chestnut-collared Longspur",1,"Calcarius_ornatus_EP_IH.csv",TRUE
+"avibase-D307C9A0","Calcarius pictus","Smith's Longspur",1,"Calcarius_pictus_EP_IH_PLZ.csv",TRUE
+"avibase-A0A67A81","Calidris acuminata","Sharp-tailed Sandpiper",1,"Calidris_acuminata_CR_EP.csv",TRUE
+"avibase-06B9BD24","Calidris alba","Sanderling",1,"Calidris_alba_EP_IH.csv",TRUE
+"avibase-15369E8E","Calidris alpina","Dunlin",1,"Calidris_alpina_EP_IH.csv",TRUE
+"avibase-1F1AD154","Calidris bairdii","Baird's Sandpiper",1,"Calidris_bairdii_EP_IH.csv",TRUE
+"avibase-B5CE8FAD","Calidris canutus","Red Knot",1,"Calidris_canutus_EP_IH.csv",TRUE
+"avibase-153BA306","Calidris fuscicollis","White-rumped Sandpiper",1,"Calidris_fuscicollis_CR_EP.csv",TRUE
+"avibase-ECDE73F2","Calidris himantopus","Stilt Sandpiper",1,"Calidris_himantopus_EP_IH.csv",TRUE
+"avibase-0A0B8431","Calidris maritima","Purple Sandpiper",1,"Calidris_maritima_GD_EP.csv",TRUE
+"avibase-01060BFD","Calidris mauri","Western Sandpiper",1,"Calidris_mauri_GD_EP.csv",TRUE
+"avibase-ACC99F35","Calidris melanotos","Pectoral Sandpiper",1,"Calidris_melanotos_EP_IH.csv",TRUE
+"avibase-A47B0BD4","Calidris minutilla","Least Sandpiper",1,"Calidris_minutilla_EP_IH.csv",TRUE
+"avibase-C5971E25","Calidris ptilocnemis","Rock Sandpiper",1,"Calidris_ptilocnemis_EP_IH.csv",TRUE
+"avibase-2DABF98F","Calidris pugnax","Ruff",1,"Calidris_pugnax_CR_EP_IH.csv",TRUE
+"avibase-F35821AA","Calidris pusilla","Semipalmated Sandpiper",1,"Calidris_pusilla_EP_IH.csv",TRUE
+"avibase-BBDF2F1B","Calidris ruficollis","Red-necked Stint",1,"Calidris_ruficollis_EP_IH.csv",TRUE
+"avibase-3A3C62BC","Calidris subruficollis","Buff-breasted Sandpiper",1,"Calidris_subruficollis_EP_IH.csv",TRUE
+"avibase-11CF8C9A","Calidris virgata","Surfbird",1,"Calidris_virgata_GD_EP.csv",TRUE
+"avibase-F93AC929","Callipepla californica","California Quail",1,"Callipepla_californica_EP.csv",TRUE
+"avibase-71FBF8D4","Callipepla douglasii","Elegant Quail",1,"Callipepla_douglasii_AJ.csv",TRUE
+"avibase-C1ED9F86","Callipepla gambelii","Gambel's Quail",1,"Callipepla_gambelii.csv",TRUE
+"avibase-C46EEE59","Callipepla squamata","Scaled Quail",1,"Callipepla_squamata.csv",TRUE
+"avibase-710BB4E6","Calonectris borealis","Cory's Shearwater",1,"Calonectris_borealis_LM.csv",TRUE
+"avibase-CA4D268D","Calonectris diomedea","Scopoli's Shearwater",1,"Calonectris_diomedea_CR_EP.csv",TRUE
+"avibase-AB658C2D","Calothorax lucifer","Lucifer Sheartail",1,"Calothorax_lucifer_EP_IH.csv",TRUE
+"avibase-42393721","Calypte anna","Anna's Hummingbird",1,"calypte_anna.csv",TRUE
+"avibase-145F1116","Calypte costae","Costa's Hummingbird",1,"calypte_costae.csv",TRUE
+"avibase-FD5DACEE","Camptostoma imberbe","Northern Beardless Tyrannulet",1,"Camptostoma_imberbe_GD_EP.csv",TRUE
+"avibase-891F222F","Campylorhynchus brunneicapillus","Cactus Wren",1,"campylorhynchus_brunneicapillus.csv",TRUE
+"avibase-4BCA4FFF","Canachites canadensis","Spruce Grouse",1,"Canachites_canadensis_EP.csv",TRUE
+"avibase-CFED276F","Caracara plancus","Crested Caracara",1,"caracara_plancus.csv",TRUE
+"avibase-F2D675AF","Cardellina canadensis","Canada Warbler",1,"Cardellina_canadensis_EP_IH.csv",TRUE
+"avibase-1F09CCCC","Cardellina pusilla","Wilson's Warbler",1,"cardellina_pusilla.csv",TRUE
+"avibase-B18D3F08","Cardellina rubrifrons","Red-faced Warbler",1,"Cardellina_rubrifrons_EP_IH.csv",TRUE
+"avibase-4E74AE22","Cardinalis cardinalis","Northern Cardinal",1,"cardinalis_cardinalis.csv",TRUE
+"avibase-DE21A6BE","Cardinalis sinuatus","Pyrrhuloxia",1,"Cardinalis_sinuatus_EP_IH.csv",TRUE
+"avibase-59353A05","Carduelis carduelis","European Goldfinch",1,"Carduelis_carduelis_IH_EP.csv",TRUE
+"avibase-36B3872D","Cathartes aura","Turkey Vulture",1,"cathartes_aura.csv",TRUE
+"avibase-7FC3681F","Catharus aurantiirostris","Orange-billed Nightingale-Thrush",1,"Catharus_aurantiirostris_GD.csv",TRUE
+"avibase-5E1BED9D","Catharus bicknelli","Bicknell's Thrush",1,"Catharus_bicknelli_EP_IH.csv",TRUE
+"avibase-0B8F4EE6","Catharus fuscescens","Veery",1,"Catharus_fuscescens_EP_IH.csv",TRUE
+"avibase-B01E8BD4","Catharus guttatus","Hermit Thrush",1,"catharus_guttatus.csv",TRUE
+"avibase-B904BB22","Catharus minimus","Grey-cheeked Thrush",1,"Catharus_minimus_EP_IH.csv",TRUE
+"avibase-E53FC25C","Catharus ustulatus","Swainson's Thrush",1,"Catharus_ustulatus_EP_IH.csv",TRUE
+"avibase-EAD14427","Catherpes mexicanus","Canyon Wren",1,"Catherpes_mexicanus_EP_IH.csv",TRUE
+"avibase-7071D403","Centrocercus minimus","Gunnison Grouse",1,"Centrocercus_minimus_IH_EP.csv",TRUE
+"avibase-B7E467E2","Centrocercus urophasianus","Sage Grouse",1,"Centrocercus_urophasianus_GD_EP.csv",TRUE
+"avibase-67EFC061","Centronyx bairdii","Baird's Sparrow",1,"Centronyx_bairdii_CR_EP.csv",TRUE
+"avibase-CDA2F827","Centronyx henslowii","Henslow's Sparrow",1,"Centronyx_ henslowii_AH_EP.csv",TRUE
+"avibase-2F5DF476","Cepphus columba","Pigeon Guillemot",1,"Cepphus_columba_IH_EP.csv",TRUE
+"avibase-B5AA5952","Cepphus grylle","Black Guillemot",1,"Cepphus_grylle_EP_IH.csv",TRUE
+"avibase-53D94597","Cerorhinca monocerata","Rhinoceros Auklet",1,"Cerorhinca_monocerata_IH_EP.csv",TRUE
+"avibase-BAC33609","Certhia americana","Brown Creeper",1,"certhia_americana.csv",TRUE
+"avibase-C3AD1AFF","Chaetura pelagica","Chimney Swift",1,"chaetura_pelagica.csv",TRUE
+"avibase-1775ED98","Chaetura vauxi","Vaux's Swift",1,"chaetura_vauxi.csv",TRUE
+"avibase-989B57D8","Chamaea fasciata","Wrentit",1,"chamaea_fasciata.csv",TRUE
+"avibase-EDA37B7C","Charadrius hiaticula","Common Ringed Plover",1,"Charadrius_hiaticula_GD_EP.csv",TRUE
+"avibase-671B69FE","Charadrius melodus","Piping Plover",1,"Charadrius_melodus_GD_EP.csv",TRUE
+"avibase-95E28A57","Charadrius semipalmatus","Semipalmated Plover",1,"Charadrius_semipalmatus_GD_EP.csv",TRUE
+"avibase-BCF9A19A","Charadrius vociferus","Killdeer",1,"charadrius_vociferus.csv",TRUE
+"avibase-115AF02D","Chlidonias niger","Black Tern",1,"Chlidonias_niger_EP_IH.csv",TRUE
+"avibase-ED7D6741","Chloroceryle americana","Green Kingfisher",1,"Chloroceryle_americana_IH_EP.csv",TRUE
+"avibase-78509A5D","Chondestes grammacus","Lark Sparrow",1,"Chondestes_grammacus_EP_IH.csv",TRUE
+"avibase-DCB3560C","Chondrohierax uncinatus","Hook-billed Kite",1,"Chondrohierax_uncinatus_EP_IH.csv",TRUE
+"avibase-9690689D","Chordeiles acutipennis","Lesser Nighthawk",1,"chordeiles_acutipennis.csv",TRUE
+"avibase-E025D440","Chordeiles gundlachii","Antillean Nighthawk",1,"Chordeiles_gundlachii_IH_EP.csv",TRUE
+"avibase-24E39ACD","Chordeiles minor","Common Nighthawk",1,"Chordeiles_minor_EP_IH.csv",TRUE
+"avibase-0337440E","Chroicocephalus philadelphia","Bonaparte's Gull",1,"Chroicocephalus_philadelphia_EP_IH.csv",TRUE
+"avibase-FB02DD96","Chroicocephalus ridibundus","Black-headed Gull",1,"Chroicocephalus_ridibundus_CR_EP.csv",TRUE
+"avibase-A5EC8BF5","Cinclus mexicanus","American Dipper",1,"Cinclus_mexicanus_JZ_EP.csv",TRUE
+"avibase-A091D50A","Circus hudsonius","Northern Harrier",1,"circus_hudsonius.csv",TRUE
+"avibase-2B20EB43","Cistothorus paludicola","Western Marsh Wren",1,"Cistothorus_paludicola_LM.csv",TRUE
+"avibase-5D56DAAA","Cistothorus palustris","Eastern Marsh Wren",1,"Cistothorus_palustris_LM.csv",TRUE
+"avibase-43D33E03","Cistothorus stellaris","Sedge Wren",1,"Cistothorus_stellaris_IH_EP.csv",TRUE
+"avibase-AF0C7BDE","Clangula hyemalis","Long-tailed Duck",1,"Clangula_hyemalis_EP.csv",TRUE
+"avibase-0CF12F81","Coccyzus americanus","Yellow-billed Cuckoo",1,"coccyzus_americanus.csv",TRUE
+"avibase-41E9F54B","Coccyzus erythropthalmus","Black-billed Cuckoo",1,"coccyzus_erythropthalmus.csv",TRUE
+"avibase-84F096F7","Coccyzus minor","Mangrove Cuckoo",1,"Coccyzus_minor _CR_EP.csv",TRUE
+"avibase-FF9D71AF","Colaptes auratus","Northern Flicker",1,"colaptes_auratus_SZ_EP_PLZ.csv",TRUE
+"avibase-28E5D551","Colaptes chrysoides","Gilded Flicker",1,"colaptes_chrysoides.csv",TRUE
+"avibase-91CCBC71","Colinus virginianus","Northern Bobwhite",1,"Colinus_virginianus.csv",TRUE
+"avibase-BBA263C2","Columba livia","Rock Dove",1,"Columba_livia_EP_IH.csv",TRUE
+"avibase-BFE74235","Columbina inca","Inca Dove",1,"columbina_inca.csv",TRUE
+"avibase-F9AED548","Columbina passerina","Common Ground Dove",1,"Columbina_passerina_EP_IH.csv",TRUE
+"avibase-951C150C","Contopus cooperi","Olive-sided Flycatcher",1,"Contopus_cooperi_IH_EP.csv",TRUE
+"avibase-4CAD4149","Contopus pertinax","Greater Pewee",1,"Contopus_pertinax_EP_IH.csv",TRUE
+"avibase-F6CA75F0","Contopus sordidulus","Western Wood Pewee",1,"Contopus_sordidulus_EP_IH.csv",TRUE
+"avibase-9891BF73","Contopus virens","Eastern Wood Pewee",1,"contopus_virens_EP_IH.csv",TRUE
+"avibase-4FF7DE80","Coragyps atratus","Black Vulture",1,"coragyps_atratus.csv",TRUE
+"avibase-B60B1166","Corthylio calendula","Ruby-crowned Kinglet",1,"corthylio_calendula.csv",TRUE
+"avibase-69544B59","Corvus brachyrhynchos","American Crow",2,"corvus_brachyrhynchos.csv; corvus_brachyrhynchos_caurinus.csv",TRUE
+"avibase-B9B272F4","Corvus corax","Northern Raven",1,"corvus_corax.csv",TRUE
+"avibase-F3B84E07","Corvus cryptoleucus","Chihuahuan Raven",1,"Corvus_cryptoleucus_IH_EP.csv",TRUE
+"avibase-43E56D2C","Corvus ossifragus","Fish Crow",1,"corvus_ossifragus.csv",TRUE
+"avibase-2B100B36","Coturnicops noveboracensis","Yellow Rail",1,"Coturnicops_noveboracensis_CR_EP.csv",TRUE
+"avibase-469BC7B8","Crotophaga ani","Smooth-billed Ani",1,"Crotophaga_ani_EP_IH.csv",TRUE
+"avibase-C5B34740","Crotophaga sulcirostris","Groove-billed Ani",1,"Crotophaga_sulcirostris_EP_IH.csv",TRUE
+"avibase-1DA430B8","Cyanocitta cristata","Blue Jay",1,"cyanocitta_cristata.csv",TRUE
+"avibase-2225D685","Cyanocitta stelleri","Steller's Jay",1,"cyanocitta_stelleri.csv",TRUE
+"avibase-0E51C3D5","Cyanocorax colliei","Black-throated Magpie-Jay",1,"Cyanocorax_colliei_LM.csv",TRUE
+"avibase-AD6BFD7E","Cyanocorax morio","Brown Jay",1,"Psilorhinus_morio_GD.csv",TRUE
+"avibase-361B447A","Cyanocorax yncas","Green Jay",1,"Cyanocorax_yncas_EP_IH.csv",TRUE
+"avibase-B86C504C","Cygnus buccinator","Trumpeter Swan",1,"Cygnus_buccinator_AH_EP.csv",TRUE
+"avibase-0BCBA6B9","Cygnus columbianus","Tundra Swan",1,"Cygnus_columbianus_IH_EP.csv",TRUE
+"avibase-694C127A","Cygnus olor","Mute Swan",1,"Cygnus_olor_IH_EP.csv",TRUE
+"avibase-C29BA985","Cynanthus latirostris","Broad-billed Hummingbird",1,"Cynanthus_latirostris_EP_IH.csv",TRUE
+"avibase-7FB66FEB","Cypseloides niger","American Black Swift",1,"Cypseloides_niger_EP_IH.csv",TRUE
+"avibase-6A641ED7","Cyrtonyx montezumae","Montezuma Quail",1,"Cyrtonyx_montezumae.csv",TRUE
+"avibase-E4A5B66A","Dendragapus fuliginosus","Sooty Grouse",1,"Dendragapus_fuliginosus_CR_EP.csv",TRUE
+"avibase-A55D83A9","Dendragapus obscurus","Dusky Grouse",1,"dendragapus_obscurus.csv",TRUE
+"avibase-C01A22D6","Dendrocygna autumnalis","Black-bellied Whistling Duck",1,"Dendrocygna_autumnalis_LM.csv",TRUE
+"avibase-9A60617E","Dendrocygna bicolor","Fulvous Whistling Duck",1,"Dendrocygna_bicolor_EP.csv",TRUE
+"avibase-F845062F","Dolichonyx oryzivorus","Bobolink",1,"Dolichonyx_oryzivorus_EP_IH.csv",TRUE
+"avibase-FA087E52","Dryobates nuttallii","Nuttall's Woodpecker",1,"dryobates_nuttallii.csv",TRUE
+"avibase-1B2A6386","Dryobates pubescens","Downy Woodpecker",1,"dryobates_pubescens.csv",TRUE
+"avibase-2CE418F2","Dryobates scalaris","Ladder-backed Woodpecker",1,"dryobates_scalaris.csv",TRUE
+"avibase-00635FF9","Dryocopus pileatus","Pileated Woodpecker",1,"dryocopus_pileatus.csv",TRUE
+"avibase-95B77F08","Dumetella carolinensis","Grey Catbird",1,"Dumetella_carolinensis_EP_IH.csv",TRUE
+"avibase-11512CF4","Egretta caerulea","Little Blue Heron",1,"Egretta_caerulea_EP_IH.csv",TRUE
+"avibase-F2858F9F","Egretta garzetta","Little Egret",1,"Egretta_garzetta_CR_EP.csv",TRUE
+"avibase-D8A24A3E","Egretta rufescens","Reddish Egret",1,"Egretta_rufescens_CR_EP.csv",TRUE
+"avibase-AA7901D8","Egretta thula","Snowy Egret",1,"Egretta_thula_EP_IH.csv",TRUE
+"avibase-031409C7","Egretta tricolor","Tricolored Heron",1,"Egretta_tricolor_EP_IH.csv",TRUE
+"avibase-1BAC6645","Elanoides forficatus","Swallow-tailed Kite",1,"Elanoides_forficatus_IH_EP.csv",TRUE
+"avibase-CAA5E106","Elanus leucurus","White-tailed Kite",1,"Elanus_leucurus_IH_EP.csv",TRUE
+"avibase-33808812","Empidonax alnorum","Alder Flycatcher",1,"empidonax_alnorum.csv",TRUE
+"avibase-B12B8816","Empidonax difficilis","Western Flycatcher",1,"Empidonax_difficilis_EP_IH.csv",TRUE
+"avibase-7B0669CB","Empidonax flaviventris","Yellow-bellied Flycatcher",1,"Empidonax_flaviventris_EP_IH.csv",TRUE
+"avibase-58AC300F","Empidonax fulvifrons","Buff-breasted Flycatcher",1,"Empidonax_fulvifrons_CR_EP.csv",TRUE
+"avibase-1EB2595E","Empidonax hammondii","Hammond's Flycatcher",1,"Empidonax_hammondii_EP_IH.csv",TRUE
+"avibase-F5837054","Empidonax minimus","Least Flycatcher",1,"Empidonax_minimus_EP_IH.csv",TRUE
+"avibase-499FFF98","Empidonax oberholseri","American Dusky Flycatcher",1,"empidonax_oberholseri.csv",TRUE
+"avibase-5BC4E0EF","Empidonax traillii","Willow Flycatcher",1,"empidonax_traillii.csv",TRUE
+"avibase-2778A3F4","Empidonax virescens","Acadian Flycatcher",1,"Empidonax_virescens_EP_PLZ_IH.csv",TRUE
+"avibase-DACF7A98","Empidonax wrightii","American Grey Flycatcher",1,"empidonax_wrightii.csv",TRUE
+"avibase-FC0A1D95","Eremophila alpestris","Horned Lark",1,"Eremophila_alpestris_EP_IH.csv",TRUE
+"avibase-74EDE3CA","Eudocimus albus","American White Ibis",1,"Eudocimus_albus_EP_IH.csv",TRUE
+"avibase-29019748","Eugenes fulgens","Rivoli's Hummingbird",1,"eugenes_fulgens.csv",TRUE
+"avibase-5F77FED5","Euphagus carolinus","Rusty Blackbird",1,"euphagus_carolinus.csv",TRUE
+"avibase-EA5E858A","Euphagus cyanocephalus","Brewer's Blackbird",1,"Euphagus_cyanocephalus_IH_EP.csv",TRUE
+"avibase-3D122849","Euplectes franciscanus","Northern Red Bishop",1,"Euplectes_franciscanus_GD_EP.csv",TRUE
+"avibase-F3DA111C","Falco columbarius","Merlin",1,"falco_columbarius.csv",TRUE
+"avibase-BBFF0963","Falco mexicanus","Prairie Falcon",1,"Falco_mexicanus_JZ_GD_EP.csv",TRUE
+"avibase-47E58408","Falco peregrinus","Peregrine Falcon",1,"falco_peregrinus.csv",TRUE
+"avibase-E19252A7","Falco rusticolus","Gyrfalcon",1,"Falco_rusticolus_IH_EP.csv",TRUE
+"avibase-20C2214E","Falco sparverius","American Kestrel",1,"falco_sparverius.csv",TRUE
+"avibase-2771624B","Fratercula arctica","Atlantic Puffin",1,"Fratercula_arctica_EP_IH_AF_MA.csv",TRUE
+"avibase-F7937349","Fratercula cirrhata","Tufted Puffin",1,"Fratercula_cirrhata_CR_EP.csv",TRUE
+"avibase-24111FA5","Fratercula corniculata","Horned Puffin",1,"Fratercula_corniculata_CR_EP.csv",TRUE
+"avibase-8AA3B42E","Fregata magnificens","Magnificent Frigatebird",1,"Fregata_magnificens_EP_IH.csv",TRUE
+"avibase-4FB248BA","Fulica americana","American Coot",1,"Fulica_americana_EP_IH.csv",TRUE
+"avibase-049D9AEA","Fulmarus glacialis","Northern Fulmar",1,"Fulmarus_glacialis_GD_EP.csv",TRUE
+"avibase-F5C8516D","Gallinago delicata","Wilson's Snipe",1,"Gallinago_delicata_EP_IH.csv",TRUE
+"avibase-3EF081A8","Gallinula galeata","Common Gallinule",1,"Gallinula_galeata_GD_EP.csv",TRUE
+"avibase-5349255D","Gavia adamsii","Yellow-billed Loon",1,"Gavia_adamsii_IH_EP.csv",TRUE
+"avibase-CA5852BE","Gavia arctica","Black-throated Loon",1,"Gavia_arctica_GD_EP.csv",TRUE
+"avibase-7E022378","Gavia immer","Common Loon",1,"Gavia_immer_EP_IH.csv",TRUE
+"avibase-B7D7EF23","Gavia pacifica","Pacific Loon",1,"Gavia_pacifica_CR_EP.csv",TRUE
+"avibase-6C50988A","Gavia stellata","Red-throated Loon",1,"Gavia_stellata_GD_EP.csv",TRUE
+"avibase-87168739","Gelochelidon nilotica","Gull-billed Tern",1,"Gelochelidon_nilotica_CR_EP.csv",TRUE
+"avibase-DB5DABCF","Geococcyx californianus","Greater Roadrunner",1,"Geococcyx_californianus_EP_IH.csv",TRUE
+"avibase-8C105C3C","Geothlypis formosa","Kentucky Warbler",1,"Geothlypis_formosa_EP_IH.csv",TRUE
+"avibase-1A0096F2","Geothlypis philadelphia","Mourning Warbler",1,"Geothlypis_philadelphia_EP_IH.csv",TRUE
+"avibase-85106518","Geothlypis tolmiei","MacGillivray's Warbler",1,"geothlypis_tolmiei.csv",TRUE
+"avibase-BA4C8A02","Geothlypis trichas","Common Yellowthroat",1,"Geothlypis_trichas_EP_IH.csv",TRUE
+"avibase-72A83836","Geranoaetus albicaudatus","White-tailed Hawk",1,"Geranoaetus_albicaudatus_EP_IH.csv",TRUE
+"avibase-40EB82DA","Glaucidium brasilianum","Ferruginous Pygmy Owl",1,"glaucidium_brasilianum.csv",TRUE
+"avibase-8D2303B0","Glaucidium gnoma","Northern Pygmy Owl",1,"glaucidium_gnoma.csv",TRUE
+"avibase-B2741AD0","Gracula religiosa","Common Hill Myna",1,"Gracula_religiosa_LM.csv",TRUE
+"avibase-B87D744D","Grus americana","Whooping Crane",1,"Grus_americana_GD_EP.csv",TRUE
+"avibase-24F14328","Gymnogyps californianus","California Condor",1,"Gymnogyps_californianus_IH_EP.csv",TRUE
+"avibase-A6905B3C","Gymnorhinus cyanocephalus","Pinyon Jay",1,"gymnorhinus_cyanocephalus.csv",TRUE
+"avibase-BD49DB46","Haematopus bachmani","Black Oystercatcher",1,"Haematopus_bachmani_EP_IH.csv",TRUE
+"avibase-981CE782","Haematopus palliatus","American Oystercatcher",1,"Haematopus_palliatus_EP.csv",TRUE
+"avibase-AC1E519F","Haemorhous cassinii","Cassin's Finch",1,"Haemorhous_cassinii_EP_IH.csv",TRUE
+"avibase-89431E9F","Haemorhous mexicanus","House Finch",1,"haemorhous_mexicanus.csv",TRUE
+"avibase-B4EE123D","Haemorhous purpureus","Purple Finch",1,"Haemorhous_purpureus_EP_IH.csv",TRUE
+"avibase-FED3756C","Haliaeetus leucocephalus","Bald Eagle",1,"haliaeetus_leucocephalus.csv",TRUE
+"avibase-295C4CD6","Helmitheros vermivorum","Worm-eating Warbler",1,"Helmitheros_vermivorum_EP_IH.csv",TRUE
+"avibase-C6B5497C","Hesperiphona vespertina","Evening Grosbeak",1,"Coccothraustes_vespertinus_EP_IH.csv",TRUE
+"avibase-D543132B","Himantopus mexicanus","Black-necked Stilt",1,"Himantopus_mexicanus_EP_IH.csv",TRUE
+"avibase-58C502EA","Hirundo rustica","Barn Swallow",1,"Hirundo_rustica_EP_IH.csv",TRUE
+"avibase-BCBD2EAE","Histrionicus histrionicus","Harlequin Duck",1,"Histrionicus_histrionicus_GD_EP.csv",TRUE
+"avibase-D3FAE385","Hydrobates castro","Band-rumped Storm Petrel",1,"Hydrobates_castro_LM.csv",TRUE
+"avibase-B57A7ED2","Hydrobates cheimomnestes","Ainley's Storm Petrel",1,"Hydrobates_cheimomnestes_GD_EP.csv",TRUE
+"avibase-DD814006","Hydrobates furcatus","Fork-tailed Storm Petrel",1,"Hydrobates_furcatus_CR.csv",TRUE
+"avibase-04B43245","Hydrobates homochroa","Ashy Storm Petrel",1,"Hydrobates_ homochroa_AJ.csv",TRUE
+"avibase-C5FB15C6","Hydrobates leucorhous","Leach's Storm Petrel",1,"Hydrobates_leucorhous_IH_EP.csv",TRUE
+"avibase-149499C6","Hydrobates melania","Black Storm Petrel",1,"Hydrobates_melania_GD.csv",TRUE
+"avibase-183CC218","Hydrobates microsoma","Least Storm Petrel",1,"Hydrobates_microsoma_LM.csv",TRUE
+"avibase-C794DCC7","Hydrobates socorroensis","Townsend's Storm Petrel",1,"Hydrobates_socorroensis_CR_EP.csv",TRUE
+"avibase-F89FD6E3","Hydrocoloeus minutus","Little Gull",1,"Hydrocoloeus_minutus_IH_EP.csv",TRUE
+"avibase-BC06BC0D","Hydroprogne caspia","Caspian Tern",1,"Hydroprogne_caspia_EP_IH.csv",TRUE
+"avibase-8E1D9327","Hylocichla mustelina","Wood Thrush",1,"Hylocichla_mustelina_EP_IH.csv",TRUE
+"avibase-734C73A9","Icteria virens","Yellow-breasted Chat",1,"Icteria_virens_EP_IH.csv",TRUE
+"avibase-7E65A952","Icterus bullockiorum","Bullock's Oriole",1,"Icterus_bullockii_EP_IH.csv",TRUE
+"avibase-526A3692","Icterus cucullatus","Hooded Oriole",1,"Icterus_cucullatus_EP_IH.csv",TRUE
+"avibase-5110842F","Icterus galbula","Baltimore Oriole",1,"icterus_galbula.csv",TRUE
+"avibase-13B1B968","Icterus graduacauda","Audubon's Oriole",1,"Icterus_graduacauda_EP_IH.csv",TRUE
+"avibase-1F87083D","Icterus gularis","Altamira Oriole",1,"Icterus_gularis_EP_IH.csv",TRUE
+"avibase-9EE6D524","Icterus parisorum","Scott's Oriole",1,"Icterus_parisorum_EP_IH.csv",TRUE
+"avibase-D8B8C2B9","Icterus pectoralis","Spot-breasted Oriole",1,"Icterus_pectoralis_AH_EP.csv",TRUE
+"avibase-000482C9","Icterus spurius","Orchard Oriole",1,"Icterus_spurius_EP_IH.csv",TRUE
+"avibase-ACFC8EB6","Ictinia mississippiensis","Mississippi Kite",1,"Ictinia_mississippiensis_IH_EP.csv",TRUE
+"avibase-58312873","Ixoreus naevius","Varied Thrush",1,"ixoreus_naevius.csv",TRUE
+"avibase-3E6F686E","Jacana spinosa","Northern Jacana",1,"Jacana_spinosa_AF.csv",TRUE
+"avibase-05FF3C9B","Junco hyemalis","Dark-eyed Junco",1,"Junco_hyemalis_EP_IH.csv",TRUE
+"avibase-D552A818","Junco phaeonotus","Yellow-eyed Junco",1,"Junco_phaeonotus_EP_IH.csv",TRUE
+"avibase-6CCEAF5D","Lagopus lagopus","Willow Ptarmigan",1,"Lagopus_lagopus_EP_IH.csv",TRUE
+"avibase-C53F4940","Lagopus leucura","White-tailed Ptarmigan",1,"Lagopus_leucura_AH_EP.csv",TRUE
+"avibase-79B161B7","Lagopus muta","Rock Ptarmigan",1,"Lagopus_muta_EP_IH.csv",TRUE
+"avibase-97FB2BC9","Lampornis clemenciae","Blue-throated Mountaingem",1,"lampornis_clemenciae.csv",TRUE
+"avibase-76158864","Lanius borealis","Northern Shrike",1,"lanius_borealis.csv",TRUE
+"avibase-36171C2B","Lanius ludovicianus","Loggerhead Shrike",1,"lanius_ludovicianus.csv",TRUE
+"avibase-342F6965","Larus brachyrhynchus","Short-billed Gull",1,"Larus_brachyrhynchus_EP_IH.csv",TRUE
+"avibase-7FCE8A43","Larus californicus","California Gull",1,"Larus_californicus_IH_EP.csv",TRUE
+"avibase-00DA9D91","Larus canus","Common Gull",1,"Larus_canus_EP_IH.csv",TRUE
+"avibase-23863F65","Larus delawarensis","Ring-billed Gull",1,"Larus_delawarensis_EP_IH.csv",TRUE
+"avibase-2D52E3A5","Larus fuscus","Lesser Black-backed Gull",1,"Larus_fuscus_IH_EP.csv",TRUE
+"avibase-03AC32BA","Larus glaucescens","Glaucous-winged Gull",1,"Larus_glaucescens_EP_IH.csv",TRUE
+"avibase-FB4FCB27","Larus glaucoides","Iceland Gull",1,"Larus_glaucoides_EP_IH.csv",TRUE
+"avibase-6996D540","Larus heermanni","Heermann's Gull",1,"Larus_heermanni_JZ_EP.csv",TRUE
+"avibase-A59FA446","Larus hyperboreus","Glaucous Gull",1,"Larus_hyperboreus_EP_IH.csv",TRUE
+"avibase-87E74BBF","Larus livens","Yellow-footed Gull",1,"Larus_livens_AJ.csv",TRUE
+"avibase-E826E9F3","Larus marinus","Great Black-backed Gull",1,"Larus_marinus_EP_IH.csv",TRUE
+"avibase-575A3E3B","Larus occidentalis","Western Gull",1,"Larus_occidentalis_JZ_EP.csv",TRUE
+"avibase-456C7FAE","Larus schistisagus","Slaty-backed Gull",1,"Larus_schistisagus_IH_EP.csv",TRUE
+"avibase-60F32AF8","Larus smithsonianus","American Herring Gull",1,"Larus_smithsonianus_LM.csv",TRUE
+"avibase-FD1EF7BB","Larus vegae","Vega Gull",1,"Larus_vegae_LM.csv",TRUE
+"avibase-C5DF08E7","Laterallus jamaicensis","Black Rail",1,"Laterallus_jamaicensis_EP_IH.csv",TRUE
+"avibase-FFF61080","Leiothlypis celata","Orange-crowned Warbler",1,"leiothlypis_celata.csv",TRUE
+"avibase-82F8890F","Leiothlypis crissalis","Colima Warbler",1,"Leiothlypis_crissalis_AF_EP.csv",TRUE
+"avibase-E8EB3C96","Leiothlypis luciae","Lucy's Warbler",1,"leiothlypis_luciae.csv",TRUE
+"avibase-D204A930","Leiothlypis peregrina","Tennessee Warbler",1,"Leiothlypis_peregrina_EP_IH.csv",TRUE
+"avibase-183E5F90","Leiothlypis ruficapilla","Nashville Warbler",1,"leiothlypis_ruficapilla.csv",TRUE
+"avibase-A97F14D0","Leiothlypis virginiae","Virginia's Warbler",1,"Leiothlypis_virginiae_EP_IH.csv",TRUE
+"avibase-6141E8C8","Leptotila verreauxi","White-tipped Dove",1,"Leptotila_verreauxi_IH_EP.csv",TRUE
+"avibase-6C74415D","Leuconotopicus albolarvatus","White-headed Woodpecker",1,"dryobates_albolarvatus.csv",TRUE
+"avibase-0DA5CC35","Leuconotopicus arizonae","Arizona Woodpecker",1,"dryobates_arizonae.csv",TRUE
+"avibase-0BFCAE79","Leuconotopicus borealis","Red-cockaded Woodpecker",1,"dryobates_borealis.csv",TRUE
+"avibase-9D06AF89","Leuconotopicus villosus","Hairy Woodpecker",1,"dryobates_villosus.csv",TRUE
+"avibase-6CDC3C9C","Leucophaeus atricilla","Laughing Gull",1,"Leucophaeus_atricilla_EP_IH.csv",TRUE
+"avibase-57C93A74","Leucophaeus pipixcan","Franklin's Gull",1,"Leucophaeus_pipixcan_IH_EP.csv",TRUE
+"avibase-A8F0BE19","Leucosticte atrata","Black Rosy Finch",1,"Leucosticte_atrata_EP_IH.csv",TRUE
+"avibase-0B90527D","Leucosticte australis","Brown-capped Rosy Finch",1,"Leucosticte_australis_AH_EP.csv",TRUE
+"avibase-029491CD","Leucosticte tephrocotis","Grey-crowned Rosy Finch",1,"Leucosticte_tephrocotis_EP_IH.csv",TRUE
+"avibase-4A3B2CFF","Limnodromus griseus","Short-billed Dowitcher",1,"Limnodromus_griseus_IH_EP.csv",TRUE
+"avibase-CB343E43","Limnodromus scolopaceus","Long-billed Dowitcher",1,"Limnodromus_scolopaceus_GD_EP.csv",TRUE
+"avibase-D3624203","Limnothlypis swainsonii","Swainson's Warbler",1,"Limnothlypis_swainsonii_EP_IH.csv",TRUE
+"avibase-249AE8DF","Limosa fedoa","Marbled Godwit",1,"Limosa_fedoa_IH_EP.csv",TRUE
+"avibase-93013964","Limosa haemastica","Hudsonian Godwit",1,"Limosa_haemastica_EP_IH.csv",TRUE
+"avibase-9A684C99","Limosa lapponica","Bar-tailed Godwit",1,"Limosa_lapponica_EP_IH.csv",TRUE
+"avibase-6D4F72B1","Lonchura punctulata","Scaly-breasted Munia",1,"Lonchura_punctulata_CR_PLZ_EP.csv",TRUE
+"avibase-60E6081E","Lophodytes cucullatus","Hooded Merganser",1,"lophodytes_cucullatus.csv",TRUE
+"avibase-135564AA","Loxia curvirostra","Red Crossbill",1,"loxia_curvirostra.csv",TRUE
+"avibase-80C297E6","Loxia leucoptera","Two-barred Crossbill",1,"Loxia_leucoptera_EP_IH.csv",TRUE
+"avibase-5627C990","Loxia sinesciuris","Cassia Crossbill",1,"Loxia_sinesciuris_GD_EP.csv",TRUE
+"avibase-AFD6FD81","Luscinia svecica","Bluethroat",1,"Luscinia_svecica_GD_EP.csv",TRUE
+"avibase-D201EB72","Mareca americana","American Wigeon",1,"Mareca_americana_EP.csv",TRUE
+"avibase-15EE0D36","Mareca penelope","Eurasian Wigeon",1,"Mareca_penelope_IH_EP.csv",TRUE
+"avibase-C235A4D7","Mareca strepera","Gadwall",1,"Mareca_strepera_EP.csv",TRUE
+"avibase-3558066B","Megaceryle alcyon","Belted Kingfisher",1,"megaceryle_alcyon.csv",TRUE
+"avibase-5EFB075F","Megaceryle torquata","Ringed Kingfisher",1,"Megaceryle_torquata_AH_EP.csv",TRUE
+"avibase-A69062C8","Megascops asio","Eastern Screech Owl",1,"megascops_asio.csv",TRUE
+"avibase-89F8B6F5","Megascops kennicottii","Western Screech Owl",1,"megascops_kennicottii.csv",TRUE
+"avibase-2E2B24EB","Megascops trichopsis","Whiskered Screech Owl",1,"megascops_trichopsis.csv",TRUE
+"avibase-88C719E5","Melanerpes aurifrons","Golden-fronted Woodpecker",1,"melanerpes_aurifrons_IH_EP.csv",TRUE
+"avibase-078557F2","Melanerpes carolinus","Red-bellied Woodpecker",1,"melanerpes_carolinus_PLZ_JZ_EP.csv",TRUE
+"avibase-448D91B7","Melanerpes erythrocephalus","Red-headed Woodpecker",1,"melanerpes_erythrocephalus.csv",TRUE
+"avibase-7E327303","Melanerpes formicivorus","Acorn Woodpecker",1,"melanerpes_formicivorus_IH_EP.csv",TRUE
+"avibase-E7C9A1F5","Melanerpes lewis","Lewis's Woodpecker",1,"melanerpes_lewis_IH_EP.csv",TRUE
+"avibase-377525FA","Melanerpes uropygialis","Gila Woodpecker",1,"Melanerpes_uropygialis_JZ_EP.csv",TRUE
+"avibase-B7B1A5DD","Melanitta americana","Black Scoter",1,"Melanitta_americana_AH_EP.csv",TRUE
+"avibase-4800D6B6","Melanitta deglandi","White-winged Scoter",1,"Melanitta_deglandi_IH_EP.csv",TRUE
+"avibase-624078BA","Melanitta perspicillata","Surf Scoter",1,"melanitta_perspicillata.csv",TRUE
+"avibase-9C5ED06A","Meleagris gallopavo","Wild Turkey",1,"Meleagris_gallopavo_EP_IH.csv",TRUE
+"avibase-4E192262","Melospiza georgiana","Swamp Sparrow",1,"Melospiza_georgiana_EP_IH.csv",TRUE
+"avibase-AF49F890","Melospiza lincolnii","Lincoln's Sparrow",1,"Melospiza_lincolnii_EP_IH.csv",TRUE
+"avibase-A5F09E05","Melospiza melodia","Song Sparrow",1,"Melospiza_melodia_EP_IH.csv",TRUE
+"avibase-2C9B6D93","Melozone aberti","Abert's Towhee",1,"Melozone_aberti_EP_IH.csv",TRUE
+"avibase-B745D852","Melozone crissalis","California Towhee",1,"Melozone_crissalis_EP_IH.csv",TRUE
+"avibase-FE69A9C4","Melozone fusca","Canyon Towhee",1,"Melozone_fusca_EP_IH.csv",TRUE
+"avibase-407E2CA8","Mergus merganser","Common Merganser",1,"mergus_merganser.csv",TRUE
+"avibase-8DB64266","Mergus serrator","Red-breasted Merganser",1,"mergus_serrator.csv",TRUE
+"avibase-8217BC4F","Micrastur semitorquatus","Collared Forest Falcon",1,"Micrastur_semitorquatus_AF.csv",TRUE
+"avibase-D74BA965","Micrathene whitneyi","Elf Owl",1,"micrathene_whitneyi.csv",TRUE
+"avibase-7EFF698D","Mimus polyglottos","Northern Mockingbird",1,"mimus_polyglottos.csv",TRUE
+"avibase-4D207AF6","Mniotilta varia","Black-and-white Warbler",1,"mniotilta_varia.csv",TRUE
+"avibase-EAEEA093","Molothrus aeneus","Bronzed Cowbird",1,"molothrus_aeneus_EP_IH.csv",TRUE
+"avibase-1E1AB415","Molothrus ater","Brown-headed Cowbird",1,"molothrus_ater_EP_IH.csv",TRUE
+"avibase-AA779804","Molothrus bonariensis","Shiny Cowbird",1,"Molothrus_bonariensis_EP_IH.csv",TRUE
+"avibase-534FB490","Morus bassanus","Northern Gannet",1,"Morus_bassanus_AH_EP.csv",TRUE
+"avibase-5487B650","Motacilla tschutschensis","Eastern Yellow Wagtail",1,"Motacilla_tschutschensis_IH_EP.csv",TRUE
+"avibase-5459228D","Myadestes townsendi","Townsend's Solitaire",1,"Myadestes_townsendi_EP_IH.csv",TRUE
+"avibase-19196211","Mycteria americana","Wood Stork",1,"Mycteria_americana_CR_EP.csv",TRUE
+"avibase-E0A04985","Myiarchus cinerascens","Ash-throated Flycatcher",1,"myiarchus_cinerascens.csv",TRUE
+"avibase-8D6D5F2B","Myiarchus crinitus","Great Crested Flycatcher",1,"myiarchus_crinitus.csv",TRUE
+"avibase-3D57A982","Myiarchus tuberculifer","Dusky-capped Flycatcher",1,"Myiarchus_tuberculifer_EP_IH.csv",TRUE
+"avibase-FC9E06A0","Myiarchus tyrannulus","Brown-crested Flycatcher",1,"myiarchus_tyrannulus.csv",TRUE
+"avibase-3255D987","Myioborus pictus","Painted Whitestart",1,"Myioborus_pictus_EP_IH.csv",TRUE
+"avibase-9DBB70D5","Myiodynastes luteiventris","Sulphur-bellied Flycatcher",1,"Myiodynastes_luteiventris_EP_IH.csv",TRUE
+"avibase-35810386","Myiopsitta monachus","Monk Parakeet",1,"Myiopsitta_monachus_EP_IH.csv",TRUE
+"avibase-3AC46C54","Nannopterum auritum","Double-crested Cormorant",1,"Nannopterum_auritum_EP_IH.csv",TRUE
+"avibase-56036504","Nannopterum brasilianum","Neotropic Cormorant",1,"Nannopterum_brasilianum_GD_EP.csv",TRUE
+"avibase-C757BD95","Nannus hiemalis","Winter Wren",1,"Troglodytes_hiemalis_EP_IH.csv",TRUE
+"avibase-CF5B7A9D","Nannus pacificus","Pacific Wren",1,"Troglodytes_pacificus_EP_IH.csv",TRUE
+"avibase-98C6F885","Nomonyx dominicus","Masked Duck",2,"Nomonyx_dominicus_GD_EP.csv; Nomonyx_dominicus_MA.csv",TRUE
+"avibase-D1FC2D6B","Nucifraga columbiana","Clark's Nutcracker",1,"Nucifraga_columbiana_EP_IH.csv",TRUE
+"avibase-5284C27B","Numenius americanus","Long-billed Curlew",1,"Numenius_americanus_GD_EP.csv",TRUE
+"avibase-4D844D5E","Numenius hudsonicus","Hudsonian Whimbrel",1,"Numenius_hudsonicus_LM.csv",TRUE
+"avibase-2507326E","Numenius tahitiensis","Bristle-thighed Curlew",1,"Numenius_tahitiensis_EP_IH.csv",TRUE
+"avibase-C6772490","Nyctanassa violacea","Yellow-crowned Night Heron",1,"Nyctanassa_violacea_CR_EP.csv",TRUE
+"avibase-6BB94D7E","Nycticorax nycticorax","Black-crowned Night Heron",1,"Nycticorax_nycticorax_EP_IH.csv",TRUE
+"avibase-F2CB69EC","Nyctidromus albicollis","Pauraque",1,"Nyctidromus_albicollis_EP_IH.csv",TRUE
+"avibase-D295D249","Oceanites oceanicus","Wilson's Storm Petrel",1,"Oceanites_oceanicus_LM.csv",TRUE
+"avibase-DF526047","Oenanthe oenanthe","Northern Wheatear",1,"Oenanthe_oenanthe_EP_IH.csv",TRUE
+"avibase-BEE4F34A","Onychoprion aleuticus","Aleutian Tern",1,"Onychoprion_aleuticus_IH_EP.csv",TRUE
+"avibase-E6518B9D","Onychoprion anaethetus","Bridled Tern",1,"Onychoprion_anaethetus_MA.csv",TRUE
+"avibase-3E7F825D","Onychoprion fuscatus","Sooty Tern",1,"Onychoprion_fuscatus_AF_IH.csv",TRUE
+"avibase-0B23929D","Oporornis agilis","Connecticut Warbler",1,"Oporornis_agilis_GD_EP.csv",TRUE
+"avibase-171E91FF","Oreortyx pictus","Mountain Quail",1,"oreortyx_pictus.csv",TRUE
+"avibase-F6DF700B","Oreoscoptes montanus","Sage Thrasher",1,"Oreoscoptes_montanus_AH_EP.csv",TRUE
+"avibase-F4F49CCB","Ortalis vetula","Plain Chachalaca",2,"Ortalis_vetula.csv; Ortalis_vetula_EP_LB.csv",TRUE
+"avibase-DF1E2A1D","Oxyura jamaicensis","Ruddy Duck",1,"Oxyura_jamaicensis_IH_EP.csv",TRUE
+"avibase-D7CCEB96","Pachyramphus aglaiae","Rose-throated Becard",1,"Pachyramphus_aglaiae_IH_EP.csv",TRUE
+"avibase-FED91A1F","Pagophila eburnea","Ivory Gull",1,"Pagophila_eburnea_LM.csv",TRUE
+"avibase-1327AC55","Pandion haliaetus","Osprey",1,"pandion_haliaetus.csv",TRUE
+"avibase-FBED1927","Parabuteo unicinctus","Harris's Hawk",1,"parabuteo_unicinctus.csv",TRUE
+"avibase-7AB0F3A4","Parkesia motacilla","Louisiana Waterthrush",1,"Parkesia_motacilla_CR_EP.csv",TRUE
+"avibase-709AF716","Parkesia noveboracensis","Northern Waterthrush",1,"Parkesia_noveboracensis_AH_EP.csv",TRUE
+"avibase-240E3390","Passer domesticus","House Sparrow",1,"passer_domesticus.csv",TRUE
+"avibase-C22FBF8D","Passer montanus","Eurasian Tree Sparrow",1,"Passer_montanus_IH_EP.csv",TRUE
+"avibase-31CE00C7","Passerculus sandwichensis","Savannah Sparrow",1,"Passerculus_sandwichensis_EP_IH.csv",TRUE
+"avibase-3A7B1F59","Passerella iliaca","Fox Sparrow",1,"Passerella_iliaca_AH_EP.csv",TRUE
+"avibase-9F67F3AF","Passerina amoena","Lazuli Bunting",1,"Passerina_amoena_PLZ_EP.csv",TRUE
+"avibase-A7A75EA1","Passerina caerulea","Blue Grosbeak",1,"Passerina_caerulea_PLZ_EP_IH.csv",TRUE
+"avibase-0BDB87DE","Passerina ciris","Painted Bunting",1,"Passerina_ciris_CR_EP.csv",TRUE
+"avibase-043F337A","Passerina cyanea","Indigo Bunting",1,"Passerina_cyanea_PLZ_EP.csv",TRUE
+"avibase-1680EFDE","Passerina versicolor","Varied Bunting",1,"Passerina_versicolor_PLZ_EP.csv",TRUE
+"avibase-31ACA998","Patagioenas fasciata","Band-tailed Pigeon",1,"Patagioenas_fasciata_EP_IH.csv",TRUE
+"avibase-F8174D40","Patagioenas flavirostris","Red-billed Pigeon",1,"Patagioenas_flavirostris_EP_IH.csv",TRUE
+"avibase-5F571C8A","Patagioenas leucocephala","White-crowned Pigeon",1,"Patagioenas_leucocephala_IH_EP.csv",TRUE
+"avibase-A8C34DC9","Pavo cristatus","Indian Peafowl",1,"Pavo_cristatus_AH_EP.csv",TRUE
+"avibase-E9DF118E","Pelagodroma marina","White-faced Storm Petrel",1,"Pelagodroma_marina_LM.csv",TRUE
+"avibase-866903B9","Pelecanus erythrorhynchos","American White Pelican",2,"Pelecanus_erythrorhynchos_IH_EP.csv; pelecanus_erythrorhynchos_LM.csv",TRUE
+"avibase-F59AB6B3","Pelecanus occidentalis","Brown Pelican",1,"Pelecanus_occidentalis_IH_EP.csv",TRUE
+"avibase-C013A20E","Perdix perdix","Grey Partridge",1,"Perdix_perdix.csv",TRUE
+"avibase-69A6E32F","Perisoreus canadensis","Canada Jay",1,"perisoreus_canadensis.csv",TRUE
+"avibase-79A1EDEC","Petrochelidon fulva","Cave Swallow",1,"Petrochelidon_fulva_EP_IH.csv",TRUE
+"avibase-F5C181CA","Petrochelidon pyrrhonota","American Cliff Swallow",1,"petrochelidon_pyrrhonota.csv",TRUE
+"avibase-DAD22BB6","Peucaea aestivalis","Bachman's Sparrow",1,"Peucaea_aestivalis_CR_EP.csv",TRUE
+"avibase-F4C9CD76","Peucaea botterii","Botteri's Sparrow",1,"Peucaea_botterii_EP_IH.csv",TRUE
+"avibase-FC84F301","Peucaea carpalis","Rufous-winged Sparrow",1,"Peucaea_carpalis_AH_EP.csv",TRUE
+"avibase-B58AFD6E","Peucaea cassinii","Cassin's Sparrow",1,"peucaea_cassinii.csv",TRUE
+"avibase-9D945327","Peucedramus taeniatus","Olive Warbler",1,"Peucedramus_taeniatus_IH_EP.csv",TRUE
+"avibase-7EE005BD","Phaethon aethereus","Red-billed Tropicbird",1,"Phaethon_aethereus_GD_EP.csv",TRUE
+"avibase-1D07B501","Phaethon lepturus","White-tailed Tropicbird",1,"Phaethon_lepturus_LM.csv",TRUE
+"avibase-BD929CBC","Phainopepla nitens","Phainopepla",1,"Phainopepla_nitens_IH_EP.csv",TRUE
+"avibase-3DF5C587","Phalacrocorax carbo","Great Cormorant",1,"Phalacrocorax_carbo_AH_EP.csv",TRUE
+"avibase-D621FFC6","Phalaenoptilus nuttallii","Common Poorwill",1,"Phalaenoptilus_nuttallii_EP_IH.csv",TRUE
+"avibase-18A19380","Phalaropus fulicarius","Red Phalarope",1,"Phalaropus_fulicarius_EP.csv",TRUE
+"avibase-E6F3BA54","Phalaropus lobatus","Red-necked Phalarope",1,"Phalaropus_lobatus_EP_IH.csv",TRUE
+"avibase-667C6969","Phalaropus tricolor","Wilson's Phalarope",1,"Phalaropus_tricolor_EP_IH.csv",TRUE
+"avibase-2FA39DCD","Phasianus colchicus","Common Pheasant",1,"Phasianus_colchicus.csv",TRUE
+"avibase-7C2FCB13","Pheucticus ludovicianus","Rose-breasted Grosbeak",1,"Pheucticus_ludovicianus_EP_IH.csv",TRUE
+"avibase-824361E5","Pheucticus melanocephalus","Black-headed Grosbeak",1,"Pheucticus_melanocephalus_EP_IH.csv",TRUE
+"avibase-B5565AD8","Phoebastria albatrus","Short-tailed Albatross",1,"Phoebastria_albatrus_LM.csv",TRUE
+"avibase-98FB6D4B","Phoebastria immutabilis","Laysan Albatross",1,"Phoebastria_immutabilis_LM.csv",TRUE
+"avibase-EE8ECB1D","Phoebastria nigripes","Black-footed Albatross",1,"Phoebastria_nigripes_LM.csv",TRUE
+"avibase-E3FF6313","Phoenicopterus ruber","American Flamingo",2,"Phoenicopterus_ruber_CR.csv; Phoenicopterus_ruber_CR_EP.csv",TRUE
+"avibase-ECFC7E6C","Phylloscopus borealis","Arctic Warbler",2,"Phylloscopus_borealis_CR.csv; Phylloscopus_borealis_CR_EP.csv",TRUE
+"avibase-640D71AA","Pica hudsonia","Black-billed Magpie",1,"Pica_hudsonia_EP_IH.csv",TRUE
+"avibase-538A9CA7","Pica nuttallii","Yellow-billed Magpie",1,"pica_nuttalli.csv",TRUE
+"avibase-6BDADC9C","Picoides arcticus","Black-backed Woodpecker",1,"picoides_arcticus.csv",TRUE
+"avibase-6D2680D0","Picoides dorsalis","American Three-toed Woodpecker",1,"picoides_dorsalis_IH.csv",TRUE
+"avibase-83AC4DAD","Pinicola enucleator","Pine Grosbeak",1,"pinicola_enucleator.csv",TRUE
+"avibase-45D829B3","Pipilo chlorurus","Green-tailed Towhee",1,"Pipilo_chlorurus_EP_IH.csv",TRUE
+"avibase-6090278A","Pipilo erythrophthalmus","Eastern Towhee",1,"Pipilo_erythrophthalmus_EP_IH.csv",TRUE
+"avibase-58E25701","Pipilo maculatus","Spotted Towhee",1,"Pipilo_maculatus_EP_IH.csv",TRUE
+"avibase-083E787F","Piranga flava","Hepatic Tanager",1,"Piranga_flava_EP_IH.csv",TRUE
+"avibase-0ADA5F17","Piranga ludoviciana","Western Tanager",1,"Piranga_ludoviciana_EP_IH.csv",TRUE
+"avibase-42101632","Piranga olivacea","Scarlet Tanager",1,"Piranga_olivacea_EP_IH.csv",TRUE
+"avibase-891798D9","Piranga rubra","Summer Tanager",1,"Piranga_rubra_EP_IH.csv",TRUE
+"avibase-9C883C7B","Pitangus sulphuratus","Great Kiskadee",1,"Pitangus_sulphuratus_EP_IH.csv",TRUE
+"avibase-70924157","Platalea ajaja","Roseate Spoonbill",1,"Platalea_ajaja_EP_IH.csv",TRUE
+"avibase-85BA79C0","Plectrophenax hyperboreus","McKay's Bunting",1,"Plectrophenax_hyperboreus_MA_IH.csv",TRUE
+"avibase-9BEBC025","Plectrophenax nivalis","Snow Bunting",1,"Plectrophenax_nivalis_EP_IH.csv",TRUE
+"avibase-FD2B0309","Plegadis chihi","White-faced Ibis",1,"Plegadis_chihi_EP_IH.csv",TRUE
+"avibase-D4540F88","Plegadis falcinellus","Glossy Ibis",1,"Plegadis_falcinellus_EP_IH.csv",TRUE
+"avibase-2143A852","Pluvialis dominica","American Golden Plover",1,"Pluvialis_dominica_EP_IH.csv",TRUE
+"avibase-07C11CF3","Pluvialis fulva","Pacific Golden Plover",1,"Pluvialis_fulva_EP_IH.csv",TRUE
+"avibase-27903EF7","Pluvialis squatarola","Grey Plover",1,"Pluvialis_squatarola_EP_IH.csv",TRUE
+"avibase-018B3169","Podiceps auritus","Horned Grebe",1,"Podiceps_auritus_CR_EP.csv",TRUE
+"avibase-1CBD2CED","Podiceps grisegena","Red-necked Grebe",1,"Podiceps_grisegena.csv",TRUE
+"avibase-32DCEC14","Podiceps nigricollis","Black-necked Grebe",1,"Podiceps_nigricollis_EP_IH.csv",TRUE
+"avibase-9A8E55D0","Podilymbus podiceps","Pied-billed Grebe",1,"Podilymbus_podiceps_EP.csv",TRUE
+"avibase-B1F0CC82","Poecile atricapillus","Black-capped Chickadee",1,"poecile_atricapillus.csv",TRUE
+"avibase-F941AAD3","Poecile carolinensis","Carolina Chickadee",1,"poecile_carolinensis.csv",TRUE
+"avibase-67504FA2","Poecile cinctus","Grey-headed Chickadee",1,"Poecile_cinctus_EP_CR.csv",TRUE
+"avibase-DE0971C1","Poecile gambeli","Mountain Chickadee",1,"poecile_gambeli.csv",TRUE
+"avibase-68887DE7","Poecile hudsonicus","Boreal Chickadee",1,"poecile_hudsonicus.csv",TRUE
+"avibase-FF592882","Poecile rufescens","Chestnut-backed Chickadee",1,"poecile_rufescens.csv",TRUE
+"avibase-E0270E9E","Poecile sclateri","Mexican Chickadee",1,"poecile_sclateri.csv",TRUE
+"avibase-A15C5071","Polioptila caerulea","Blue-grey Gnatcatcher",1,"polioptila_caerulea.csv",TRUE
+"avibase-A0015FD7","Polioptila californica","California Gnatcatcher",1,"Polioptila_californica_IH_EP.csv",TRUE
+"avibase-C05CE29C","Polioptila melanura","Black-tailed Gnatcatcher",1,"Polioptila_melanura_IH_EP.csv",TRUE
+"avibase-A6C81FC1","Polioptila nigriceps","Black-capped Gnatcatcher",1,"Polioptila_nigriceps_AF.csv",TRUE
+"avibase-BA07D016","Polysticta stelleri","Steller's Eider",1,"Polysticta_stelleri_IH_EP.csv",TRUE
+"avibase-3647E146","Pooecetes gramineus","Vesper Sparrow",1,"Pooecetes_gramineus_EP_IH.csv",TRUE
+"avibase-72A4F8EB","Porphyrio martinica","Purple Gallinule",1,"Porphyrio_martinica_GD_EP.csv",TRUE
+"avibase-AC1E791E","Porphyrio porphyrio","Purple Swamphen",1,"Porphyrio_porphyrio_CR_EP_IH.csv",TRUE
+"avibase-2CC21529","Porzana carolina","Sora",1,"Porzana_carolina_EP_IH.csv",TRUE
+"avibase-ACB9D1C6","Progne subis","Purple Martin",1,"progne_subis.csv",TRUE
+"avibase-4D08EE7E","Protonotaria citrea","Prothonotary Warbler",1,"protonotaria_citrea.csv",TRUE
+"avibase-AE37ED4D","Psaltriparus minimus","American Bushtit",1,"psaltriparus_minimus.csv",TRUE
+"avibase-1BF907B6","Psiloscops flammeolus","Flammulated Owl",1,"Psiloscops_flammeolus_EP_PLZ.csv",TRUE
+"avibase-12E354E2","Psittacara erythrogenys","Red-masked Parakeet",1,"Psittacara_erythrogenys_LM.csv",TRUE
+"avibase-67D6698A","Psittacara holochlorus","Green Parakeet",1,"Psittacara_holochlorus_CR_PLZ.csv",TRUE
+"avibase-8DE71518","Psittacara mitratus","Mitred Parakeet",1,"Psittacara_mitratus_LM.csv",TRUE
+"avibase-6B1CFC3C","Psittacula krameri","Rose-ringed Parakeet",1,"Psittacula_krameri_GD_EP.csv",TRUE
+"avibase-5C61DD1B","Pterodroma cookii","Cook's Petrel",1,"Pterodroma_cookii_LM.csv",TRUE
+"avibase-DCD73C3A","Pterodroma hasitata","Black-capped Petrel",1,"Pterodroma_hasitata_LM.csv",TRUE
+"avibase-B829AC03","Pterodroma inexpectata","Mottled Petrel",1,"Pterodroma_inexpectata_LM.csv",TRUE
+"avibase-32AC75A8","Pterodroma ultima","Murphy's Petrel",1,"Pterodroma_ultima_LM.csv",TRUE
+"avibase-2CF6D6F6","Ptychoramphus aleuticus","Cassin's Auklet",1,"Ptychoramphus_aleuticus_IH_EP.csv",TRUE
+"avibase-06C36D41","Puffinus lherminieri","Sargasso Shearwater",1,"Puffinus_lherminieri_LM.csv",TRUE
+"avibase-4FC153E1","Puffinus opisthomelas","Black-vented Shearwater",1,"Puffinus_opisthomelas_GD_CR.csv",TRUE
+"avibase-5AEDC002","Puffinus puffinus","Manx Shearwater",1,"Puffinus_puffinus_EP_IH.csv",TRUE
+"avibase-95F3F185","Pycnonotus cafer","Red-vented Bulbul",1,"Pycnonotus_cafer_LM.csv",TRUE
+"avibase-F9E37510","Pycnonotus jocosus","Red-whiskered Bulbul",1,"Pycnonotus_jocosus_LM.csv",TRUE
+"avibase-1456993D","Pyrocephalus rubinus","Vermilion Flycatcher",1,"Pyrocephalus_rubinus_EP_IH.csv",TRUE
+"avibase-EF47E15D","Quiscalus major","Boat-tailed Grackle",1,"Quiscalus_major_IH_EP.csv",TRUE
+"avibase-5CBA3391","Quiscalus mexicanus","Great-tailed Grackle",1,"Quiscalus_mexicanus_IH_EP.csv",TRUE
+"avibase-8BBB3255","Quiscalus quiscula","Common Grackle",1,"Quiscalus_quiscula_JZ_EP.csv",TRUE
+"avibase-E893F98D","Rallus crepitans","Clapper Rail",1,"Rallus_crepitans_EP_IH.csv",TRUE
+"avibase-0BB84341","Rallus elegans","King Rail",1,"Rallus_elegans_GD_EP.csv",TRUE
+"avibase-87705CC4","Rallus limicola","Virginia Rail",1,"Rallus_limicola_EP_IH.csv",TRUE
+"avibase-4185F617","Rallus obsoletus","Ridgway's Rail",1,"Rallus_obsoletus_GD_EP.csv",TRUE
+"avibase-824C89C3","Ramosomyia violiceps","Violet-crowned Hummingbird",2,"Ramosomyia_violiceps.csv; Ramosomyia_violiceps_EP_IH.csv",TRUE
+"avibase-8EB0C1FA","Recurvirostra americana","American Avocet",1,"Recurvirostra_americana_EP_IH.csv",TRUE
+"avibase-154BCCAE","Regulus satrapa","Golden-crowned Kinglet",1,"Regulus_satrapa_EP_IH.csv",TRUE
+"avibase-4CD353D2","Rhodostethia rosea","Ross's Gull",1,"Rhodostethia_rosea_IH_EP.csv",TRUE
+"avibase-61E5A0E3","Rhynchophanes mccownii","Thick-billed Longspur",1,"Rhynchophanes_mccownii_CR_EP.csv",TRUE
+"avibase-94A1C447","Riparia riparia","Sand Martin",1,"riparia_riparia.csv",TRUE
+"avibase-58B576ED","Rissa brevirostris","Red-legged Kittiwake",1,"Rissa_brevirostris_CR_PLZ.csv",TRUE
+"avibase-FB4D08F0","Rissa tridactyla","Black-legged Kittiwake",1,"Rissa_tridactyla_IH_EP.csv",TRUE
+"avibase-6E4430A8","Rostrhamus sociabilis","Snail Kite",1,"Rostrhamus_sociabilis_JZ_EP.csv",TRUE
+"avibase-88AB027C","Rynchops niger","Black Skimmer",1,"Rynchops_niger_EP_IH.csv",TRUE
+"avibase-76DF73A9","Salpinctes obsoletus","Rock Wren",1,"Salpinctes_obsoletus_EP_IH.csv",TRUE
+"avibase-EDCAC4EA","Saucerottia beryllina","Berylline Hummingbird",2,"Saucerottia_ beryllina_AJ.csv; Saucerottia_beryllina_CR_EP.csv",TRUE
+"avibase-B182DED2","Sayornis nigricans","Black Phoebe",1,"Sayornis_nigricans_EP_IH.csv",TRUE
+"avibase-62CA2AF8","Sayornis phoebe","Eastern Phoebe",1,"sayornis_phoebe.csv",TRUE
+"avibase-28669A3D","Sayornis saya","Say's Phoebe",1,"Sayornis_saya_EP_IH.csv",TRUE
+"avibase-F4829920","Scolopax minor","American Woodcock",1,"Scolopax_minor_EP_IH.csv",TRUE
+"avibase-CEA5B6AA","Seiurus aurocapilla","Ovenbird",1,"Seiurus_aurocapilla_JZ_EP.csv",TRUE
+"avibase-5816834E","Selasphorus calliope","Calliope Hummingbird",1,"selasphorus_calliope.csv",TRUE
+"avibase-AFBD5A5F","Selasphorus platycercus","Broad-tailed Hummingbird",1,"selasphorus_platycercus.csv",TRUE
+"avibase-1E1B6D19","Selasphorus rufus","Rufous Hummingbird",1,"selasphorus_rufus.csv",TRUE
+"avibase-C25794D5","Selasphorus sasin","Allen's Hummingbird",1,"Selasphorus_sasin_EP_IH.csv",TRUE
+"avibase-B64C749B","Setophaga aestiva","American Yellow Warbler",1,"Setophaga_aestiva_LM.csv",TRUE
+"avibase-41062654","Setophaga americana","Northern Parula",1,"Setophaga_americana_EP_IH.csv",TRUE
+"avibase-67B455A7","Setophaga caerulescens","Black-throated Blue Warbler",1,"Setophaga_caerulescens_EP_IH.csv",TRUE
+"avibase-10C601D3","Setophaga castanea","Bay-breasted Warbler",2,"setophaga_castanea.csv; Setophaga_castanea_LM.csv",TRUE
+"avibase-D00EC2C9","Setophaga cerulea","Cerulean Warbler",1,"setophaga_cerulea.csv",TRUE
+"avibase-8A35BFD6","Setophaga chrysoparia","Golden-cheeked Warbler",1,"Setophaga_chrysoparia_EP_IH.csv",TRUE
+"avibase-15EB3000","Setophaga citrina","Hooded Warbler",1,"Setophaga_citrina_EP_IH.csv",TRUE
+"avibase-BC5A9498","Setophaga coronata","Yellow-rumped Warbler",1,"Setophaga_coronata_EP_IH.csv",TRUE
+"avibase-E36325FA","Setophaga discolor","Prairie Warbler",1,"Setophaga_discolor_EP_IH.csv",TRUE
+"avibase-136451CF","Setophaga dominica","Yellow-throated Warbler",1,"Setophaga_dominica_EP_IH.csv",TRUE
+"avibase-4168AF09","Setophaga fusca","Blackburnian Warbler",1,"Setophaga_fusca_EP_IH.csv",TRUE
+"avibase-946DCF53","Setophaga graciae","Grace's Warbler",1,"Setophaga_graciae_CR_EP.csv",TRUE
+"avibase-B9A2B7CC","Setophaga kirtlandii","Kirtland's Warbler",1,"Setophaga_kirtlandii_EP_IH.csv",TRUE
+"avibase-1E82CE1E","Setophaga magnolia","Magnolia Warbler",1,"Setophaga_magnolia_EP_IH.csv",TRUE
+"avibase-6B7A93C5","Setophaga nigrescens","Black-throated Grey Warbler",1,"Setophaga_nigrescens_EP_IH.csv",TRUE
+"avibase-0EB07C12","Setophaga occidentalis","Hermit Warbler",1,"Setophaga_occidentalis_CR_EP.csv",TRUE
+"avibase-4AAEF549","Setophaga palmarum","Palm Warbler",1,"setophaga_palmarum.csv",TRUE
+"avibase-7AB1229B","Setophaga pensylvanica","Chestnut-sided Warbler",1,"Setophaga_pensylvanica_EP_IH.csv",TRUE
+"avibase-6C439FF4","Setophaga petechia","Mangrove Warbler",1,"Setophaga_petechia_LM.csv",TRUE
+"avibase-6283E61E","Setophaga pinus","Pine Warbler",1,"Setophaga_pinus_EP_IH.csv",TRUE
+"avibase-4926BC8C","Setophaga pitiayumi","Tropical Parula",1,"Setophaga_pitiayumi_EP_IH.csv",TRUE
+"avibase-BED38F50","Setophaga ruticilla","American Redstart",1,"setophaga_ruticilla.csv",TRUE
+"avibase-544A5E6B","Setophaga striata","Blackpoll Warbler",1,"Setophaga_striata_EP_IH.csv",TRUE
+"avibase-DB20CB6B","Setophaga tigrina","Cape May Warbler",1,"Setophaga_tigrina_EP_IH.csv",TRUE
+"avibase-F6C6C3F7","Setophaga townsendi","Townsend's Warbler",1,"Setophaga_townsendi_JZ_EP.csv",TRUE
+"avibase-9FFEDE99","Setophaga virens","Black-throated Green Warbler",1,"setophaga_virens.csv",TRUE
+"avibase-97B870B4","Sialia currucoides","Mountain Bluebird",1,"sialia_currucoides.csv",TRUE
+"avibase-AC2B812A","Sialia mexicana","Western Bluebird",1,"sialia_mexicana.csv",TRUE
+"avibase-A8347C7D","Sialia sialis","Eastern Bluebird",1,"sialia_sialis.csv",TRUE
+"avibase-0716A71C","Sitta canadensis","Red-breasted Nuthatch",1,"sitta_canadensis.csv",TRUE
+"avibase-19CCBBD2","Sitta carolinensis","White-breasted Nuthatch",1,"sitta_carolinensis.csv",TRUE
+"avibase-AD7F307B","Sitta pusilla","Brown-headed Nuthatch",1,"sitta_pusilla.csv",TRUE
+"avibase-BD0914CB","Sitta pygmaea","Pygmy Nuthatch",1,"sitta_pygmaea.csv",TRUE
+"avibase-7D8BF5CC","Somateria fischeri","Spectacled Eider",1,"Somateria_fischeri_IH_EP.csv",TRUE
+"avibase-B77377EE","Somateria mollissima","Common Eider",1,"Somateria_mollissima_JZ_EP.csv",TRUE
+"avibase-F3D74914","Somateria spectabilis","King Eider",1,"Somateria_spectabilis_GD_EP.csv",TRUE
+"avibase-ED4CE8E7","Spatula clypeata","Northern Shoveler",1,"Spatula_clypeata_GD_EP.csv",TRUE
+"avibase-0E599E6C","Spatula cyanoptera","Cinnamon Teal",1,"Spatula_cyanoptera_EP.csv",TRUE
+"avibase-90E2543E","Spatula discors","Blue-winged Teal",1,"Spatula_discors_EP.csv",TRUE
+"avibase-20F4B01D","Sphyrapicus nuchalis","Red-naped Sapsucker",1,"sphyrapicus_nuchalis_IH_EP.csv",TRUE
+"avibase-52F63879","Sphyrapicus ruber","Red-breasted Sapsucker",1,"sphyrapicus_ruber_IH_EP.csv",TRUE
+"avibase-28A4DA76","Sphyrapicus thyroideus","Williamson's Sapsucker",1,"sphyrapicus_thyroideus_IH_EP.csv",TRUE
+"avibase-9BE68BD3","Sphyrapicus varius","Yellow-bellied Sapsucker",1,"sphyrapicus_varius_IH_EP.csv",TRUE
+"avibase-C8EF4F36","Spilopelia chinensis","Spotted Dove",1,"Spilopelia_chinensis_EP_IH.csv",TRUE
+"avibase-C27D9E26","Spinus lawrencei","Lawrence's Goldfinch",1,"Spinus_lawrencei_EP_IH.csv",TRUE
+"avibase-B48335B1","Spinus pinus","Pine Siskin",1,"Spinus_pinus_EP_IH.csv",TRUE
+"avibase-CD5C21CA","Spinus psaltria","Lesser Goldfinch",1,"Spinus_psaltria_EP_IH.csv",TRUE
+"avibase-C9ABA616","Spinus tristis","American Goldfinch",1,"Spinus_tristis_JZ_EP.csv",TRUE
+"avibase-592E58CE","Spiza americana","Dickcissel",1,"Spiza_americana_CR_EP.csv",TRUE
+"avibase-ECC32BD0","Spizella atrogularis","Black-chinned Sparrow",1,"Spizella_atrogularis_AH_EP.csv",TRUE
+"avibase-29967541","Spizella breweri","Brewer's Sparrow",1,"Spizella_breweri_EP_IH.csv",TRUE
+"avibase-486265CF","Spizella pallida","Clay-colored Sparrow",1,"Spizella_pallida_AH_EP.csv",TRUE
+"avibase-37E9CCDA","Spizella passerina","Chipping Sparrow",1,"Spizella_passerina_EP_IH.csv",TRUE
+"avibase-E23F6DE0","Spizella pusilla","Field Sparrow",1,"Spizella_pusilla_EP_IH.csv",TRUE
+"avibase-2A86F9C9","Spizelloides arborea","American Tree Sparrow",1,"Spizelloides_arborea_EP_IH.csv",TRUE
+"avibase-7ADA5AD0","Sporophila morelleti","Morelet's Seedeater",1,"Sporophila_morelleti_AJ_EP.csv",TRUE
+"avibase-2C1981BB","Stelgidopteryx serripennis","Northern Rough-winged Swallow",1,"Stelgidopteryx_serripennis_EP_IH.csv",TRUE
+"avibase-1D446440","Stercorarius longicaudus","Long-tailed Jaeger",1,"Stercorarius_longicaudus_EP_IH.csv",TRUE
+"avibase-7D1A9D5C","Stercorarius maccormicki","South Polar Skua",1,"Stercorarius_maccormicki_LM.csv",TRUE
+"avibase-39086887","Stercorarius parasiticus","Parasitic Jaeger",1,"Stercorarius_parasiticus_EP_IH.csv",TRUE
+"avibase-7CB8F5B7","Stercorarius pomarinus","Pomarine Jaeger",1,"Stercorarius_pomarinus_CR_EP.csv",TRUE
+"avibase-BB041C6E","Stercorarius skua","Great Skua",1,"Stercorarius_skua_LM.csv",TRUE
+"avibase-74236837","Sterna dougallii","Roseate Tern",1,"Sterna_dougallii_EP_IH.csv",TRUE
+"avibase-D13B9122","Sterna forsteri","Forster's Tern",1,"Sterna_forsteri_CR_EP.csv",TRUE
+"avibase-4D2FF6F1","Sterna hirundo","Common Tern",1,"Sterna_hirundo_EP_IH.csv",TRUE
+"avibase-BDC5CF80","Sterna paradisaea","Arctic Tern",1,"Sterna_paradisaea_JZ_EP.csv",TRUE
+"avibase-BE78E765","Sternula antillarum","Least Tern",1,"Sternula_antillarum_EP_IH.csv",TRUE
+"avibase-0C1EFC9B","Streptopelia decaocto","Eurasian Collared Dove",1,"Streptopelia_decaocto_EP_IH.csv",TRUE
+"avibase-FA36ABE5","Strix nebulosa","Great Grey Owl",1,"Strix_nebulosa_EP_IH.csv",TRUE
+"avibase-9B26D30B","Strix occidentalis","Spotted Owl",1,"strix_occidentalis.csv",TRUE
+"avibase-BDBB04D5","Strix varia","Barred Owl",1,"strix_varia.csv",TRUE
+"avibase-F707BD5F","Sturnella lilianae","Chihuahuan Meadowlark",1,"Sturnella_lilianae_AF_EP.csv",TRUE
+"avibase-8CD66855","Sturnella magna","Eastern Meadowlark",1,"sturnella_magna.csv",TRUE
+"avibase-4A5B4883","Sturnella neglecta","Western Meadowlark",1,"sturnella_neglecta.csv",TRUE
+"avibase-94A44032","Sturnus vulgaris","Common Starling",1,"sturnus_vulgaris.csv",TRUE
+"avibase-AD2B8E99","Sula brewsteri","Cocos Booby",1,"Sula_brewsteri_LM.csv",TRUE
+"avibase-22D1B4A2","Sula dactylatra","Masked Booby",1,"Sula_dactylatra_AH_EP.csv",TRUE
+"avibase-05520B42","Sula leucogaster","Brown Booby",1,"Sula_leucogaster_LM.csv",TRUE
+"avibase-0A4609D1","Sula sula","Red-footed Booby",1,"Sula_sula_AJ.csv",TRUE
+"avibase-C2018A5D","Surnia ulula","Northern Hawk-Owl",1,"surnia_ulula.csv",TRUE
+"avibase-ACA4FEFE","Synthliboramphus antiquus","Ancient Murrelet",1,"Synthliboramphus_antiquus_JZ_EP.csv",TRUE
+"avibase-E04DDBBB","Synthliboramphus craveri","Craveri's Murrelet",2,"Synthliboramphus_craveri_AF.csv; Synthliboramphus_craveri_AJ_IH.csv",TRUE
+"avibase-2A8D086D","Synthliboramphus hypoleucus","Guadalupe Murrelet",1,"Synthliboramphus_hypoleucus_CR_PLZ.csv",TRUE
+"avibase-85FE327B","Synthliboramphus scrippsi","Scripps's Murrelet",1,"Synthliboramphus_scrippsi_CR_PLZ.csv",TRUE
+"avibase-267BDB86","Tachybaptus dominicus","Least Grebe",1,"Tachybaptus_dominicus_IH_EP.csv",TRUE
+"avibase-BBA2F9DF","Tachycineta bicolor","Tree Swallow",1,"tachycineta_bicolor.csv",TRUE
+"avibase-75DC49AD","Tachycineta thalassina","Violet-green Swallow",1,"tachycineta_thalassina.csv",TRUE
+"avibase-AC2DD69D","Tetraogallus himalayensis","Himalayan Snowcock",1,"Tetraogallus_himalayensis_GD_EP.csv",TRUE
+"avibase-3F9E1C51","Thalasseus elegans","Elegant Tern",1,"Thalasseus_elegans_GD_EP.csv",TRUE
+"avibase-719935EF","Thalasseus maximus","Royal Tern",1,"Thalasseus_maximus_IH_EP.csv",TRUE
+"avibase-F7504353","Thalasseus sandvicensis","Sandwich Tern",1,"Thalasseus_sandvicensis_GD_EP.csv",TRUE
+"avibase-603194D3","Thryomanes bewickii","Bewick's Wren",1,"Thryomanes_bewickii_EP_IH.csv",TRUE
+"avibase-CB5469E1","Thryothorus ludovicianus","Carolina Wren",1,"Thryothorus_ludovicianus_EP_IH.csv",TRUE
+"avibase-E866F8FA","Toxostoma bendirei","Bendire's Thrasher",1,"toxostoma_bendirei.csv",TRUE
+"avibase-F4EE41F5","Toxostoma crissale","Crissal Thrasher",1,"Toxostoma_crissale_EP_IH.csv",TRUE
+"avibase-033B53E6","Toxostoma curvirostre","Curve-billed Thrasher",1,"toxostoma_curvirostre.csv",TRUE
+"avibase-6DF504ED","Toxostoma lecontei","LeConte's Thrasher",1,"Toxostoma_lecontei_IH_EP.csv",TRUE
+"avibase-6CB9F53A","Toxostoma longirostre","Long-billed Thrasher",1,"toxostoma_longirostre.csv",TRUE
+"avibase-20748450","Toxostoma redivivum","California Thrasher",1,"toxostoma_redivivum.csv",TRUE
+"avibase-C8F9F2D0","Toxostoma rufum","Brown Thrasher",1,"toxostoma_rufum.csv",TRUE
+"avibase-2C7A2673","Tringa flavipes","Lesser Yellowlegs",1,"Tringa_flavipes_EP_IH.csv",TRUE
+"avibase-13854B6E","Tringa incana","Wandering Tattler",1,"Tringa_incana_CR_EP.csv",TRUE
+"avibase-750C014A","Tringa inornata","Prairie Willet",1,"Tringa_inornata_LM.csv",TRUE
+"avibase-6EB81C98","Tringa melanoleuca","Greater Yellowlegs",1,"Tringa_melanoleuca_EP_IH.csv",TRUE
+"avibase-6D372C9F","Tringa semipalmata","Saltmarsh Willet",1,"Tringa_semipalmata_LM.csv",TRUE
+"avibase-D4A73324","Tringa solitaria","Solitary Sandpiper",1,"Tringa_solitaria_EP_IH.csv",TRUE
+"avibase-A4F5C5C8","Troglodytes aedon","Northern House Wren",1,"troglodytes_aedon.csv",TRUE
+"avibase-CD220856","Trogon ambiguus","Coppery-tailed Trogon",1,"Trogon_ambiguus_LM.csv",TRUE
+"avibase-B337C841","Turdus grayi","Clay-colored Thrush",1,"Turdus_grayi_EP_IH.csv",TRUE
+"avibase-D77E4B41","Turdus migratorius","American Robin",1,"Turdus_migratorius_EP_IH.csv",TRUE
+"avibase-F59448B7","Tympanuchus cupido","Greater Prairie Chicken",1,"Tympanuchus_cupido_EP_IH.csv",TRUE
+"avibase-CFFD1491","Tympanuchus pallidicinctus","Lesser Prairie Chicken",1,"Tympanuchus_pallidicinctus_EP_IH.csv",TRUE
+"avibase-861CBBDA","Tympanuchus phasianellus","Sharp-tailed Grouse",1,"Tympanuchus_phasianellus_EP_IH.csv",TRUE
+"avibase-0A76713F","Tyrannus couchii","Couch's Kingbird",1,"Tyrannus_couchii_EP_IH.csv",TRUE
+"avibase-097B0525","Tyrannus crassirostris","Thick-billed Kingbird",1,"Tyrannus_crassirostris_EP_IH.csv",TRUE
+"avibase-F5388B5E","Tyrannus dominicensis","Grey Kingbird",1,"Tyrannus_dominicensis_IH_EP.csv",TRUE
+"avibase-6F65F82B","Tyrannus forficatus","Scissor-tailed Flycatcher",1,"tyrannus_forficatus.csv",TRUE
+"avibase-BB6B236F","Tyrannus melancholicus","Tropical Kingbird",1,"Tyrannus_melancholicus_IH_EP.csv",TRUE
+"avibase-A2510EF4","Tyrannus savana","Fork-tailed Flycatcher",1,"Tyrannus_savana_IH_EP.csv",TRUE
+"avibase-082D833C","Tyrannus tyrannus","Eastern Kingbird",1,"tyrannus_tyrannus.csv",TRUE
+"avibase-2281F1C7","Tyrannus verticalis","Western Kingbird",1,"Tyrannus_verticalis_EP_IH.csv",TRUE
+"avibase-178B8955","Tyrannus vociferans","Cassin's Kingbird",1,"Tyrannus_vociferans_EP_IH.csv",TRUE
+"avibase-4D590808","Tyto furcata","American Barn Owl",1,"Tyto_furcata_LM.csv",TRUE
+"avibase-39F29B55","Uria aalge","Common Murre",1,"Uria_aalge_EP_IH.csv",TRUE
+"avibase-B70B5840","Uria lomvia","Thick-billed Murre",1,"Uria_lomvia_EP_IH.csv",TRUE
+"avibase-A429B5B8","Urile pelagicus","Pelagic Cormorant",2,"Urile_pelagicus_EP.csv; Urile_pelagicus_EP_IH.csv",TRUE
+"avibase-987A703D","Urile penicillatus","Brandt's Cormorant",1,"Urile_penicillatus_EP_IH.csv",TRUE
+"avibase-05DDE8C1","Urile urile","Red-faced Cormorant",1,"Urile_urile_MA_CR.csv",TRUE
+"avibase-83F326C8","Vermivora chrysoptera","Golden-winged Warbler",1,"Vermivora_chrysoptera_EP_IH.csv",TRUE
+"avibase-B617FE7D","Vermivora cyanoptera","Blue-winged Warbler",1,"Vermivora_cyanoptera_EP_IH.csv",TRUE
+"avibase-F57ECDC5","Vireo altiloquus","Black-whiskered Vireo",1,"Vireo_altiloquus_EP_IH.csv",TRUE
+"avibase-DEFD8414","Vireo atricapilla","Black-capped Vireo",1,"vireo_atricapilla.csv",TRUE
+"avibase-C3168495","Vireo bellii","Bell's Vireo",1,"vireo_bellii.csv",TRUE
+"avibase-EB0CD5DC","Vireo cassinii","Cassin's Vireo",1,"Vireo_cassinii_CR_EP.csv",TRUE
+"avibase-F8DDF6A6","Vireo flavifrons","Yellow-throated Vireo",1,"Vireo_flavifrons_EP_IH.csv",TRUE
+"avibase-6A7F76A7","Vireo flavoviridis","Yellow-green Vireo",1,"Vireo_flavoviridis_CR_PLZ.csv",TRUE
+"avibase-25ACCDC0","Vireo gilvus","Eastern Warbling Vireo",1,"Vireo_gilvus_LM.csv",TRUE
+"avibase-D97F93CC","Vireo griseus","White-eyed Vireo",1,"vireo_griseus.csv",TRUE
+"avibase-1BDF5C00","Vireo huttoni","Hutton's Vireo",1,"vireo_huttoni.csv",TRUE
+"avibase-847717E2","Vireo olivaceus","Red-eyed Vireo",1,"Vireo_olivaceus_EP_IH.csv",TRUE
+"avibase-447A1BA5","Vireo philadelphicus","Philadelphia Vireo",1,"Vireo_philadelphicus_EP_IH.csv",TRUE
+"avibase-1BB9C864","Vireo plumbeus","Plumbeous Vireo",1,"Vireo_plumbeus_EP_IH.csv",TRUE
+"avibase-95DB0943","Vireo solitarius","Blue-headed Vireo",1,"Vireo_solitarius_EP_IH.csv",TRUE
+"avibase-8E6E7C64","Vireo swainsoni","Western Warbling Vireo",1,"Vireo_swainsoni_LM.csv",TRUE
+"avibase-48DBE76D","Vireo vicinior","Grey Vireo",1,"Vireo_vicinior_EP_IH.csv",TRUE
+"avibase-3E2D0C9B","Xanthocephalus xanthocephalus","Yellow-headed Blackbird",1,"Xanthocephalus_xanthocephalus_EP_IH.csv",TRUE
+"avibase-86182656","Xema sabini","Sabine's Gull",1,"Xema_sabini_EP_IH.csv",TRUE
+"avibase-BFBC73AF","Zenaida asiatica","White-winged Dove",1,"zenaida_asiatica.csv",TRUE
+"avibase-00124D98","Zenaida macroura","Mourning Dove",1,"zenaida_macroura.csv",TRUE
+"avibase-39BD9FF2","Zonotrichia albicollis","White-throated Sparrow",2,"Zonotrichia_albicollis_EP.csv; Zonotrichia_albicollis_EP_PLZ.csv",TRUE
+"avibase-BD61BDEC","Zonotrichia atricapilla","Golden-crowned Sparrow",1,"Zonotrichia_atricapilla_EP_PLZ.csv",TRUE
+"avibase-8601A467","Zonotrichia leucophrys","White-crowned Sparrow",1,"zonotrichia_leucophrys.csv",TRUE
+"avibase-DDAF0666","Zonotrichia querula","Harris's Sparrow",1,"Zonotrichia_querula_EP_IH.csv",TRUE
+"avibase-B1AC8066","Zosterops simplex","Swinhoe's White-eye",1,"Zosterops_simplex_CR_EP.csv",TRUE
