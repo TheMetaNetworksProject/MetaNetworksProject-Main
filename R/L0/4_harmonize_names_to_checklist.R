@@ -177,10 +177,16 @@ checklist_load_avilist <- function(
     class = NA_character_,
     order = stringr::str_squish(avilist$Order),
     family = stringr::str_squish(avilist$Family),
-    genus = stringr::word(checklist_name, 1),
-    # genus + species portion, whatever this row's own rank is; NA on a
-    # one-word name
-    species = stringr::word(checklist_name, 1, 2),
+    genus = if_else(
+      checklist_rank %in% c("genus", "species", "subspecies"),
+      word(checklist_name, 1),
+      NA_character_
+    ),
+    species = if_else(
+      checklist_rank %in% c("species", "subspecies"),
+      word(checklist_name, 1, 2),
+      NA_character_
+    ),
     stringsAsFactors = FALSE
   )
 

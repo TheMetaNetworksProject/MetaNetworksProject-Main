@@ -523,7 +523,11 @@ regional_crosswalk <- avilist_with_regions |>
     checklist_family = coalesce(checklist_family, str_squish(Family)),
     checklist_genus = coalesce(
       checklist_genus,
-      word(str_squish(Scientific_name), 1)
+      if_else(
+        checklist_rank %in% c("genus", "species", "subspecies"),
+        word(str_squish(Scientific_name), 1),
+        NA_character_
+      )
     ),
     checklist_species = coalesce(checklist_species, parent_name)
   ) |>

@@ -266,7 +266,7 @@ taxa_carry_forward_avibase_ids <- function(
     # line every pure rename -- the whole Emberiza / Troglodytes /
     # Basileuterus set this tier exists to catch -- would reach the published
     # crosswalk with a NA species code.
-    crosswalk$checklist_species_code[resolved] <- acc$checklist_species_code[
+    crosswalk$checklist_cornell_code[resolved] <- acc$checklist_cornell_code[
       idx
     ]
     crosswalk$checklist_rank[resolved] <- acc$checklist_rank[idx]

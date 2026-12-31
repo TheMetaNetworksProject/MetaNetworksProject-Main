@@ -58,14 +58,17 @@ spp <- bind_rows(
 
 num_total_taxa <- nrow(spp)
 
-#Focal species that appear in the dataset. Species rank only: a subspecies of a
-#focal species counts as focal when an interaction is being kept or dropped, but
-#it is not a focal taxon in its own right.
-total_cac_taxa <- sum(spp$focal & spp$checklist_rank == "species")
+#Focal species that appear in the dataset. "Focal" is the project's own list --
+#established in Canada/Alaska/CONUS AND not manually excluded -- so it is not
+#the same set as the regional checklists', which is why these are named focal
+#rather than cac. Species rank only: a subspecies of a focal species counts as
+#focal when an interaction is being kept or dropped, but it is not a focal taxon
+#in its own right.
+total_focal_spp <- sum(spp$focal & spp$checklist_rank == "species")
 
 #Everything else in the dataset: non-focal taxa at any rank, plus the subspecies
 #of focal species.
-num_non_cac_taxa <- num_total_taxa - total_cac_taxa
+num_non_focal_taxa <- num_total_taxa - total_focal_spp
 
 #The collection gap: focal species that contributed no interactions at all, so
 #they appear on the focal species list but nowhere in the dataset. Counted
@@ -73,38 +76,39 @@ num_non_cac_taxa <- num_total_taxa - total_cac_taxa
 #of the partition above. 8_focal_species_coverage_avilist_datapapers.csv splits
 #this number by cause: no sheet submitted, sheet submitted but empty, or sheet
 #whose records did not survive the pipeline.
-num_focal_no_intxns <- nrow(focal_species) - total_cac_taxa
+num_focal_no_intxns <- sum(!focal_species$checklist_id %in% spp$checklist_id)
 
 
 #### SPECIES COUNTS ####
 
-#Removing hybrids, genera, subspecies and unidentified
+#Species rank only, so genera, subspecies and higher ranks are all left out.
 total_spp <- sum(spp$checklist_rank == "species")
 
 
 #### GENUS/FAMILY LEVEL COUNTS ####
 
-#na.omit() keeps an unassigned family or order from being counted as one of
-#them. AviList leaves checklist_family blank on its order rows, and a taxon
-#recorded at order rank has no family.
-total_fam_cac <- length(unique(na.omit(spp$checklist_family[spp$focal])))
+#The crosswalk leaves each hierarchy column blank above its own rank -- an
+#order row has no family, a family row has no genus -- so na.rm is what stops an
+#unassigned rank being counted as one more family, order or genus.
+#
+#No rank filter is needed on any of the three. A taxon recorded at genus rank
+#("Buteo sp.") carries its own name as its genus and is counted, which is right:
+#the genus is represented in the dataset.
+total_fam_focal <- n_distinct(spp$checklist_family[spp$focal], na.rm = TRUE)
 
-total_fam_non_cac <- length(unique(na.omit(spp$checklist_family))) - total_fam_cac
+total_fam_non_focal <- n_distinct(spp$checklist_family, na.rm = TRUE) -
+  total_fam_focal
 
-total_ord_cac <- length(unique(na.omit(spp$checklist_order[spp$focal])))
+total_ord_focal <- n_distinct(spp$checklist_order[spp$focal], na.rm = TRUE)
 
-total_ord_non_cac <- length(unique(na.omit(spp$checklist_order))) - total_ord_cac
+total_ord_non_focal <- n_distinct(spp$checklist_order, na.rm = TRUE) -
+  total_ord_focal
 
-#checklist_genus is the AviList genus, so no name parsing is needed. It is only
-#a real genus at species and subspecies rank; above that AviList repeats the
-#higher-rank name, hence the rank filter.
-at_or_below_species <- spp$checklist_rank %in% c("species", "subspecies")
+total_gen <- n_distinct(spp$checklist_genus, na.rm = TRUE)
 
-total_gen <- length(unique(spp$checklist_genus[at_or_below_species]))
+total_gen_focal <- n_distinct(spp$checklist_genus[spp$focal], na.rm = TRUE)
 
-total_gen_cac <- length(unique(spp$checklist_genus[at_or_below_species & spp$focal]))
-
-total_gen_non_cac <- total_gen - total_gen_cac
+total_gen_non_focal <- total_gen - total_gen_focal
 
 
 #### INTERACTIONS ####
@@ -118,7 +122,6 @@ summarise_unique_pairs <- function(data) {
                   effect_on_tx2,
                   effect_on_tx1,
                   interaction) %>%
-    filter(!duplicated(.)) %>%
     mutate(
       # Labels taxa pairs by alphabetical order
       taxa_lo = pmin(taxa1_avilist_checklist_id, taxa2_avilist_checklist_id),
@@ -145,13 +148,13 @@ unique_intxns <- summarise_unique_pairs(df)
 
 ## Focal-only interactions. both_taxa_focal is carried by script 7, so the
 ## species list no longer has to be intersected by hand.
-num_intxns_cac <- sum(df$both_taxa_focal)
+num_intxns_focal <- sum(df$both_taxa_focal)
 
-unique_intxns_cac <- df %>%
+unique_intxns_focal <- df %>%
   filter(both_taxa_focal) %>%
   summarise_unique_pairs()
 
-pct_unique_in_cac <- round(nrow(unique_intxns_cac)/nrow(unique_intxns)*100,2)
+pct_unique_focal <- round(nrow(unique_intxns_focal)/nrow(unique_intxns)*100,2)
 
 entry_changes_pct <- round(sum(!is.na(df$entry_changes))/length(df$entry_changes)*100,2)
 
@@ -167,35 +170,35 @@ entry_changes_pct <- round(sum(!is.na(df$entry_changes))/length(df$entry_changes
 
 - Number of taxa (total): `r num_total_taxa`
 
-- Number of focal taxa: `r total_cac_taxa`
+- Number of focal taxa: `r total_focal_spp`
 
-- Number of additional taxa (non-focal taxa, and subspecies of focal species): `r num_non_cac_taxa`
+- Number of additional taxa (non-focal taxa, and subspecies of focal species): `r num_non_focal_taxa`
 
 ### Species-level summary
 
 - Number of species (total): `r total_spp`
 
-- Number of focal species: `r total_cac_taxa`
+- Number of focal species: `r total_focal_spp`
 
 - Number of focal species with no interactions in the dataset: `r num_focal_no_intxns`
 
-- Number of additional species: `r total_spp - total_cac_taxa`
+- Number of additional species: `r total_spp - total_focal_spp`
 
 - Percent of world's bird spp (out of 11,145 spp): `r round(total_spp/11145*100, 2)`%
 
 ### Genus/Family/Order-level summary
 
-- Number of North American orders: `r total_ord_cac`
+- Number of North American orders: `r total_ord_focal`
 
-- Number of additional orders: `r total_ord_non_cac`
+- Number of additional orders: `r total_ord_non_focal`
 
-- Number of North American families: `r total_fam_cac`
+- Number of North American families: `r total_fam_focal`
 
-- Number of additional families: `r total_fam_non_cac`
+- Number of additional families: `r total_fam_non_focal`
 
-- Number of North American genera:`r total_gen_cac`
+- Number of North American genera: `r total_gen_focal`
 
-- Number of additional genera: `r total_gen_non_cac`
+- Number of additional genera: `r total_gen_non_focal`
 
 - Number of total genera: `r total_gen`
 
@@ -207,27 +210,48 @@ entry_changes_pct <- round(sum(!is.na(df$entry_changes))/length(df$entry_changes
 
 - Number of unique pairwise interactions: `r nrow(unique_intxns)`
 
-- Number of unique pairwise interactions among focal taxa: `r nrow(unique_intxns_cac)`
+- Number of unique pairwise interactions among focal taxa: `r nrow(unique_intxns_focal)`
 
-- Percent of unique pairwise interactions among focal taxa: `r pct_unique_in_cac`%
+- Percent of unique pairwise interactions among focal taxa: `r pct_unique_focal`%
 
 #### Unique taxa1/taxa2/interaction combinations by interaction type:
 
 ```{r}
 source(here::here("./R/lib/interaction_categories_and_colors.R"))
 
-unique_intxns %>% left_join(interaction_categories) %>% group_by(category) %>% summarize(n=n()) %>% arrange(-n)
+unique_intxns %>% left_join(interaction_categories, by = "interaction") %>% group_by(category) %>% summarize(n=n()) %>% arrange(-n)
 ```
 
 #### Total interactions by type (includes repeat documentation of same taxa1/taxa2/interaction type combinations):
 
 ```{r}
-df %>% left_join(interaction_categories) %>% group_by(category) %>% summarize(n=n()) %>% arrange(-n)
+df %>% left_join(interaction_categories, by = "interaction") %>% group_by(category) %>% summarize(n=n()) %>% arrange(-n)
 ```
 
-### Species list summary
+### Taxonomic matching summary
 
-- Total number of species in the North American Avian Interaction Taxa List: `r total_spp`
+How each MetaNetworks name that survives into the dataset was matched to AviList v2026:
+
+- `direct_accepted` -- the name as recorded matched an AviList name outright
+- `via_gbif_accepted` -- it matched once GBIF had resolved it to its accepted name. GBIF's backbone draws on the Catalogue of Life and other sources, but it is GBIF's own synonymy doing the work here, not CoL's
+- `via_avibase_id` -- neither the recorded name nor GBIF's accepted name exists in v2026, but the Avibase concept ID carried forward from v2025 found the taxon. These are the pure genus renames (*Emberiza* to *Schoeniclus*, *Troglodytes* to *Nannus*, *Basileuterus* to *Euthlypis*), which no name-based match can reach
+- `manual` -- reconciled by hand in `4_checklist_manual_matches.csv`
+
+Counted over NAMES rather than taxa: the match was made once per name, and several MetaNetworks spellings can resolve to one AviList concept, so this total is larger than the taxon count above.
+
+`unmatched` and `confirmed_no_match` come back with no rows at all. That is not a filter applied here -- script 7 drops any record in which either taxon has no AviList name, so an unresolved name cannot reach the dataset in the first place.
+
+The crosswalk is read here rather than reusing `checklist`, because `checklist` is the regional file, which is built by joining AviList to the crosswalk on `checklist_id`. A name with no `checklist_id` never joins, so the unresolved names are already gone from it and the zero rows above would prove nothing.
+
+```{r}
+retained_names <- unique(c(df$taxa1_metanetworks_scientific_name,
+                           df$taxa2_metanetworks_scientific_name))
+
+read.csv(here::here("./docs/master_metanetworks_avilist2026_crosswalk.csv"),
+         na.strings = c("NA", "")) %>%
+  filter(raw_name %in% retained_names) %>%
+  count(metanetworks_to_checklist_method)
+```
 
 # Interaction Data Exploratory Figures
 
@@ -332,9 +356,6 @@ inter_NAONLY_phylo %>%
   print(n = 20)
 
 ```
-
-
-
 
 ### Interaction Phylogeny Figure
 
